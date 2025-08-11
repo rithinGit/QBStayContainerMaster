@@ -1,0 +1,31 @@
+.adjust-windows-font .font-light {
+  font-weight: 400 !important; /* becomes normal */
+}
+
+.adjust-windows-font .font-normal {
+  font-weight: 500 !important; /* becomes medium */
+}
+
+.adjust-windows-font .font-medium {
+  font-weight: 600 !important; /* becomes semibold */
+}
+
+.adjust-windows-font .font-semibold {
+  font-weight: 700 !important; /* becomes bold */
+}
+
+.adjust-windows-font .font-bold {
+  font-weight: 800 !important; /* becomes extrabold */
+}
+
+.adjust-windows-font .font-extrabold {
+  font-weight: 900 !important; /* becomes black */
+}
+
+.adjust-windows-font .font-black {
+  font-weight: 900 !important; /* stays at max */
+}
+
+.adjust-windows-font .description-detail {
+  font-weight: 400 !important; /* becomes normal */
+}

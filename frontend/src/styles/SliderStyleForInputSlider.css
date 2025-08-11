@@ -1,0 +1,30 @@
+/* Default styling */
+.range-slider {
+    background: #ededed !important;
+    height: 2px !important;
+}
+
+.range-slider .range-slider__thumb {
+    background: #f93f6c !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.range-slider .range-slider__range {
+    background: #f93f6c !important;
+}
+
+/* Gray style when user has made a price selection */
+.not-selection .range-slider {
+    background: #f0f0f0 !important;
+}
+
+
+.not-selection .range-slider .range-slider__range {
+    background: #ededed !important;
+}
+
+.not-selection .range-slider .range-slider__thumb{
+    background: #f3f3f3 !important;
+    border: 1px solid #c9c9c9 !important;
+}

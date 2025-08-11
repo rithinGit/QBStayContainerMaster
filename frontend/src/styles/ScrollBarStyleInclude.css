@@ -1,0 +1,12 @@
+.custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+    background-color: #dbdbdb;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #929292;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background-color: #dbdbdb;
+}

@@ -1,0 +1,264 @@
+'use client';
+import { Squares2X2Icon } from "@heroicons/react/24/outline";
+import { useEffect, useState } from "react";
+import DetailPageImageGallery from "./DetailPageImageGallery";
+
+export default function DetailPageImageList({detailPageData,globalSiteUrl}) {
+    ////
+    const [theAdCompleteImages, setTheAdCompleteImages] = useState([]);
+    const [engageImageGallery, setEngageImageGallery] = useState(false);
+    ////
+    const returnTheImageCompleteUrlHere = (position) => {
+        ////
+        if (
+            Array.isArray(theAdCompleteImages) &&
+            theAdCompleteImages[position] &&
+            theAdCompleteImages[position].image_full_location
+        ) {
+            return globalSiteUrl + '/' + theAdCompleteImages[position].image_full_location;
+        }
+        return ''; // or a default image URL
+        ////
+    }
+    ////
+    const imageGalleryEngaged = (state) => {
+        ////
+        if(state){
+            setEngageImageGallery(true);
+        }else{
+            setEngageImageGallery(false);
+        }
+        ////
+    };
+    ////
+    useEffect(() => {
+        ////
+        if(
+            detailPageData?.ad_details_hold_image_data && 
+            Array.isArray(detailPageData?.ad_details_hold_image_data) && 
+            detailPageData?.ad_details_hold_image_data.length > 0
+        ){
+            setTheAdCompleteImages(detailPageData?.ad_details_hold_image_data);
+        }
+        ////
+    }, [detailPageData]);
+    ////
+    return (
+        <>
+            {Array.isArray(theAdCompleteImages) && theAdCompleteImages.length > 4 && (
+                <div className='flex flex-row mt-[30] px-[20] gap-x-[4]'>
+                    <div 
+                        onClick={() => imageGalleryEngaged(true)}
+                        className='w-[600] h-[405] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'
+                    >
+                        <img
+                            className="w-full h-[405] rounded-l-xl object-cover"
+                            src={returnTheImageCompleteUrlHere(0)}
+                            alt="Hotel Image"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-l-xl" />
+                    </div>
+                    <div className='w-[300] h-[400] flex flex-col gap-y-[5]'>
+                        <div
+                            onClick={() => imageGalleryEngaged(true)} 
+                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[200] object-cover"
+                                src={returnTheImageCompleteUrlHere(1)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200]" />
+                        </div>
+                        <div 
+                            onClick={() => imageGalleryEngaged(true)}
+                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[200] object-cover"
+                                src={returnTheImageCompleteUrlHere(2)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200]" />
+                        </div>
+                    </div>
+                    <div className='w-[300] h-[400] flex flex-col gap-y-[5]'>
+                        <div 
+                            onClick={() => imageGalleryEngaged(true)}
+                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 rounded-tr-xl relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[200] rounded-tr-xl object-cover"
+                                src={returnTheImageCompleteUrlHere(3)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200] rounded-tr-xl" />
+                        </div>
+                        <div 
+                            onClick={() => imageGalleryEngaged(true)}
+                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 rounded-br-xl relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[200] rounded-br-xl object-cover"
+                                src={returnTheImageCompleteUrlHere(4)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200] rounded-br-xl" />
+                            <div 
+                                onClick={() => imageGalleryEngaged(true)}
+                                className="absolute px-[15] h-[32] bg-white bottom-[10] right-[10] rounded-sm shadow-lg flex flex-row justify-center 
+                                hover:bg-[#e62252] hover:border-[#e62252] group transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer"
+                            >
+                                <Squares2X2Icon className="w-[16] h-[16] text-black mt-[7] group-hover:text-white" />
+                                <span className="text-black font-normal text-[14px] ml-[6] mt-[6] group-hover:text-white">
+                                    See all photos 
+                                        <span className="font-light text-gray-400 text-[12px] group-hover:text-white"> ( </span>
+                                        {theAdCompleteImages.length}
+                                        <span className="font-light text-gray-400 text-[12px] group-hover:text-white"> )</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+            {Array.isArray(theAdCompleteImages) && theAdCompleteImages.length == 1 && (
+                <div className='flex flex-row mt-[30] px-[20] gap-x-[5]'>
+                    <div className='w-full h-[405] border border-gray-200 bg-gray-100 rounded-xl relative'>
+                        <img
+                            className="w-full h-[405] rounded-xl object-cover"
+                            src={returnTheImageCompleteUrlHere(0)}
+                            alt="Hotel Image"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-l-xl" />
+                    </div>
+                </div>
+            )}
+            {Array.isArray(theAdCompleteImages) && theAdCompleteImages.length == 2 && (
+                <div className='flex flex-row mt-[30] px-[20] gap-x-[4]'>
+                    <div 
+                        onClick={() => imageGalleryEngaged(true)}
+                        className='w-[600] h-[405] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'
+                    >
+                        <img
+                            className="w-full h-[405] rounded-l-xl object-cover"
+                            src={returnTheImageCompleteUrlHere(0)}
+                            alt="Hotel Image"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-l-xl" />
+                    </div>
+                    <div className='w-[600] h-[405] flex flex-col gap-y-[5]'>
+                        <div
+                            onClick={() => imageGalleryEngaged(true)} 
+                            className='w-[600] h-[405] border border-gray-200 bg-gray-100 relative cursor-pointer rounded-r-xl'
+                        >
+                            <img
+                                className="w-full h-[405] object-cover rounded-r-xl"
+                                src={returnTheImageCompleteUrlHere(1)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405]" />
+                        </div>
+                    </div>
+                </div>
+            )}
+            {Array.isArray(theAdCompleteImages) && theAdCompleteImages.length == 3 && (
+                <div className='flex flex-row mt-[30] px-[20] gap-x-[4]'>
+                    <div 
+                        onClick={() => imageGalleryEngaged(true)}
+                        className='w-[600] h-[405] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'
+                    >
+                        <img
+                            className="w-full h-[405] rounded-l-xl object-cover"
+                            src={returnTheImageCompleteUrlHere(0)}
+                            alt="Hotel Image"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-l-xl" />
+                    </div>
+                    <div className='w-[600] h-[400] flex flex-col gap-y-[5]'>
+                        <div
+                            onClick={() => imageGalleryEngaged(true)} 
+                            className='w-[600] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer rounded-tr-xl'
+                        >
+                            <img
+                                className="w-full h-[200] object-cover rounded-tr-xl"
+                                src={returnTheImageCompleteUrlHere(1)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200] rounded-tr-xl" />
+                        </div>
+                        <div 
+                            onClick={() => imageGalleryEngaged(true)}
+                            className='w-[600] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer rounded-br-xl'
+                        >
+                            <img
+                                className="w-full h-[200] object-cover rounded-br-xl"
+                                src={returnTheImageCompleteUrlHere(2)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200] rounded-br-xl" />
+                        </div>
+                    </div>
+                </div>
+            )}
+            {Array.isArray(theAdCompleteImages) && theAdCompleteImages.length == 4 && (
+                <div className='flex flex-row mt-[30] px-[20] gap-x-[4]'>
+                    <div 
+                        onClick={() => imageGalleryEngaged(true)}
+                        className='w-[600] h-[405] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'
+                    >
+                        <img
+                            className="w-full h-[405] rounded-l-xl object-cover"
+                            src={returnTheImageCompleteUrlHere(0)}
+                            alt="Hotel Image"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-l-xl" />
+                    </div>
+                    <div className='w-[300] h-[400] flex flex-col gap-y-[5]'>
+                        <div
+                            onClick={() => imageGalleryEngaged(true)} 
+                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[200] object-cover"
+                                src={returnTheImageCompleteUrlHere(1)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200]" />
+                        </div>
+                        <div 
+                            onClick={() => imageGalleryEngaged(true)}
+                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[200] object-cover"
+                                src={returnTheImageCompleteUrlHere(2)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200]" />
+                        </div>
+                    </div>
+                    <div className='w-[300] h-[400] flex flex-col gap-y-[5]'>
+                        <div 
+                            onClick={() => imageGalleryEngaged(true)}
+                            className='w-[300] h-[405] border border-gray-200 bg-gray-100 rounded-r-xl relative cursor-pointer'
+                        >
+                            <img
+                                className="w-full h-[405] rounded-r-xl object-cover"
+                                src={returnTheImageCompleteUrlHere(3)}
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-r-xl" />
+                        </div>
+                    </div>
+                </div>
+            )}
+            {engageImageGallery && (
+                <DetailPageImageGallery 
+                    theAdCompleteImages={theAdCompleteImages}
+                    globalSiteUrl={globalSiteUrl}
+                    imageGalleryEngaged={imageGalleryEngaged}
+                />
+            )}
+        </>
+    );
+}

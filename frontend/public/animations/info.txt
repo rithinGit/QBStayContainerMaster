@@ -1,0 +1,2 @@
+https://github.com/LottieFiles/dotlottie-web/blob/main/packages/react/README.md
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';

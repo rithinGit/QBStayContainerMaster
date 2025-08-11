@@ -1,0 +1,41 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend_prod
+    restart: always
+    env_file:
+      - ./frontend/.env.production
+    environment:
+      - NODE_ENV=production
+    expose:
+      - "4000"
+    depends_on:
+      - backend
+    command: npm run start
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: backend_prod
+    restart: always
+    env_file:
+      - ./backend/.env.production
+    environment:
+      - NODE_ENV=production
+    expose:
+      - "3000"
+    command: node src/app.js
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_prod
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - backend
