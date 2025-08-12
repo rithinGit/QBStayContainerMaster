@@ -10,7 +10,7 @@ export default function GlobalHeader({viewType}) {
     ////
     const navigateToHomePageFromHere = () => {
         ////
-        router.push('/home');
+        router.push('/');
         ////
     }
     ////

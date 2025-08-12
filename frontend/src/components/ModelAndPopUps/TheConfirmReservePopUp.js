@@ -34,7 +34,7 @@ export default function TheConfirmReservePopUp({theBookingCompletedData,globalSi
         if(userSessionDataSet?.theUserData){
             router.replace('/my-booking');
         }else{
-            router.replace('/home'); ///####
+            router.replace('/'); ///####
         }
         ////  
     };

@@ -27,7 +27,7 @@ export default function ProtectedRoute({ children }) {
         if (!isValid) {
             ////
             console.warn('🚫 Not authenticated. Redirecting...');
-            router.replace('/home');
+            router.replace('/');
             ////
         } else {
             ////

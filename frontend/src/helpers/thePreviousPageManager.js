@@ -26,29 +26,29 @@ export const storePreviousPage = ({ type, route, location }) => {
 
 export const getPreviousPage = (fromWhere) => {
     if (typeof window === 'undefined') {
-        return { type: 1, route: 'Home', location: '/home' };
+        return { type: 1, route: 'Home', location: '/' };
     }
     const stored = sessionStorage.getItem(STORAGE_KEY);
     try {
         const parsed = stored ? JSON.parse(stored) : [];
         if (!Array.isArray(parsed)) {
-            return { type: 1, route: 'Home', location: '/home' };
+            return { type: 1, route: 'Home', location: '/' };
         }
         if (fromWhere === 1) {
             const match = [...parsed].reverse().find(
                 item => item.type === 1 || item.type === 2
             );
-            return match || { type: 1, route: 'Home', location: '/home' };
+            return match || { type: 1, route: 'Home', location: '/' };
         }
         if (fromWhere === 2) {
             const match = [...parsed].reverse().find(
                 item => item.type === 3
             );
-            return match || { type: 1, route: 'Home', location: '/home' };
+            return match || { type: 1, route: 'Home', location: '/' };
         }
         // Default fallback
-        return { type: 1, route: 'Home', location: '/home' };
+        return { type: 1, route: 'Home', location: '/' };
     } catch (e) {
-        return { type: 1, route: 'Home', location: '/home' };
+        return { type: 1, route: 'Home', location: '/' };
     }
 };

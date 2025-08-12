@@ -29,7 +29,7 @@ export default function CommonNotFoundError() {
                             But the page is misssing or you assessed the link incorrectly.
                         </span>
                     </div>
-                    <Link href="/home">
+                    <Link href="/">
                         <div className="mt-[20] flex flex-row items-center justify-center w-[150] bg-[#e62252] py-[10] rounded-md cursor-pointer">
                             <span className="text-base font-normal text-white">
                                 Go Home

@@ -15,7 +15,7 @@ export default function LogoutManager({setIsUserAccountDropDownOpen}) {
         setUserSessionDataSet(null);
         setIsUserAccountDropDownOpen(false);
         ////Don't use router.push here, it will cause a flash of the previous page
-        router.replace('/home');
+        router.replace('/');
         ////
     };
     ////

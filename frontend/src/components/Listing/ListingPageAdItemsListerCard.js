@@ -69,7 +69,7 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                 storePreviousPage({
                     type : 1,
                     route: 'Home',
-                    location: '/home',
+                    location: '/',
                 });
             }else{
                 storePreviousPage({

@@ -27,7 +27,7 @@ export default function BookingListMaster() {
     };
     const userClickedBackToHome = () => {
         ////
-        router.push('/home');
+        router.push('/');
         ////
     };
     ////
