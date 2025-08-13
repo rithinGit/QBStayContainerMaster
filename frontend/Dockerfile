@@ -6,7 +6,7 @@ ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
 COPY package*.json ./
-RUN npm install
+RUN npm install --include=dev
 
 # Copy .env.production into container
 COPY .env.production ./.env
@@ -22,7 +22,7 @@ ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
 COPY package*.json ./
-RUN npm install
+RUN npm install --include=dev
 
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
