@@ -17,7 +17,7 @@ export default function GlobalHeader({viewType}) {
     return (
         <>
             <div className="w-full h-[60] flex flex-row pt-[15] px-[20]">
-                <div className="w-[188] mt-[8]">
+                <div className="w-[188] mt-[0]">
                     <img 
                         onClick={navigateToHomePageFromHere}
                         src="/images/main_logo.svg" 
