@@ -8,7 +8,7 @@ ENV NODE_ENV=${NODE_ENV}
 
 # Install only production dependencies
 COPY package*.json ./
-RUN npm install --production
+RUN npm install --omit=dev
 
 # Copy .env.production into container
 COPY .env.production ./.env
