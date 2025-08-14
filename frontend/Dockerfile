@@ -14,7 +14,7 @@ COPY .env.production ./.env
 COPY . .
 RUN npm run build
 
-# Production stage
+# Production stage here check npm#
 FROM node:22-alpine
 
 WORKDIR /app
@@ -22,7 +22,7 @@ ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
 COPY package*.json ./
-RUN npm install --include=dev
+RUN npm install --omit=dev
 
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
