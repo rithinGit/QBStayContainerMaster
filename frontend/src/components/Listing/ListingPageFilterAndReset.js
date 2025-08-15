@@ -53,7 +53,16 @@ export default function ListingPageFilterAndReset() {
                         <span 
                             onClick={() => {
                                 setCurrentUserSelectedFilter(null);
-                                setCurrentSelectedLocation(null);
+                                ////Issue found in docker
+                                setCurrentSelectedLocation(
+                                    {
+                                        "locationState": {},
+                                        "locationDistrict": [],
+                                        "locationPlace": null,
+                                        "locationCords": null,
+                                        "userTypedText": ""
+                                    }
+                                );
                             }}
                             className="text-[13px] text-gray-600 font-normal cursor-pointer hover:text-[#e62252] transition-transform
                             duration-300 ease-in-out hover:scale-105"
