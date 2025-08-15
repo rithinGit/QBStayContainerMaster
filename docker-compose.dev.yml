@@ -4,7 +4,6 @@ services:
       context: ./frontend
       dockerfile: Dockerfile.dev
     container_name: frontend_dev
-    restart: always
     ports:
       - "4000:4000"
     volumes:
@@ -25,7 +24,6 @@ services:
       context: ./backend
       dockerfile: Dockerfile.dev
     container_name: backend_dev
-    restart: always
     ports:
       - "3000:3000"
     volumes:

@@ -1,14 +1,14 @@
-
+'use client';
 import BookingListMaster from "@/components/Bookings/BookingListMaster";
 import GlobalFooter from "@/components/Footer/GlobalFooter";
 import GlobalHeader from "@/components/Header/GlobalHeader";
 import ProtectedRoute from "@/helpers/authRouteProtector";
 
-export const metadata = {
-    title: 'Listings',
-    description: 'Browse listings posted by users in your local area on QuickBzar.',
-    keywords: ['QuickBzar', 'listings', 'marketplace', 'classified ads'],
-};
+// export const metadata = {
+//     title: 'Listings',
+//     description: 'Browse listings posted by users in your local area on QuickBzar.',
+//     keywords: ['QuickBzar', 'listings', 'marketplace', 'classified ads'],
+// };
 
 export default function ListingPage() {
     return (
