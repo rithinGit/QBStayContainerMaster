@@ -160,7 +160,7 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
                 if (enableNetworkLoad === 0) {
                     setEnableNetworkLoad(prevLoad => prevLoad + 1);
                 }
-            }, 2000);
+            }, 1000);
             // ✅ Only one return (cleanup)
             return () => clearTimeout(timer);
             ////
