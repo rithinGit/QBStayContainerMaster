@@ -155,12 +155,12 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
         if (!hasHydratedRef.current) {
             // Skip first run — this is likely triggered by initial hydration
             hasHydratedRef.current = true;
-            ////When nothing change after hydration after 0.5 seconds
+            ////When nothing change after hydration after 2 seconds
             const timer = setTimeout(() => {
                 if (enableNetworkLoad === 0) {
                     setEnableNetworkLoad(prevLoad => prevLoad + 1);
                 }
-            }, 500);
+            }, 2000);
             // ✅ Only one return (cleanup)
             return () => clearTimeout(timer);
             ////
