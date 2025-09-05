@@ -1,0 +1,246 @@
+import GlobalFooter from "@/components/Footer/GlobalFooter";
+import GlobalHeader from "@/components/Header/GlobalHeader";
+import { HeartIcon, ShareIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
+
+export default async function PlacesPage() {
+    ////
+    return (
+        <>
+            <div className='flex flex-row justify-center'>
+                <div className='lg:w-[1240] md:w-[768]'>
+                    <GlobalHeader viewType={2}/>
+                    
+                    <div className='flex flex-row h-[30] mt-[45] px-[20] items-center justify-between'>
+                        <div className='flex flex-row items-center'>
+                            <div className=''>
+                                <span className='font-normal text-sm text-gray-500'>
+                                    Asia
+                                </span>
+                            </div>
+                            <div className='px-[8] pt-[3]'>
+                                <span className="text-gray-200 text-[12]">&gt;</span>
+                            </div>
+                            <div className='pl-[0]'>
+                                <span className='font-normal text-sm text-gray-500'>
+                                    India
+                                </span>
+                            </div>
+                            <div className='px-[8] pt-[3]'>
+                                <span className="text-gray-200 text-[12]">&gt;</span>
+                            </div>
+                            <div className='pl-[0]'>
+                                <span className='font-normal text-sm text-gray-500'>
+                                    Kerala
+                                </span>
+                            </div>
+                            <div className='px-[8] pt-[3]'>
+                                <span className="text-gray-200 text-[12]">&gt;</span>
+                            </div>
+                            <div className='pl-[0]'>
+                                <span className='font-normal text-sm text-black'>
+                                    Wayanad District
+                                </span>
+                            </div>
+                        </div>
+                        <div className='flex flex-row'>
+                            <div
+                                className='w-[40] h-[40] bg-gray-100 rounded-full flex flex-row items-center justify-center mr-[15]
+                                hover:bg-[#e62252] hover:border-[#e62252] group transition-transform duration-300 ease-in-out hover:scale-105 
+                                hover:shadow-lg cursor-pointer'
+                            >
+                                <HeartIcon className="w-[20] h-[20] text-gray-800 group-hover:text-white" />
+                            </div>
+                            <div 
+                                className='w-[40] h-[40] bg-gray-100 rounded-full flex flex-row items-center justify-center 
+                                hover:bg-[#e62252] hover:border-[#e62252] group transition-transform duration-300 ease-in-out hover:scale-105 
+                                hover:shadow-lg cursor-pointer'
+                            >
+                                <ShareIcon className="w-[20] h-[20] text-gray-800 group-hover:text-white" />
+                            </div>
+                        </div>
+                    </div>
+                    <div className='flex flex-row mt-[30] px-[20] gap-x-[4]'>
+                        <div className='w-[600] h-[405] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'>
+                            <img
+                                className="w-full h-[405] rounded-l-xl object-cover"
+                                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/3b/cb/a7/banasura-sagar-dam.jpg?w=900&h=500&s=1"
+                                alt="Hotel Image"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[405] rounded-l-xl" />
+                        </div>
+                        <div className='w-[300] h-[400] flex flex-col gap-y-[5]'>
+                            <div className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'>
+                                <img
+                                    className="w-full h-[200] object-cover"
+                                    src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/89/f3/67/entrance-path.jpg?w=900&h=500&s=1"
+                                    alt="Hotel Image"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200]" />
+                            </div>
+                            <div className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'>
+                                <img
+                                    className="w-full h-[200] object-cover"
+                                    src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/d5/18/2b/psx-20170319-125048-largejpg.jpg?w=900&h=-1&s=1"
+                                    alt="Hotel Image"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200]" />
+                            </div>
+                        </div>
+                        <div className='w-[300] h-[400] flex flex-col gap-y-[5]'>
+                            <div className='w-[300] h-[200] border border-gray-200 bg-gray-100 rounded-tr-xl relative cursor-pointer'>
+                                <img
+                                    className="w-full h-[200] rounded-tr-xl object-cover"
+                                    src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/fd/8f/66/lakkidi-view-point.jpg?w=900&h=500&s=1"
+                                    alt="Hotel Image"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200] rounded-tr-xl" />
+                            </div>
+                            <div className='w-[300] h-[200] border border-gray-200 bg-gray-100 rounded-br-xl relative cursor-pointer'>
+                                <img
+                                    className="w-full h-[200] rounded-br-xl object-cover"
+                                    src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/eb/bf/47/first-fall.jpg?w=900&h=-1&s=1"
+                                    alt="Hotel Image"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[200] rounded-br-xl" />
+                                <div className="absolute px-[15] h-[32] bg-white bottom-[10] right-[10] rounded-sm shadow-lg flex flex-row justify-center 
+                                    hover:bg-[#e62252] hover:border-[#e62252] group transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer"
+                                >
+                                    <Squares2X2Icon className="w-[16] h-[16] text-black mt-[7] group-hover:text-white" />
+                                    <span className="text-black font-normal text-[14px] ml-[6] mt-[6] group-hover:text-white">
+                                        See all photos 
+                                            <span className="font-light text-gray-400 text-[12px] group-hover:text-white"> ( </span>
+                                            8
+                                            <span className="font-light text-gray-400 text-[12px] group-hover:text-white"> )</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className='flex flex-row'>
+
+                        <div className="w-[790] px-[20]">
+                            <div className='flex flex-col mt-[30]'>
+                                <span className='font-bold text-[46px] text-[#002b11]'>
+                                    Wayanad District,
+                                </span>
+                                <span className='font-bold text-[46px] mt-[-5] text-[#002b11]'>
+                                India
+                                </span>
+                            </div>
+                            <div className='flex flex-col mt-[30px]'>
+                                <span className='font-medium text-[20px] text-black'>
+                                    Description
+                                </span>
+                                <div className='mt-[15px] pr-[20px] text-justify'>
+                                    <span
+                                        className={`description-detail font-normal text-[16px] text-gray-600 whitespace-pre-wraps}`}
+                                        style={{ WebkitFontSmoothing: 'antialiased', lineHeight: '1.6',letterSpacing: '0px',wordSpacing: '0px' }}
+                                    >   
+                                        Nestled in the verdant hills of the Western Ghats, Wayanad is one of Kerala’s most enchanting districts, known for its unspoiled natural beauty, rich biodiversity, 
+                                        and cultural heritage. Situated at an altitude ranging from 700 to 2100 meters above sea level, Wayanad offers a refreshing escape from the heat of the plains and 
+                                        is a favorite destination for nature lovers, trekkers, and wildlife enthusiasts alike. Its name is believed to be derived from the words “Vayal Nadu”, meaning the 
+                                        “land of paddy fields,” reflecting its long-standing connection with agriculture.
+                                        What makes Wayanad truly special is its scenic landscape. The district is covered with mist-clad mountains, lush forests, and sprawling plantations of coffee, tea, 
+                                        and spices. Winding roads lined with greenery open into valleys dotted with waterfalls, caves, and serene lakes. The climate is cool and pleasant throughout the 
+                                        year, making it a year-round destination. The monsoon season, in particular, paints Wayanad in vibrant shades of green, bringing its waterfalls and streams to 
+                                        life.
+                                    </span>
+                                    <div className='mt-[20px] cursor-pointer'>
+                                        <span className='font-normal text-sm text-black underline'>
+                                            Show more
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>             
+                        </div>
+
+                        <div className="w-[400] h-[202] ml-[30] mt-[42] border border-[1px] border-gray-200 rounded-xl px-[20] py-[20]">
+                            
+                            <div className="flex flex-row">
+                                
+                                <div className="w-[60] h-[60]">
+                                    <img 
+                                        src="https://raw.githubusercontent.com/metno/weathericons/refs/heads/main/weather/png/heavyrainshowers_night.png"
+                                        alt="Weather Icon"
+                                        className="w-full h-full object-contain"
+                                    />
+                                </div>
+                                <div className="flex-1">
+                                    <div className="flex flex-col px-[15] pt-[9]">
+                                        <span className="font-semibold text-[18px] text-gray-800">
+                                            Cloudy
+                                        </span>
+                                        <span className="font-normal text-[13px] text-gray-500 mt-[-1]">
+                                            Partly Cloudy
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div className="">
+                                    <span className="font-medium text-[42px] text-gray-black">
+                                        25°
+                                    </span>            
+                                </div>
+                                
+                            </div>
+                            <div className="w-full border-t border-gray-100 mt-[20]"></div>
+
+                            <div className="flex flex-row justify-between mt-[20]">
+                                <div className="flex flex-col">
+                                    <div className="flex flex-row">
+                                        <img 
+                                            className="w-[23] h-[23]"
+                                            src="https://img.icons8.com/windows/96/water.png" 
+                                            alt="temperature"
+                                        />
+                                        <span className="font-medium text-[18px] text-gray-700 ml-[5]">
+                                            60<span className="font-normal text-[12px]"> %</span>
+                                        </span>
+                                    </div>
+                                    <span className="font-normal text-[12px] text-gray-500 text-center">
+                                        Humidity
+                                    </span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <div className="flex flex-row">
+                                        <img 
+                                            className="w-[23] h-[23]"
+                                            src="https://img.icons8.com/material-outlined/96/rain--v1.png" 
+                                            alt="temperature"
+                                        />
+                                        <span className="font-medium text-[18px] text-gray-700 ml-[5]">
+                                            96<span className="font-normal text-[12px]"> %</span>
+                                        </span>
+                                    </div>
+                                    <span className="font-normal text-[12px] text-gray-500 text-center">
+                                        Percipitation
+                                    </span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <div className="flex flex-row">
+                                        <img 
+                                            className="w-[23] h-[23]"
+                                            src="https://img.icons8.com/ios-glyphs/90/wind--v1.png" 
+                                            alt="temperature"
+                                        />
+                                        <span className="font-medium text-[18px] text-gray-700 ml-[5]">
+                                            150<span className="font-normal text-[12px]"> ms</span>
+                                        </span>
+                                    </div>
+                                    <span className="font-normal text-[12px] text-gray-500 text-center">
+                                        Wind
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>                   
+
+                </div>
+            </div>
+            <GlobalFooter/>
+        </>
+    );
+}
