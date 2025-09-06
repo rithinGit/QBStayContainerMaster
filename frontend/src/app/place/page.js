@@ -1,5 +1,6 @@
 import GlobalFooter from "@/components/Footer/GlobalFooter";
 import GlobalHeader from "@/components/Header/GlobalHeader";
+import AQIRadialGauge from "@/components/PlaceItems/AQIRadialGauge";
 import { HeartIcon, ShareIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
 
 export default async function PlacesPage() {
@@ -155,83 +156,237 @@ export default async function PlacesPage() {
                             </div>             
                         </div>
 
-                        <div className="w-[400] h-[202] ml-[30] mt-[42] border border-[1px] border-gray-200 rounded-xl px-[20] py-[20]">
+                        <div className="w-[400]">
                             
-                            <div className="flex flex-row">
-                                
-                                <div className="w-[60] h-[60]">
-                                    <img 
-                                        src="https://raw.githubusercontent.com/metno/weathericons/refs/heads/main/weather/png/heavyrainshowers_night.png"
-                                        alt="Weather Icon"
-                                        className="w-full h-full object-contain"
-                                    />
+                            <div className="w-full ml-[30] mt-[42] border border-[1px] border-gray-200 rounded-xl px-[20] py-[20]">
+                                <div className="flex flex-row">
+                                    
+                                    <div className="w-[60] h-[60]">
+                                        <img 
+                                            src="https://raw.githubusercontent.com/metno/weathericons/refs/heads/main/weather/png/heavyrainshowers_night.png"
+                                            alt="Weather Icon"
+                                            className="w-full h-full object-contain ml-[-2]"
+                                        />
+                                    </div>
+                                    <div className="flex-1">
+                                        <div className="flex flex-col px-[15] pt-[9]">
+                                            <span className="font-semibold text-[18px] text-gray-800">
+                                                Cloudy
+                                            </span>
+                                            <span className="font-normal text-[13px] text-gray-500 mt-[-1]">
+                                                Partly Cloudy
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div className="">
+                                        <span className="font-medium text-[42px] text-black">
+                                            25°
+                                        </span>            
+                                    </div>
+                                    
                                 </div>
-                                <div className="flex-1">
-                                    <div className="flex flex-col px-[15] pt-[9]">
-                                        <span className="font-semibold text-[18px] text-gray-800">
-                                            Cloudy
+
+                                <div className="flex flex-row justify-between mt-[25]">
+                                    <div className="flex flex-col">
+                                        <div className="flex flex-row">
+                                            <img 
+                                                className="w-[23] h-[23]"
+                                                src="/images/temperature.svg" 
+                                                alt="temperature"
+                                            />
+                                            <span className="font-medium text-[18px] text-gray-700 ml-[5]">
+                                                60<span className="font-normal text-[12px]"> °C</span>
+                                            </span>
+                                        </div>
+                                        <span className="font-normal text-[12px] text-gray-500 text-center">
+                                            Temperature
                                         </span>
-                                        <span className="font-normal text-[13px] text-gray-500 mt-[-1]">
-                                            Partly Cloudy
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <div className="flex flex-row">
+                                            <img 
+                                                className="w-[23] h-[23]"
+                                                src="images/humidity.svg" 
+                                                alt="humidity"
+                                            />
+                                            <span className="font-medium text-[18px] text-gray-700 ml-[5]">
+                                                96<span className="font-normal text-[12px]"> %</span>
+                                            </span>
+                                        </div>
+                                        <span className="font-normal text-[12px] text-gray-500 text-center">
+                                            Humidity
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <div className="flex flex-row">
+                                            <img 
+                                                className="w-[23] h-[23]"
+                                                src="/images/wind.svg" 
+                                                alt="temperature"
+                                            />
+                                            <span className="font-medium text-[18px] text-gray-700 ml-[5]">
+                                                150<span className="font-normal text-[12px]"> ms</span>
+                                            </span>
+                                        </div>
+                                        <span className="font-normal text-[12px] text-gray-500 text-center">
+                                            Wind
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="">
-                                    <span className="font-medium text-[42px] text-gray-black">
-                                        25°
-                                    </span>            
+                                <div className="w-full border-t border-gray-100 mt-[25]"></div>
+
+                                <div className="flex flex-row justify-between mt-[15]">
+                                    <div className="flex flex-col">
+                                        <div className="flex flex-row">
+                                            <img 
+                                                className="w-[30] h-[30]"
+                                                src="https://raw.githubusercontent.com/metno/weathericons/refs/heads/main/weather/png/heavyrainandthunder.png" 
+                                                alt="temperature"
+                                            />
+                                            <span className="font-medium text-[18px] text-gray-700 ml-[5] mt-[4]">
+                                                33<span className="font-normal text-[12px]"> °C</span>
+                                            </span>
+                                        </div>
+                                        <span className="font-normal text-[12px] text-gray-500 text-center mt-[4]">
+                                            Friday
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <div className="flex flex-row">
+                                            <img 
+                                                className="w-[30] h-[30]"
+                                                src="https://raw.githubusercontent.com/metno/weathericons/refs/heads/main/weather/png/heavysnowshowers_day.png" 
+                                                alt="temperature"
+                                            />
+                                            <span className="font-medium text-[18px] text-gray-700 ml-[5] mt-[4]">
+                                                25<span className="font-normal text-[12px]"> °C</span>
+                                            </span>
+                                        </div>
+                                        <span className="font-normal text-[12px] text-gray-500 text-center mt-[4]">
+                                            Saturday
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <div className="flex flex-row">
+                                            <img 
+                                                className="w-[30] h-[30]"
+                                                src="https://raw.githubusercontent.com/metno/weathericons/refs/heads/main/weather/png/heavysnowshowersandthunder_day.png" 
+                                                alt="temperature"
+                                            />
+                                            <span className="font-medium text-[18px] text-gray-700 ml-[5] mt-[4]">
+                                                22<span className="font-normal text-[12px]"> °C</span>
+                                            </span>
+                                        </div>
+                                        <span className="font-normal text-[12px] text-gray-500 text-center mt-[4]">
+                                            Sunday
+                                        </span>
+                                    </div>
                                 </div>
-                                
                             </div>
-                            <div className="w-full border-t border-gray-100 mt-[20]"></div>
 
-                            <div className="flex flex-row justify-between mt-[20]">
-                                <div className="flex flex-col">
-                                    <div className="flex flex-row">
-                                        <img 
-                                            className="w-[23] h-[23]"
-                                            src="https://img.icons8.com/windows/96/water.png" 
-                                            alt="temperature"
-                                        />
-                                        <span className="font-medium text-[18px] text-gray-700 ml-[5]">
-                                            60<span className="font-normal text-[12px]"> %</span>
-                                        </span>
+                            <div className="w-full ml-[30] mt-[40] border border-[1px] border-gray-200 rounded-xl px-[20] py-[20]">
+
+                                <div className="flex flex-row">
+                                    
+                                    <div className="w-[220] h-[80]">           
+                                        <AQIRadialGauge aqiValue={Number(150) || 0} />
                                     </div>
-                                    <span className="font-normal text-[12px] text-gray-500 text-center">
-                                        Humidity
-                                    </span>
-                                </div>
-                                <div className="flex flex-col">
-                                    <div className="flex flex-row">
-                                        <img 
-                                            className="w-[23] h-[23]"
-                                            src="https://img.icons8.com/material-outlined/96/rain--v1.png" 
-                                            alt="temperature"
-                                        />
-                                        <span className="font-medium text-[18px] text-gray-700 ml-[5]">
-                                            96<span className="font-normal text-[12px]"> %</span>
-                                        </span>
+                                    <div className="ml-[-90] w-[228]">
+                                        <div className="flex flex-row justify-between">
+                                            
+                                            <div className="flex flex-col px-[15] pt-[22]">
+                                                <span className="font-semibold text-[18px] text-gray-800">
+                                                    Moderate
+                                                </span>
+                                                <span className="font-normal text-[13px] text-gray-500 mt-[-1]">
+                                                    Air Quality
+                                                </span>
+                                            </div>
+                                            
+                                            <div className="flex flex-row justify-end pt-[18]">
+                                                <span className="font-medium text-[42px] text-black">
+                                                    25
+                                                </span>
+                                                <span className="font-medium text-[12px] text-gray-500">
+                                                    AQI
+                                                </span>
+                                            </div>
+
+                                        </div>
                                     </div>
-                                    <span className="font-normal text-[12px] text-gray-500 text-center">
-                                        Percipitation
-                                    </span>
+
                                 </div>
-                                <div className="flex flex-col">
-                                    <div className="flex flex-row">
-                                        <img 
-                                            className="w-[23] h-[23]"
-                                            src="https://img.icons8.com/ios-glyphs/90/wind--v1.png" 
-                                            alt="temperature"
-                                        />
-                                        <span className="font-medium text-[18px] text-gray-700 ml-[5]">
-                                            150<span className="font-normal text-[12px]"> ms</span>
-                                        </span>
+
+                                <div className="w-full border-t border-gray-100 mt-[25]"></div>
+
+                                  <div className="flex flex-row justify-between mt-[0]"> 
+
+                                     <div className="flex flex-row justify-between mt-[10]">
+                                        <div className="flex flex-col">
+                                            <div className="flex flex-row">
+                                                <img 
+                                                    className="w-[60] h-[60]"
+                                                    src="https://airquality.aqi.in/public/sensors-meta-json-v2/sensor-icons/pm25.svg" 
+                                                    alt="temperature"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col mt-[-5]">
+                                                <span className="font-medium text-[18px] text-gray-700 ml-[5] text-center">
+                                                    36<span className="font-normal text-[12px]"> µg/m³</span>
+                                                </span>
+                                                <span className="font-normal text-[12px] text-gray-500 text-center mt-[4]">
+                                                    PM 2.5
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div> 
+
+                                    <div className="flex flex-row justify-between mt-[10]">
+                                        <div className="flex flex-col">
+                                            <div className="flex flex-row">
+                                                <img 
+                                                    className="w-[60] h-[60]"
+                                                    src="https://airquality.aqi.in/public/sensors-meta-json-v2/sensor-icons/pm10.svg" 
+                                                    alt="temperature"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col mt-[-5]">
+                                                <span className="font-medium text-[18px] text-gray-700 ml-[5] text-center">
+                                                    76<span className="font-normal text-[12px]"> µg/m³</span>
+                                                </span>
+                                                <span className="font-normal text-[12px] text-gray-500 text-center mt-[4]">
+                                                    PM 10
+                                                </span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <span className="font-normal text-[12px] text-gray-500 text-center">
-                                        Wind
-                                    </span>
-                                </div>
+
+                                    <div className="flex flex-row justify-between mt-[10]">
+                                        <div className="flex flex-col">
+                                            <div className="flex flex-row">
+                                                <img 
+                                                    className="w-[60] h-[60]"
+                                                    src="https://airquality.aqi.in/public/sensors-meta-json-v2/sensor-icons/co.svg" 
+                                                    alt="temperature"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col mt-[-5]">
+                                                <span className="font-medium text-[18px] text-gray-700 ml-[5] text-center">
+                                                    409<span className="font-normal text-[12px]"> ppb</span>
+                                                </span>
+                                                <span className="font-normal text-[12px] text-gray-500 text-center mt-[4]">
+                                                    Carbon
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>           
+
+                                </div> 
+
+                                              
+                                
                             </div>
 
                         </div>
