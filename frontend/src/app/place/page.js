@@ -141,8 +141,9 @@ export default async function PlacesPage() {
                                         Nestled in the verdant hills of the Western Ghats, Wayanad is one of Kerala’s most enchanting districts, known for its unspoiled natural beauty, rich biodiversity, 
                                         and cultural heritage. Situated at an altitude ranging from 700 to 2100 meters above sea level, Wayanad offers a refreshing escape from the heat of the plains and 
                                         is a favorite destination for nature lovers, trekkers, and wildlife enthusiasts alike. Its name is believed to be derived from the words “Vayal Nadu”, meaning the 
-                                        “land of paddy fields,” reflecting its long-standing connection with agriculture.
-                                        What makes Wayanad truly special is its scenic landscape. The district is covered with mist-clad mountains, lush forests, and sprawling plantations of coffee, tea, 
+                                        “land of paddy fields,” reflecting its long-standing connection with agriculture.<br/><br/>
+
+                                        Wayanad is a land of enchantment, where the lush greenery, waterfalls, and cascading streams create a mesmerizing landscape that beckons visitors to immerse
                                         and spices. Winding roads lined with greenery open into valleys dotted with waterfalls, caves, and serene lakes. The climate is cool and pleasant throughout the 
                                         year, making it a year-round destination. The monsoon season, in particular, paints Wayanad in vibrant shades of green, bringing its waterfalls and streams to 
                                         life.
@@ -187,7 +188,7 @@ export default async function PlacesPage() {
                                     
                                 </div>
 
-                                <div className="flex flex-row justify-between mt-[25]">
+                                {/* <div className="flex flex-row justify-between mt-[25]">
                                     <div className="flex flex-col">
                                         <div className="flex flex-row">
                                             <img 
@@ -233,7 +234,7 @@ export default async function PlacesPage() {
                                             Wind
                                         </span>
                                     </div>
-                                </div>
+                                </div> */}
 
                                 <div className="w-full border-t border-gray-100 mt-[25]"></div>
 
@@ -286,7 +287,7 @@ export default async function PlacesPage() {
                                 </div>
                             </div>
 
-                            <div className="w-full ml-[30] mt-[40] border border-[1px] border-gray-200 rounded-xl px-[20] py-[20]">
+                            <div className="w-full ml-[30] mt-[30] border border-[1px] border-gray-200 rounded-xl px-[20] py-[20]">
 
                                 <div className="flex flex-row">
                                     
@@ -296,7 +297,7 @@ export default async function PlacesPage() {
                                     <div className="ml-[-90] w-[228]">
                                         <div className="flex flex-row justify-between">
                                             
-                                            <div className="flex flex-col px-[15] pt-[22]">
+                                            <div className="flex flex-col px-[15] pt-[24]">
                                                 <span className="font-semibold text-[18px] text-gray-800">
                                                     Moderate
                                                 </span>
@@ -319,7 +320,7 @@ export default async function PlacesPage() {
 
                                 </div>
 
-                                <div className="w-full border-t border-gray-100 mt-[25]"></div>
+                                {/* <div className="w-full border-t border-gray-100 mt-[25]"></div>
 
                                   <div className="flex flex-row justify-between mt-[0]"> 
 
@@ -383,10 +384,68 @@ export default async function PlacesPage() {
                                         </div>
                                     </div>           
 
-                                </div> 
+                                </div>  */}
 
                                               
                                 
+                            </div>
+
+                            <div className="w-full ml-[30] mt-[30] border border-[1px] border-gray-200 rounded-xl px-[20] pb-[25]">
+
+                                {/* <div className="w-full mt-[16] pt-[10] ">
+                                    <span className='font-medium text-[20px] text-black'>
+                                        Seasonal travel tips
+                                    </span>
+                                </div>
+
+                                <div className="w-full border-t border-gray-100 mt-[15]"></div> */}
+
+                                <div className="flex flex-row justify-between pt-[30]">
+                                    <div className="w-[80] h-[80] bg-gray-100 border border-gray-300 rounded-md justify-center items-center flex flex-row">
+                                        <span className="font-semibold text-[26px] text-gray-600 p-[10px]">
+                                            JAN
+                                        </span>
+                                    </div>
+                                    <div className="flex-1 px-[20]">
+                                        <div className="flex flex-col items-center justify-center mt-[20]">
+                                            <div className="flex flex-row">
+                                                <img 
+                                                    src="https://www.svgrepo.com/show/409876/plane.svg"
+                                                    alt="peak season"
+                                                    className="w-[16] h-[16] mt-[2]"
+                                                />
+                                                <span className="font-medium text-[16px] text-gray-800 ml-[5]">
+                                                    Peak Season
+                                                </span>
+                                            </div>
+                                            <span className="font-normal text-[13px] text-gray-500">
+                                                Most popular time
+                                            </span>
+                                        </div>
+                                        <div className="w-full border-t border-gray-100 mt-[14]"></div>
+                                    </div>
+                                    <div className="w-[80] h-[80] bg-gray-100 border border-gray-300 rounded-md justify-center items-center flex flex-row">
+                                        <span className="font-semibold text-[26px] text-gray-600 p-[10px]">
+                                            DEC
+                                        </span>
+                                    </div>
+                                </div>
+
+                                {/* <div className="w-full border-t border-gray-100 mt-[25]"></div> */}
+
+                                <div className="w-full flex flex-col">
+                                    <span className="font-medium text-[14px] text-gray-800 mt-[25]">
+                                        What to expect : <span className="font-normal text-[14px] text-gray-500 mt-[20]">
+                                            Breezy weather, clear skies, and lush greenery.
+                                        </span>
+                                    </span>
+                                    <span className="font-medium text-[14px] text-gray-800 mt-[15]">
+                                        Things you will love : <span className="font-normal text-[14px] text-gray-500 mt-[20]">
+                                            Pleasant temperatures, vibrant festivals, and a variety of local events.
+                                        </span>
+                                    </span>
+                                </div>
+
                             </div>
 
                         </div>
