@@ -4,17 +4,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useAtom } from "jotai";
 import { useRouter } from 'next/navigation';
 import { locationFilterAtom } from "@/dataSets/currentUserSelectionLocationFiltorAtom";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function HomeLocationsIntraction({ locationList }) {
     ////States and constants
     const router = useRouter();
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const [currentSelectedLocation, setCurrentSelectedLocation] = useAtom(locationFilterAtom);
     const [thsViewIsActive, setThsViewIsActive] = useState(false);
     ////
     const [direction, setDirection] = useState(0);
     const [startIndex, setStartIndex] = useState(0);
-    const maxVisible = 5;
+    const maxVisible = isMobile ? 2 : 5;
     ////Remove SSR image
     useEffect(() => {
         const ssrImage = document.getElementById('locationSSR');
@@ -82,7 +85,7 @@ export default function HomeLocationsIntraction({ locationList }) {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={startIndex}
-                            className="flex flex-row gap-x-[15px] px-[20px]"
+                            className="flex flex-row gap-x-[5px] md:gap-x-[15px] px-[10px] md:px-[20px]"
                             initial={{ x: 100, opacity: 0 }}
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: -100, opacity: 0 }}
@@ -102,18 +105,18 @@ export default function HomeLocationsIntraction({ locationList }) {
                                 <div
                                     onClick={() => userSelectedAnLocation(location)} 
                                     key={index}
-                                    className={`h-[302px] bg-gray-100 border border-gray-200 rounded-2xl relative max-w-full overflow-hidden cursor-pointer 
+                                    className={`h-[180px] md:h-[302px] bg-gray-100 border border-gray-200 rounded-lg md:rounded-2xl relative max-w-full overflow-hidden cursor-pointer 
                                         ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
                                     }
                                 >
                                     <img
-                                        className="w-full h-full rounded-2xl object-cover"
+                                        className="w-full h-full rounded-lg md:rounded-2xl object-cover"
                                         src={location?.location_full_image}
                                         alt={"Trending location image " + location?.location_name}
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-lg md:rounded-2xl" />
                                     <div className="absolute inset-0 rounded-2xl flex flex-row items-end justify-start">
-                                        <span className="text-white text-lg font-medium text-lg px-[10px] pb-[10px] truncate w-full overflow-hidden whitespace-nowrap text-ellipsis">
+                                        <span className="text-white text-md md:text-lg font-medium px-[10px] pb-[10px] truncate w-full overflow-hidden whitespace-nowrap text-ellipsis">
                                             {location?.location_name}
                                         </span>
                                     </div>

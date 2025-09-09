@@ -2,13 +2,17 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ListingPageAdItemsListerCard from "@/components/Listing/ListingPageAdItemsListerCard";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function HomeAdListingIntration({ adListingData, globalSiteUrl, type, viewType, noSsrMode }) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////States and constants
     const [thsViewIsActive, setThsViewIsActive] = useState(noSsrMode);
     const [direction, setDirection] = useState(0);
     const [startIndex, setStartIndex] = useState(0);
-    let maxVisible = type === 2 ? 4 : 3;
+    let maxVisible = type === 2 ? 4 : isMobile ? 1 : 3;
+    ////
     if(viewType && viewType == 2){
         maxVisible = 3
     }
@@ -44,7 +48,7 @@ export default function HomeAdListingIntration({ adListingData, globalSiteUrl, t
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={startIndex}
-                            className={`flex flex-row px-[20] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[15]'}`}
+                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[5px] md:gap-x-[15px]'}`}
                             initial={{ x: 100, opacity: 0 }}
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: -100, opacity: 0 }}

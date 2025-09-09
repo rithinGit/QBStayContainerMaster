@@ -81,7 +81,7 @@ export default function UserAccountHeader() {
     ////
     return (
         <>
-            <div className="flex flex-row justify-end">
+            <div className="flex flex-row justify-end hidden md:flex">
                 <GlobalQbilaHolder />
                 {isInLoginActiveSession && userSessionDataSet && (
                         <>

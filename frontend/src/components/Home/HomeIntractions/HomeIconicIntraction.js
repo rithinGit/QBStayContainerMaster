@@ -4,17 +4,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useAtom } from "jotai";
 import { useRouter } from 'next/navigation';
 import { locationFilterAtom } from "@/dataSets/currentUserSelectionLocationFiltorAtom";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
     ////States and constants
     const router = useRouter();
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const [currentSelectedLocation, setCurrentSelectedLocation] = useAtom(locationFilterAtom);
     const [thsViewIsActive, setThsViewIsActive] = useState(noSsrMode);
     ////
     const [direction, setDirection] = useState(0);
     const [startIndex, setStartIndex] = useState(0);
-    const maxVisible = type === 2 ? 4 : 5;
+    const maxVisible = type === 2 ? 4 : isMobile ? 2 : 5;
     ////Remove SSR image
     useEffect(() => {
         const ssrImage = document.getElementById('iconicSSR');
@@ -80,7 +83,7 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={startIndex}
-                            className={`flex flex-row px-[20] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[15]'}`}
+                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[5px] md:gap-x-[15px]'}`}
                             initial={{ x: 100, opacity: 0 }}
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: -100, opacity: 0 }}
@@ -103,16 +106,16 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
                                     className={`bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer 
                                         ${type === 2 
                                         ? `h-[180] rounded-lg ${visibleLocations.length < maxVisible ? 'w-[289]' : 'flex-1'}` 
-                                        : `h-[302] rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
+                                        : `h-[180px] md:h-[302px] rounded-lg md:rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
                                         }`
                                     }
                                 >
                                     <img 
-                                        className={`w-full h-full object-cover ${type === 2 ? 'rounded-lg' : 'rounded-2xl'}`}
+                                        className={`w-full h-full object-cover ${type === 2 ? 'rounded-lg' : 'rounded-lg md:rounded-2xl'}`}
                                         src={location?.place_image}
                                         alt={"Trending location image " + location?.place_name}
                                     />
-                                    <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl ${type === 2 ? 'rounded-lg' : 'rounded-2xl'}`} />
+                                    <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl ${type === 2 ? 'rounded-lg' : 'rounded-lg md:rounded-2xl'}`} />
                                     {location?.place_distance > 0 && (
                                         <div className="absolute right-[0] top-[15] px-1.5 py-0.5 bg-[#672e88] rounded-l-md flex flex-row items-center justify-center">
                                             <span className="text-white font-normal text-xs">
@@ -123,14 +126,14 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
                                     <div className="absolute inset-0 rounded-2xl flex flex-col items-end justify-end">
                                         <span 
                                             className={`text-white truncate w-full overflow-hidden whitespace-nowrap text-ellipsis 
-                                                ${type === 2 ? 'font-normal text-base px-[10]' : 'font-medium text-lg px-[10]'}`
+                                                ${type === 2 ? 'font-normal text-base px-[10]' : 'font-medium text-md md:text-lg px-[10]'}`
                                             }
                                         >
                                             {location?.place_name}
                                         </span>
                                         <span
                                             className={`text-gray-200 truncate w-full overflow-hidden whitespace-nowrap text-ellipsis 
-                                                ${type === 2 ? 'font-normal text-xs px-[10] pb-[10]' : 'font-normal text-sm px-[10] pb-[10]'}`
+                                                ${type === 2 ? 'font-normal text-xs px-[10] pb-[10]' : 'font-normal text-xs md:text-sm px-[10] pb-[10]'}`
                                             } 
                                         >
                                             {location?.location_district_name} . {location?.location_state_name}

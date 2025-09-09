@@ -5,16 +5,19 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useAtom } from "jotai";
 import { useRouter } from 'next/navigation';
 import { currentUserSelectionFilterAtom } from "@/dataSets/currentUserSelectionFilterAtom";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function HomeCategoryIntraction({ subCategoryList }) {
     ////Constants and states
     const router = useRouter();
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const [currentUserSelectedFilter, setCurrentUserSelectedFilter] = useAtom(currentUserSelectionFilterAtom);
     const [thsViewIsActive, setThsViewIsActive] = useState(false);
     ////
     const [startIndex, setStartIndex] = useState(0);
-    const visibleCount = 6;
+    const visibleCount = isMobile ? 4 : 6;
     ////Remove SSR placeholder image
     useEffect(() => {
         const ssrImage = document.getElementById('categorySSR');
@@ -59,10 +62,10 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
     return (
         <>
             {thsViewIsActive && (
-                <div className="flex flex-row mt-[80px] items-center">
+                <div className="flex flex-row mt-[30px] md:mt-[80px] items-center">
                     {/* Left Arrow */}
                     <div
-                        className={`w-[45px] h-[45px] rounded-full border border-gray-200 flex items-center justify-center cursor-pointer ${
+                        className={`hidden md:flex w-[45px] h-[45px] rounded-full border border-gray-200 items-center justify-center cursor-pointer ${
                             startIndex === 0 ? 'pointer-events-none opacity-80' : ''
                         }`}
                         onClick={() => handleMove('prev')}
@@ -92,15 +95,15 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
                                         key={index}
                                         className="flex-1 items-center justify-center flex flex-col cursor-pointer group"
                                     >
-                                        <div className="w-[80px] h-[80px] rounded-full border border-gray-200 flex items-center justify-center">
+                                        <div className="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full border border-gray-200 flex items-center justify-center">
                                             <img
-                                                className="w-[35px] h-[35px]"
+                                                className="w-[25px] h-[25px] md:w-[35px] md:h-[35px]"
                                                 src={subCategory?.sub_category_image || ""}
                                                 alt={subCategory?.sub_category_name || "Category Icon"}
                                             />
                                         </div>
                                         <div className="mt-[10px] text-center">
-                                            <span className="text-base text-gray-800 font-normal">
+                                            <span className="text-[13px] md:text-base text-gray-800 font-normal">
                                                 {subCategory?.sub_category_name || "Category"}
                                             </span>
                                         </div>
@@ -111,7 +114,7 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
                     </div>
                     {/* Right Arrow */}
                     <div
-                        className={`w-[45px] h-[45px] rounded-full border border-gray-200 flex items-center justify-center cursor-pointer ${
+                        className={`hidden md:flex w-[45px] h-[45px] rounded-full border border-gray-200 items-center justify-center cursor-pointer ${
                             startIndex + visibleCount >= subCategoryList.length
                                 ? 'pointer-events-none opacity-80'
                                 : ''

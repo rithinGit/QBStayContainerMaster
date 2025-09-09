@@ -99,14 +99,14 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                     ${
                         fromWhere === 1 
                             ? numberOfAds < 3 
-                            ? 'w-[384]' 
+                            ? 'md:w-[384] flex-1' 
                             : 'flex-1' 
                             : 'flex-1'
                     }
                     ${
                         viewType == 2 ? 
                             'rounded-lg' : 
-                            'rounded-2xl'
+                            'rounded-lg md:rounded-2xl'
                     }`
                 }
                 key={index}
@@ -115,7 +115,7 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                     <motion.div
                         key={startIndex}
                         className={`relative 
-                            ${viewType == 2 ? 'h-[170] rounded-lg' : 'h-[240] rounded-2xl'}`
+                            ${viewType == 2 ? 'h-[170] rounded-lg' : 'h-[240] rounded-lg md:rounded-2xl'}`
                         }
                         //initial={{ x: 100, opacity: 0 }}
                         //animate={{ x: 0, opacity: 1 }}
@@ -130,13 +130,13 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                         }}
                     >
                         <img 
-                            className={`w-full object-cover h-full rounded-t-2xl 
-                                ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-2xl'}`
+                            className={`w-full object-cover h-full
+                                ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-lg md:rounded-t-2xl'}`
                             }
                             src={globalSiteUrl+"/"+currenImageOnViewUrl}
                             alt="Ad repeat image"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent rounded-t-2xl h-full" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent rounded-t-lg md:rounded-t-2xl h-full" />
                         <div className="absolute inset-0 rounded-2xl flex flex-row items-end justify-start"></div> 
                         {theAdMasterItem?.breakfast_na == 0 && (
                             <div 

@@ -10,18 +10,18 @@ export default function HomePageAdListing({adListingData}) {
     ////
     return (
         <>
-            <div className="w-full mt-[70] px-[20] flex flex-row justify-between">
+            <div className="w-full mt-[30] md:mt-[70] px-[10] md:px-[20] flex flex-row justify-between">
                 <div className="flex flex-col">
-                    <span className="text-2xl font-medium text-black">
+                    <span className="text-lg md:text-2xl font-medium text-black">
                         Top trending bookings
                     </span>
-                    <span className="text-base font-normal text-gray-600 mt-[8]">
+                    <span className="hidden md:block text-base font-normal text-gray-600 mt-[8]">
                         April 2025 Chart Topping Hotel Bookings
                     </span>
                 </div>
                 <HomeShowMoreCommon/>
             </div>
-            <div className="w-full mt-[30]">
+            <div className="w-full mt-[15] md:mt-[30]">
                 {/* SSR */}
                 <div className="flex flex-row gap-x-[20] px-[20]" id="adListingSSR">
                     {adListingData.slice(0, 3).map((adItem, index) => (

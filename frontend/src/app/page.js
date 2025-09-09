@@ -95,7 +95,7 @@ export default async function HomePage() {
     return (
         <>
             <div className='flex flex-row justify-center'>
-                <div className='lg:w-[1240] md:w-[768]'>
+                <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
                     {/* <HomePageHeading/>
                     <HomePageTabSelect/>

@@ -5,7 +5,7 @@ export default function HomePageCategory({subCategoryList}) {
     return (
         <>
             {/* SSR */}
-            <div className="px-[20]">
+            <div className="px-[5] md:px-[20]">
                 <div className="flex flex-row mt-[80]" id="categorySSR">
                     <div className="w-[45] h-[45] rounded-full border border-gray-200 mt-[30] flex items-center justify-center">
                         <ChevronLeftIcon className="w-[20px] h-[20px] text-gray-800" />

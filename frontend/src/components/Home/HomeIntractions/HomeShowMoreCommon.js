@@ -15,7 +15,7 @@ export default function HomeShowMoreCommon() {
     return (
         <div 
             onClick={() => redirectToListingPage()}
-            className="flex flex-row items-center gap-x-[5] cursor-pointer group"
+            className="hidden md:flex flex-row items-center gap-x-[5] cursor-pointer group"
         >
             <span className="text-[14px] font-normal text-gray-800 group-hover:underline group-hover:text-black">
                 Show More

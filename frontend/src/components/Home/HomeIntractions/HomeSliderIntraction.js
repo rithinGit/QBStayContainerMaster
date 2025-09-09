@@ -78,7 +78,7 @@ export default function HomeSliderIntraction({ sliderContent }) {
     return (
         <>
             {thsViewIsActive && (
-                <div className="w-full h-[500px] bg-gray-100 rounded-2xl mt-[60px] relative overflow-hidden select-none">
+                <div className="w-full h-[210px] md:h-[500px] bg-gray-100 rounded-2xl mt-[25px] md:mt-[60px] relative overflow-hidden select-none">
                     <AnimatePresence exitBeforeEnter>
                         {/* Map through the slider content but only display the current slide */}
                         <motion.div 

@@ -170,7 +170,7 @@ export default function HomeSearchManage({ viewType }) {
             ) : (
                 <div className="w-full h-[54] items-center justify-center flex flex-row relative">
                     <div 
-                        className={`w-[500] h-full border border-gray-300 bg-gray-50 rounded-full flex flex-row
+                        className={`w-full md:w-[500] h-full border border-gray-300 bg-gray-50 rounded-full flex flex-row
                             ${!isOpen ? 'box_contain_shadow_header' : ''}`
                         }
                         ref={triggerRef}
@@ -181,8 +181,8 @@ export default function HomeSearchManage({ viewType }) {
                                 className='w-[34%] h-full cursor-pointer overflow-hidden'
                             >
                                 <div className='flex flex-col pl-[15%] pr-[2%] mt-[7]'>
-                                    <span className="font-medium text-gray-800 text-sm">Where to?</span>
-                                    <span className="text-gray-500 text-xs font-normal truncate">
+                                    <span className="font-medium text-gray-800 text-[13px] md:text-sm">Where to?</span>
+                                    <span className="text-gray-500 md:text-xs text-[12px] font-normal truncate">
                                         {theLocationSelectionText(currentSelectedLocation)}
                                     </span>
                                 </div>
@@ -193,8 +193,8 @@ export default function HomeSearchManage({ viewType }) {
                                 id='CheckInCheckOutHold'
                             >
                                 <div className='flex flex-col pl-[10%] border-l border-r border-gray-200 mt-[7] pr-[2%]'>
-                                    <span className="font-medium text-gray-800 text-sm">When?</span>
-                                    <span className="text-gray-500 text-xs font-normal truncate">
+                                    <span className="font-medium text-gray-800 text-[13px] md:text-sm">When?</span>
+                                    <span className="text-gray-500 md:text-xs text-[12px] font-normal truncate">
                                         {theSelectedDatesText(currentSelectedDate)}
                                     </span>
                                 </div>
@@ -208,8 +208,8 @@ export default function HomeSearchManage({ viewType }) {
                                     className='flex flex-col pl-[10%] pr-[56] h-full pt-[7]'
                                     id='WhoHoldRoomAdult'
                                 >
-                                    <span className="font-medium text-gray-800 text-sm">Who?</span>
-                                    <span className="text-gray-500 text-xs font-normal truncate">
+                                    <span className="font-medium text-gray-800 text-[13px] md:text-sm">Who?</span>
+                                    <span className="text-gray-500 md:text-xs text-[12px] font-normal truncate">
                                         {theSelectedGuestsText(currentSelectedGuest)}
                                     </span>
                                 </div>
