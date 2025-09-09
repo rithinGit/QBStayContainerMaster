@@ -447,10 +447,133 @@ export default async function PlacesPage() {
                                 </div>
 
                             </div>
+                            
 
                         </div>
 
-                    </div>                   
+                    </div>
+
+                    <div className="w-full">
+  {/* Header */}
+  <div className="w-full mt-[70px] px-[20px] flex flex-row justify-between">
+    <div className="flex flex-col">
+      <span className="text-2xl font-medium text-black">Stay at iconic locations</span>
+      <span className="text-base font-normal text-gray-600 mt-[8px]">
+        India's Top Iconic Locations And Destinations
+      </span>
+    </div>
+    <div className="flex flex-row items-center gap-x-[5px] cursor-pointer group">
+      <span className="text-[14px] font-normal text-gray-800 group-hover:underline group-hover:text-black">
+        Show More
+      </span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth="1.5"
+        stroke="currentColor"
+        aria-hidden="true"
+        className="w-[25px] h-[25px] text-gray-800 group-hover:text-black"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"
+        />
+      </svg>
+    </div>
+  </div>
+
+  {/* Locations */}
+  <div className="relative overflow-hidden">
+    <div
+      className="flex flex-row px-[20px] gap-x-[15px]"
+      draggable="false"
+      style={{ opacity: 1, transform: "none", userSelect: "none", touchAction: "pan-y" }}
+    >
+      {/* Card Example */}
+      <div className="bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer h-[302px] rounded-2xl flex-1">
+        <img
+          className="w-full h-full object-cover rounded-2xl"
+          alt="Trending location image Fort Kochi"
+          src="https://media-cdn.tripadvisor.com/media/photo-s/06/cf/17/e9/view-from-the-hotel.jpg"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl"></div>
+        <div className="absolute inset-0 rounded-2xl flex flex-col items-end justify-end">
+          <span className="text-white truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-medium text-lg px-[10px]">
+            Fort Kochi
+          </span>
+          <span className="text-gray-200 truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-normal text-sm px-[10px] pb-[10px]">
+            Ernakulam . Kerala
+          </span>
+        </div>
+      </div>
+
+      {/* Repeat other cards */}
+      <div className="bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer h-[302px] rounded-2xl flex-1">
+        <img
+          className="w-full h-full object-cover rounded-2xl"
+          alt="Trending location image Silent Valley National Park"
+          src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/d3/51/1f/silent-valley-national.jpg?w=1200&h=1200&s=1"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl"></div>
+        <div className="absolute inset-0 rounded-2xl flex flex-col items-end justify-end">
+          <span className="text-white truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-medium text-lg px-[10px]">
+            Silent Valley National Park
+          </span>
+          <span className="text-gray-200 truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-normal text-sm px-[10px] pb-[10px]">
+            Palakkad . Kerala
+          </span>
+        </div>
+      </div>
+      <div className="bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer h-[302px] rounded-2xl flex-1">
+        <img
+          className="w-full h-full object-cover rounded-2xl"
+          alt="Trending location image Silent Valley National Park"
+          src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/d3/51/1f/silent-valley-national.jpg?w=1200&h=1200&s=1"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl"></div>
+        <div className="absolute inset-0 rounded-2xl flex flex-col items-end justify-end">
+          <span className="text-white truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-medium text-lg px-[10px]">
+            Silent Valley National Park
+          </span>
+          <span className="text-gray-200 truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-normal text-sm px-[10px] pb-[10px]">
+            Palakkad . Kerala
+          </span>
+        </div>
+      </div>
+      <div className="bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer h-[302px] rounded-2xl flex-1">
+        <img
+          className="w-full h-full object-cover rounded-2xl"
+          alt="Trending location image Silent Valley National Park"
+          src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/d3/51/1f/silent-valley-national.jpg?w=1200&h=1200&s=1"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-2xl"></div>
+        <div className="absolute inset-0 rounded-2xl flex flex-col items-end justify-end">
+          <span className="text-white truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-medium text-lg px-[10px]">
+            Silent Valley National Park
+          </span>
+          <span className="text-gray-200 truncate w-full overflow-hidden whitespace-nowrap text-ellipsis font-normal text-sm px-[10px] pb-[10px]">
+            Palakkad . Kerala
+          </span>
+        </div>
+      </div>
+
+      {/* Add the remaining 3 cards similarly... */}
+
+    </div>
+
+    {/* Right Arrow */}
+    <div className="hidden sm:block absolute right-[0] top-[50%] -translate-y-1/2 z-10">
+      <div className="w-[40px] h-[40px] cursor-pointer">
+        <div className="bg-white rounded-full border border-gray-700 flex justify-center items-center w-full h-full">
+          <img className="w-[25px] h-[25px]" alt="Right arrow" src="/images/arrow_right.png" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+               
 
                 </div>
             </div>
