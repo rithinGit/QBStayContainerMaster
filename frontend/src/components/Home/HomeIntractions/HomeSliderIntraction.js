@@ -78,7 +78,7 @@ export default function HomeSliderIntraction({ sliderContent }) {
     return (
         <>
             {thsViewIsActive && (
-                <div className="w-full h-[210px] md:h-[500px] bg-gray-100 rounded-2xl mt-[25px] md:mt-[60px] relative overflow-hidden select-none">
+                <div className="w-full h-[210px] md:h-[500px] bg-gray-400 md:bg-gray-100 rounded-lg md:rounded-2xl mt-[30px] md:mt-[60px] relative overflow-hidden select-none">
                     <AnimatePresence exitBeforeEnter>
                         {/* Map through the slider content but only display the current slide */}
                         <motion.div 
@@ -107,7 +107,7 @@ export default function HomeSliderIntraction({ sliderContent }) {
                         >
                             <img
                                 
-                                className="w-full h-full rounded-2xl object-cover pointer-events-none border border-gray-200 "
+                                className="w-full h-full rounded-lg md:rounded-2xl object-cover pointer-events-none border border-gray-200"
                                 src={sliderContent?.[currentSlide]?.imageLocation}
                                 alt={`Slider ${currentSlide + 1}`}
                                 loading={currentSlide === 0 ? 'eager' : 'lazy'}

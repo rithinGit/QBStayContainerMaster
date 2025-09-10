@@ -8,13 +8,16 @@ export default function HomePageIconic({iconicLocations}) {
     ////
     return (
         <>
-            <div className="w-full mt-[30] md:mt-[70] px-[10] md:px-[20] flex flex-row justify-between">
+            <div className="w-full mt-[40] md:mt-[70] px-[10] md:px-[20] flex flex-row justify-between">
                 <div className="flex flex-col">
                     <span className="text-lg md:text-2xl font-medium text-black">
                         Stay at iconic locations
                     </span>
                     <span className="hidden md:block text-base font-normal text-gray-600 mt-[8]">
                         India's Top Iconic Locations And Destinations
+                    </span>
+                    <span className="block md:hidden text-sm font-normal text-gray-500 mt-[4]">
+                        India's Top Iconic Locations
                     </span>
                 </div>
                 <HomeShowMoreCommon/>

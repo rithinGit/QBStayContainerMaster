@@ -106,7 +106,7 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
                                     className={`bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer 
                                         ${type === 2 
                                         ? `h-[180] rounded-lg ${visibleLocations.length < maxVisible ? 'w-[289]' : 'flex-1'}` 
-                                        : `h-[180px] md:h-[302px] rounded-lg md:rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
+                                        : `h-[200px] md:h-[302px] rounded-lg md:rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
                                         }`
                                     }
                                 >

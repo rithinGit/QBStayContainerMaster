@@ -8,7 +8,7 @@ export default function HomePageLocations({locationList}) {
     ////
     return (
         <>
-            <div className="w-full mt-[30] md:mt-[70] px-[10] md:px-[20] flex flex-row justify-between">
+            <div className="w-full mt-[40] md:mt-[70] px-[10] md:px-[20] flex flex-row justify-between">
                 <div className="flex flex-col">
                     <span className="text-lg md:text-2xl font-medium text-black">
                         Explore trending locations
@@ -16,10 +16,13 @@ export default function HomePageLocations({locationList}) {
                     <span className="hidden md:block text-base font-normal text-gray-600 mt-[8]">
                         2025’s Travelers’ Choice Awards Best of the Best Beaches
                     </span>
+                    <span className="block md:hidden text-sm font-normal text-gray-500 mt-[4]">
+                        2025’s Travelers’ Choice Awards
+                    </span>
                 </div>
                 <HomeShowMoreCommon/>
             </div>
-            <div className="w-full mt-[15] md:mt-[30] relative">
+            <div className="w-full mt-[20] md:mt-[30] relative">
                 {/* SSR */}
                 <div className="flex flex-row gap-x-[20] px-[20]" id="locationSSR">
                     {locationList.slice(0, 5).map((location, index) => (

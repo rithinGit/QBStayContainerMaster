@@ -95,7 +95,7 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
         <>
             <div 
                 onClick={() => theUserSelectedAnAdFromTheListing(theAdMasterItem)}
-                className={`relative max-w-full overflow-hidden border border-gray-200 cursor-pointer group 
+                className={`relative max-w-full overflow-hidden border border-gray-200 md:border-gray-200 cursor-pointer group 
                     ${
                         fromWhere === 1 
                             ? numberOfAds < 3 

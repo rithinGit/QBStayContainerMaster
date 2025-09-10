@@ -62,7 +62,7 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
     return (
         <>
             {thsViewIsActive && (
-                <div className="flex flex-row mt-[30px] md:mt-[80px] items-center">
+                <div className="flex flex-row mt-[40px] md:mt-[80px] items-center">
                     {/* Left Arrow */}
                     <div
                         className={`hidden md:flex w-[45px] h-[45px] rounded-full border border-gray-200 items-center justify-center cursor-pointer ${
@@ -77,7 +77,7 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={startIndex}
-                                className="flex justify-around"
+                                className="flex md:justify-around justify-between md:px-[0px] px-[5px]"
                                 initial={{ x: 100, opacity: 0 }}
                                 animate={{ x: 0, opacity: 1 }}
                                 exit={{ x: -100, opacity: 0 }}
@@ -93,9 +93,9 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
                                     <div 
                                         onClick={() => userClickedSubcategoryFromList(subCategory)}
                                         key={index}
-                                        className="flex-1 items-center justify-center flex flex-col cursor-pointer group"
+                                        className="items-center justify-center flex flex-col cursor-pointer group"
                                     >
-                                        <div className="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full border border-gray-200 flex items-center justify-center">
+                                        <div className="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full border border-gray-300 md:border-gray-200 flex items-center justify-center">
                                             <img
                                                 className="w-[25px] h-[25px] md:w-[35px] md:h-[35px]"
                                                 src={subCategory?.sub_category_image || ""}

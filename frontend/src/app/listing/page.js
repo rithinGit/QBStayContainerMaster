@@ -13,7 +13,7 @@ export default function ListingPage() {
     return (
         <>
             <div className='flex flex-row justify-center'>
-                <div className='lg:w-[1240] md:w-[768]'>
+                <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
                     <div className="w-full flex flex-row px-[20] gap-[35]">
                         <div className="mt-[71px] w-[300]">

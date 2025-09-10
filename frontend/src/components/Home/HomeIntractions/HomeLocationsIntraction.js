@@ -105,7 +105,7 @@ export default function HomeLocationsIntraction({ locationList }) {
                                 <div
                                     onClick={() => userSelectedAnLocation(location)} 
                                     key={index}
-                                    className={`h-[180px] md:h-[302px] bg-gray-100 border border-gray-200 rounded-lg md:rounded-2xl relative max-w-full overflow-hidden cursor-pointer 
+                                    className={`h-[200px] md:h-[302px] bg-gray-100 border md:border-gray-200 border-gray-300 rounded-lg md:rounded-2xl relative max-w-full overflow-hidden cursor-pointer 
                                         ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
                                     }
                                 >

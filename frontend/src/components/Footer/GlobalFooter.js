@@ -3,10 +3,10 @@ import Link from "next/link";
 export default function GlobalFooter() {
     return (
         <>
-            <div className="flex flex-row justify-center w-full mt-[100]">
-                <div className='lg:w-[1200] md:w-[768]'>
-                    <div className="flex flex-row justify-between border-t-1 border-gray-100 pt-[40]">
-                        <div className="">
+            <div className="flex flex-row justify-center w-full mt-[60] md:mt-[100]">
+                <div className='lg:w-[1200] md:w-[768] w-full px-[10]'>
+                    <div className="flex flex-row justify-between border-t-1 md:border-gray-100 border-gray-200 pt-[40] md:pt-[40]">
+                        <div className="md:block hidden">
                             <div className="w-[150] mt-[6]">
                                 <img src="/images/main_logo.svg" alt="QbStay Footer Logo"/>
                             </div>
@@ -120,11 +120,14 @@ export default function GlobalFooter() {
                             </div>
                         </div>
                     </div>
-                    <div className="w-full h-[70] border-t-1 border-gray-100 mt-[50]">
+                    <div className="w-full h-[70] border-t-1 border-gray-100 mt-[40] md:mt-[50]">
                         <div className="w-full h-full flex flex-row items-center justify-between">
                             <div className="flex-1">
-                                <span className="font-normal text-xs text-gray-700">
+                                <span className="hidden md:block font-normal text-xs text-gray-700">
                                     © 2019-2025 QBSTAY. All rights reserved
+                                </span>
+                                <span className="block md:hidden font-medium text-xs text-gray-700">
+                                    © 2019-2025 QBSTAY
                                 </span>
                             </div>
                             <div className="">

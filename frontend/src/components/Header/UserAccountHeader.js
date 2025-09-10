@@ -81,7 +81,7 @@ export default function UserAccountHeader() {
     ////
     return (
         <>
-            <div className="flex flex-row justify-end hidden md:flex">
+            <div className="flex flex-row justify-end">
                 <GlobalQbilaHolder />
                 {isInLoginActiveSession && userSessionDataSet && (
                         <>
@@ -118,10 +118,10 @@ export default function UserAccountHeader() {
                     <div className="flex flex-row justify-end">
                         <div 
                             onClick={() => setLoginOrRegisterOn(true)}
-                            className='w-[90] h-[42] mt-[6] bg-[#e62252] rounded-full flex flex-row items-center justify-center
-                            transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer ml-[30]'
+                            className='hidden md:flex w-[90] h-[42] mt-[6] bg-[#e62252] rounded-full flex-row items-center justify-center
+                            transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer md:ml-[30]'
                         >
-                            <span className='font-medium text-[13px] text-white'>
+                            <span className='font-medium md:text-[13px] text-white'>
                                 Sign In
                             </span>
                         </div>  
