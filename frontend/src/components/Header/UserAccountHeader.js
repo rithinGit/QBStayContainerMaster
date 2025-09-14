@@ -91,15 +91,15 @@ export default function UserAccountHeader() {
                             >
                                 <BellAlertIcon className="w-[25] h-[25] text-gray-600" />
                             </div> */}
-                            <div className="w-[5] h-[34] mr-[10] mt-[9] border-r border-gray-200"></div>
-                            <div className="w-[40] h-[40] mr-[5] items-center justify-center flex flex-row mt-[7]">
+                            <div className="w-[5] h-[22] md:h-[34] mr-[6] md:mr-[10] mt-[10] md:mt-[9] border-r border-gray-200"></div>
+                            <div className="w-[40] h-[40] mr-[5] items-center justify-center flex flex-row pt-[5] md:pt-[0] md:mt-[7]">
                                 <span className="font-medium">Hi,</span>
                             </div>
                             <div 
                                 ref={accountDropDownRef}
                                 onClick={() => userClickedAccountInfoDropDown()}
                                 id="userAvatarHolder"
-                                className="w-[54] h-[54] cursor-pointer border border-gray-100 rounded-full"
+                                className="w-[40] h-[40] md:w-[54] md:h-[54] cursor-pointer border border-gray-100 rounded-full"
                             >
                                 <img
                                     className="w-full h-full rounded-full"
@@ -115,17 +115,34 @@ export default function UserAccountHeader() {
                     </>
                 )}
                 {!isInLoginActiveSession && (
-                    <div className="flex flex-row justify-end">
+                    <>
+                        <div className="hidden md:flex flex-row justify-end">
+                            <div 
+                                onClick={() => setLoginOrRegisterOn(true)}
+                                className='hidden md:flex w-[90] h-[42] mt-[6] bg-[#e62252] rounded-full flex-row items-center justify-center
+                                transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer md:ml-[30]'
+                            >
+                                <span className='font-medium md:text-[13px] text-white'>
+                                    Sign In
+                                </span>
+                            </div>  
+                        </div>
                         <div 
+                            className="flex md:hidden flex-row justify-end" 
                             onClick={() => setLoginOrRegisterOn(true)}
-                            className='hidden md:flex w-[90] h-[42] mt-[6] bg-[#e62252] rounded-full flex-row items-center justify-center
-                            transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer md:ml-[30]'
                         >
-                            <span className='font-medium md:text-[13px] text-white'>
-                                Sign In
-                            </span>
-                        </div>  
-                    </div>    
+                            <div className="w-[8] h-[22] mr-[0] mt-[10] border-r border-gray-300"></div>
+                            <div 
+                                onClick={() => setLoginOrRegisterOn(true)}
+                                className='flex w-[63] h-[42] mt-[0] rounded-full flex-row items-center justify-end
+                                transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer md:ml-[30]'
+                            >
+                                <span className='font-medium text-[16px] text-black'>
+                                    Login
+                                </span>
+                            </div>  
+                        </div>
+                    </>    
                 )}
             </div>
             {showErrorToastState && 

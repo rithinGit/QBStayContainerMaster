@@ -37,8 +37,8 @@ export default function GlobalHeader({viewType}) {
             )}
             {isMobile && (
                 <>
-                    <div className="flex flex-row w-full pt-[15] px-[10] justify-between">
-                        <div className="w-[130] mt-[0]">
+                    <div className="flex flex-row w-full mt-[15] px-[10] justify-between overflow-hidden h-[41]">
+                        <div className="w-[139] mt-[0]">
                             <img 
                                 onClick={navigateToHomePageFromHere}
                                 src="/images/main_logo.svg" 

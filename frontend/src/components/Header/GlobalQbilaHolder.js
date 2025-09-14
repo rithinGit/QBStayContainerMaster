@@ -26,7 +26,7 @@ export default function GlobalQbilaHolder({detailPageData,globalSiteUrl}) {
         <>
             <div 
                 onClick={() => userClieckedQbilaThisAdHere()}
-                className="md:mr-[22] h-[44] w-[44] md:h-[54] md:w-[54] rounded-full mt-[-6] md:mt-[-1] relative cursor-pointer"
+                className="md:mr-[22] mr-[10] h-[44] w-[44] md:h-[54] md:w-[54] rounded-full mt-[-6] md:mt-[-1] relative cursor-pointer"
             >
                 <DotLottieReact
                     src="/animations/qbila_icon_ai.lottie"
