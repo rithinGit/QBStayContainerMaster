@@ -3,7 +3,7 @@
 export default function ListingPageDynamicHeaderOne() {
     return (
         <>
-            <div className="w-full">
+            <div className="w-full hidden md:block">
                 <div className="flex flex-row">
                     <div className="flex-1 mt-[5]">
                         <span className="text-[25px] font-semibold text-gray-800">

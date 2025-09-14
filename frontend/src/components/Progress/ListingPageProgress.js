@@ -3,7 +3,7 @@
 export default function ListingPageProgress({ numberOfItems }) {
     return (
         <>
-            <div className="grid grid-cols-2 gap-x-[15] gap-y-[15] mt-[11]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[15] gap-y-[15] mt-[11]">
                 {Array.from({ length: numberOfItems }).map((_, index) => (
                     <div className="flex-1 relative max-w-full overflow-hidden border border-gray-200 rounded-2xl" key={index}>
                         <div className="h-[240] bg-gray-200 animate-pulse">

@@ -15,11 +15,11 @@ export default function ListingPage() {
             <div className='flex flex-row justify-center'>
                 <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
-                    <div className="w-full flex flex-row px-[20] gap-[35]">
-                        <div className="mt-[71px] w-[300]">
+                    <div className="w-full flex flex-row gap-[35] px-[10] md:px-[20]">
+                        <div className="mt-[71px] w-[300] hidden md:block">
                             <ListingMasterFilterHolder/>
                         </div>
-                        <div className="mt-[63px] w-[880]">
+                        <div className="mt-[15] md:mt-[63px] w-full md:w-[880]">
                             <ListingMainAdListings/>
                         </div>
                         {/*  */}

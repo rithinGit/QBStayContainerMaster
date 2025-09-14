@@ -190,7 +190,7 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
                 Array.isArray(theAdListDataSetArray) &&
                 theAdListDataSetArray.length > 0 ? (
                     <div className="min-h-[500]">
-                        <div className="grid grid-cols-2 gap-x-[15] gap-y-[15] mt-[7]">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[15] gap-y-[15] mt-[15] md:mt-[7]">
                             {theAdListDataSetArray.map((adItem, index) => (
                                 <ListingPageAdItemsListerCard 
                                     key={index}
