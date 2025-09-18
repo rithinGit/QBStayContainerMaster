@@ -5,8 +5,11 @@ import { useRouter } from 'next/navigation';
 import { storePreviousPage } from "@/helpers/thePreviousPageManager";
 import { createAndReturnAdUrlFromData } from "@/helpers/createAdUrlFromData";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function ListingPageAdItemsListerCard({index, theAdMasterItem, globalSiteUrl, fromWhere, numberOfAds, viewType}) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const router = useRouter();
     ////
@@ -107,7 +110,8 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                         viewType == 2 ? 
                             'rounded-lg' : 
                             'rounded-lg md:rounded-2xl'
-                    }`
+                    }
+                    ${isMobile && fromWhere == 1 ? 'flex-none w-[90%]' : ''}`
                 }
                 key={index}
             >

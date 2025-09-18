@@ -17,7 +17,7 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
     ////
     const [direction, setDirection] = useState(0);
     const [startIndex, setStartIndex] = useState(0);
-    const maxVisible = type === 2 ? 4 : isMobile ? 2 : 5;
+    const maxVisible = type === 2 ? 4 : isMobile ? locationList?.length : 5;
     ////Remove SSR image
     useEffect(() => {
         const ssrImage = document.getElementById('iconicSSR');
@@ -79,25 +79,27 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
     return (
         <>
             {thsViewIsActive && (
-                <div className="relative overflow-hidden">
+                <div className="relative md:overflow-hidden overflow-x-auto scrollbar-hide md:mr-[0] mr-[8]">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={startIndex}
-                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[5px] md:gap-x-[15px]'}`}
-                            initial={{ x: 100, opacity: 0 }}
-                            animate={{ x: 0, opacity: 1 }}
-                            exit={{ x: -100, opacity: 0 }}
-                            transition={{ duration: 0.4 }}
-                            drag="x"
-                            dragConstraints={{ left: 0, right: 0 }}
-                            dragElastic={0.1}
-                            onDragEnd={(event, info) => {
+                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[8px] md:gap-x-[15px]'}`}
+                            {...(!isMobile && {
+                                initial: { x: 100, opacity: 0 },
+                                animate: { x: 0, opacity: 1 },
+                                exit: { x: -100, opacity: 0 },
+                                transition: { duration: 0.4 },
+                                drag: "x",
+                                dragConstraints: { left: 0, right: 0 },
+                                dragElastic: 0.1,
+                                onDragEnd: (event, info) => {
                                 if (info.offset.x < -100) {
                                     handleNext();
                                 } else if (info.offset.x > 100) {
                                     handlePrev();
                                 }
-                            }}
+                                },
+                            })}
                         >
                             {visibleLocations.map((location, index) => (
                                 <div
@@ -106,8 +108,9 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
                                     className={`bg-gray-100 border border-gray-200 relative max-w-full overflow-hidden cursor-pointer 
                                         ${type === 2 
                                         ? `h-[180] rounded-lg ${visibleLocations.length < maxVisible ? 'w-[289]' : 'flex-1'}` 
-                                        : `h-[200px] md:h-[302px] rounded-lg md:rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
-                                        }`
+                                        : `h-[250px] md:h-[302px] rounded-lg md:rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
+                                        }
+                                        ${isMobile ? 'flex-none w-[190]' : ''}`
                                     }
                                 >
                                     <img 

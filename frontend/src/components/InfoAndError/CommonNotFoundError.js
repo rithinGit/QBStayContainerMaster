@@ -3,24 +3,24 @@ import Link from 'next/link';
 export default function CommonNotFoundError() {
     return (
         <>
-            <div className="w-full h-[700] flex flex row justify-center items-center">
+            <div className="w-full h-[700] md:flex flex-row justify-center items-center">
                 
-                <div className="w-[350] h-[350] mt-[50]">
-                    <img src="/images/404_image.png" alt="404" className="w-full" />
+                <div className="w-full md:w-[350] h-[200] md:h-[350] mt-[30] md:mt-[50] flex flex-row justify-center items-center">
+                    <img src="/images/404_image.png" alt="404" className="w-[50%] md:w-full" />
                 </div>
 
-                <div className="h-[350] mt-[60] pl-[40]">
+                <div className="mt-[60] pl-[40]">
                     <div className="">
                         <span className="text-2xl font-light text-gray-800">Error 404</span>
                     </div>
                     <div className="border-b border-black w-[60]"></div>
                     <div className="mt-[20]">
-                        <span className="text-[60px] font-medium text-gray-800">
+                        <span className="text-[40px] md:text-[60px] font-medium text-gray-800">
                             there is
                         </span>
                     </div>
-                    <div className="mt-[-20]">
-                        <span className="text-[60px] font-medium text-gray-800">
+                    <div className="md:mt-[-20] mt-[-10]">
+                        <span className="text-[40px] md:text-[60px] font-medium text-gray-800">
                             light in here too.
                         </span>
                     </div>

@@ -8,6 +8,7 @@ import HomePageAppAd from '@/components/Home/HomePageAppAd';
 import GlobalFooter from '@/components/Footer/GlobalFooter';
 import { getHomePageDataItems } from '@/api/apiServices';
 import CommonNotFoundError from '@/components/InfoAndError/CommonNotFoundError';
+import '@/styles/CommonStyleAdHere.css';
 
 // export const metadata = {
 //     title: 'Home',

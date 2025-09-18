@@ -17,7 +17,7 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
     const [thsViewIsActive, setThsViewIsActive] = useState(false);
     ////
     const [startIndex, setStartIndex] = useState(0);
-    const visibleCount = isMobile ? 4 : 6;
+    const visibleCount = isMobile ? subCategoryList?.length : 6;
     ////Remove SSR placeholder image
     useEffect(() => {
         const ssrImage = document.getElementById('categorySSR');
@@ -73,27 +73,29 @@ export default function HomeCategoryIntraction({ subCategoryList }) {
                         <ChevronLeftIcon className="w-[20px] h-[20px] text-gray-800" />
                     </div>
                     {/* Categories with drag + animation */}
-                    <div className="flex-1 overflow-hidden">
+                    <div className="flex-1 md:overflow-hidden overflow-x-auto scrollbar-hide md:mr-[0] mr-[8]">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={startIndex}
-                                className="flex md:justify-around justify-between md:px-[0px] px-[5px]"
-                                initial={{ x: 100, opacity: 0 }}
-                                animate={{ x: 0, opacity: 1 }}
-                                exit={{ x: -100, opacity: 0 }}
-                                transition={{ duration: 0.4 }}
-                                drag="x"
-                                dragConstraints={{ left: 0, right: 0 }}
-                                onDragEnd={(e, info) => {
-                                    if (info.offset.x < -100) handleMove('next');
-                                    else if (info.offset.x > 100) handleMove('prev');
-                                }}
+                                className="flex md:justify-around md:px-[0px] px-[5] md:gap-x-[0px] gap-x-[30]"
+                                {...(!isMobile && {
+                                    initial: { x: 100, opacity: 0 },
+                                    animate: { x: 0, opacity: 1 },
+                                    exit: { x: -100, opacity: 0 },
+                                    transition: { duration: 0.4 },
+                                    drag: "x",
+                                    dragConstraints: { left: 0, right: 0 },
+                                    onDragEnd: (e, info) => {
+                                        if (info.offset.x < -100) handleMove("next");
+                                        else if (info.offset.x > 100) handleMove("prev");
+                                    },
+                                })}
                             >
                                 {visibleCategories.map((subCategory, index) => (
                                     <div 
                                         onClick={() => userClickedSubcategoryFromList(subCategory)}
                                         key={index}
-                                        className="items-center justify-center flex flex-col cursor-pointer group"
+                                        className="flex-none md:flex items-center justify-center flex flex-col cursor-pointer group"
                                     >
                                         <div className="w-[60px] h-[60px] md:w-[80px] md:h-[80px] rounded-full border border-gray-300 md:border-gray-200 flex items-center justify-center">
                                             <img

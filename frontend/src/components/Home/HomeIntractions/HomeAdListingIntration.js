@@ -11,7 +11,7 @@ export default function HomeAdListingIntration({ adListingData, globalSiteUrl, t
     const [thsViewIsActive, setThsViewIsActive] = useState(noSsrMode);
     const [direction, setDirection] = useState(0);
     const [startIndex, setStartIndex] = useState(0);
-    let maxVisible = type === 2 ? 4 : isMobile ? 1 : 3;
+    let maxVisible = type === 2 ? 4 : isMobile ? adListingData?.length : 3;
     ////
     if(viewType && viewType == 2){
         maxVisible = 3
@@ -44,25 +44,27 @@ export default function HomeAdListingIntration({ adListingData, globalSiteUrl, t
     return (
         <>
             {thsViewIsActive && (
-                <div className="relative overflow-hidden">
+                <div className="relative md:overflow-hidden overflow-x-auto scrollbar-hide md:mr-[0] mr-[8]">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={startIndex}
-                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[5px] md:gap-x-[15px]'}`}
-                            initial={{ x: 100, opacity: 0 }}
-                            animate={{ x: 0, opacity: 1 }}
-                            exit={{ x: -100, opacity: 0 }}
-                            transition={{ duration: 0.4 }}
-                            drag="x"
-                            dragConstraints={{ left: 0, right: 0 }}
-                            dragElastic={0.1}
-                            onDragEnd={(event, info) => {
-                                if (info.offset.x < -100) {
+                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[10px] md:gap-x-[15px]'}`}
+                            {...(!isMobile && {
+                                initial: { x: 100, opacity: 0 },
+                                animate: { x: 0, opacity: 1 },
+                                exit: { x: -100, opacity: 0 },
+                                transition: { duration: 0.4 },
+                                drag: "x",
+                                dragConstraints: { left: 0, right: 0 },
+                                dragElastic: 0.1,
+                                onDragEnd: (event, info) => {
+                                    if (info.offset.x < -100) {
                                     handleNext();
-                                } else if (info.offset.x > 100) {
+                                    } else if (info.offset.x > 100) {
                                     handlePrev();
+                                    }
                                 }
-                            }}
+                            })}
                         >
                             {visibleAdListing.map((adItem, index) => (
                                 <ListingPageAdItemsListerCard
