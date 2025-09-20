@@ -385,7 +385,7 @@ export default function ListingSelectedFilterItems() {
     ////
     return (
         <>
-            <div className="flex-row w-full mt-[14] pb-[6] hidden md:flex">
+            <div className="flex flex-row w-full md:mt-[14] md:pb-[6]">
                 <div className="flex flex-row w-full">
                     <div className="flex w-full">
                         <div className="flex-1 overflow-hidden">

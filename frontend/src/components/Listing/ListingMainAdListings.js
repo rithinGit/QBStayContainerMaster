@@ -1,5 +1,6 @@
 import ListingPageAdItemWorker from "./ListingPageAdItemWorker";
 import ListingPageDynamicHeaderOne from "./ListingPageDynamicHeaderOne";
+import ListingPageFabAndSideBar from "./ListingPageFabAndSideBar";
 import ListingSelectedFilterItems from "./ListingSelectedFilterItems";
 
 
@@ -12,6 +13,7 @@ export default function ListingMainAdListings() {
             <ListingPageDynamicHeaderOne/>
             <ListingSelectedFilterItems/>
             <ListingPageAdItemWorker globalSiteUrl={globalSiteUrl}/>
+            <ListingPageFabAndSideBar/>
         </>
     );
 }

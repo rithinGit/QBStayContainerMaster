@@ -110,7 +110,7 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
                                         ? `h-[180] rounded-lg ${visibleLocations.length < maxVisible ? 'w-[289]' : 'flex-1'}` 
                                         : `h-[250px] md:h-[302px] rounded-lg md:rounded-2xl ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}`
                                         }
-                                        ${isMobile ? 'flex-none w-[190]' : ''}`
+                                        ${isMobile ? 'flex-none w-[48%]' : ''}`
                                     }
                                 >
                                     <img 

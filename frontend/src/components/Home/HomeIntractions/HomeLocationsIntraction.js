@@ -109,7 +109,7 @@ export default function HomeLocationsIntraction({ locationList }) {
                                     key={index}
                                     className={`h-[250px] md:h-[302px] bg-gray-100 border md:border-gray-200 border-gray-300 rounded-lg md:rounded-2xl relative max-w-full overflow-hidden cursor-pointer 
                                         ${visibleLocations.length < maxVisible ? 'w-[224]' : 'flex-1'}
-                                        ${isMobile ? 'flex-none w-[190]' : ''}`
+                                        ${isMobile ? 'flex-none w-[48%]' : ''}`
                                     }
                                 >
                                     <img

@@ -54,12 +54,12 @@ export default function LoginOrRegisterWindow({isLoginOrRegisterOn,setLoginOrReg
             {isLoginOrRegisterOn && (
                 <div className="fixed top-0 left-0 w-full h-full z-[100]">
                     <div className="absolute top-0 left-0 w-full h-full bg-black opacity-80 pointer-events-none"></div>
-                    <div className="relative flex items-center justify-center w-full h-full">
+                    <div className="relative flex items-center justify-center w-full h-full px-[5] md:px-[0]">
                         <div 
                             ref={theLoginRegisterWindowRef}
                             className="w-[900] h-[600] bg-white rounded-lg flex flex-row"
                         >
-                            <div className="w-[500] h-full flex flex-col items-center justify-center">
+                            <div className="w-full md:w-[500] h-full flex flex-col items-center justify-center">
                                 <div className="w-full h-[50]">
                                     <img
                                         src="/images/main_logo.svg"
@@ -130,7 +130,7 @@ export default function LoginOrRegisterWindow({isLoginOrRegisterOn,setLoginOrReg
                                     </div>
                                 </div>
                             </div>
-                            <div className="w-[400] h-full relative">
+                            <div className="hidden md:block w-[400] h-full relative">
                                 <img
                                     src="/images/bg_login.png"
                                     alt="Login or Register"

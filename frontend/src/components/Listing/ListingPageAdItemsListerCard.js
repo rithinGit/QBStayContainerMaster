@@ -111,7 +111,7 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                             'rounded-lg' : 
                             'rounded-lg md:rounded-2xl'
                     }
-                    ${isMobile && fromWhere == 1 ? 'flex-none w-[90%]' : ''}`
+                    ${isMobile && fromWhere == 1 ? 'flex-none w-[98%]' : ''}`
                 }
                 key={index}
             >
