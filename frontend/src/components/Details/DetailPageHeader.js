@@ -37,7 +37,7 @@ export default function DetailPageHeader({detailPageData,globalSiteUrl,fromWhere
     ////
     return (
         <>
-            <div className='flex flex-row h-[30] mt-[45] px-[20] items-center justify-between'>
+            <div className='hidden md:flex flex-row h-[30] md:mt-[45] mt-[25] md:px-[20] px-[10] items-center justify-between'>
                 <div className='flex flex-row items-center'>
                     {previousPageData && (
                         <>
@@ -45,9 +45,9 @@ export default function DetailPageHeader({detailPageData,globalSiteUrl,fromWhere
                                 onClick={() => goToThePreviousLocationHere(previousPageData?.location)}
                                 className='cursor-pointer'
                             >
-                                <ArrowLongLeftIcon className="w-[25] h-[25] text-gray-400 hover:text-[#e62252]" />
+                                <ArrowLongLeftIcon className="hidden md:block w-[25] h-[25] text-gray-400 hover:text-[#e62252]" />
                             </div>
-                            <div className='pl-[15]'>
+                            <div className='md:pl-[15]'>
                                 <span 
                                     onClick={() => goToThePreviousLocationHere(previousPageData?.location)}
                                     className='font-normal text-sm text-gray-500 cursor-pointer hover:text-[#e62252]'

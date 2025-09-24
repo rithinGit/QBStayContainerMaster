@@ -2,10 +2,13 @@
 import { useEffect, useState } from "react";
 import HomeAdListingIntration from "../Home/HomeIntractions/HomeAdListingIntration";
 import { getListingPageAdsFilterActivated } from "@/api/apiServices";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function DetailPageRelatedAds({detailPageData,globalSiteUrl}) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
-    const numberOfDummyProgress = 3;
+    const numberOfDummyProgress = isMobile ? 1 : 3;
     const [isGettingDataProgress, setIsGettingDataProgress] = useState(false);
     const [theAdListArrayDataSet, setTheAdListArrayDataSet] = useState([]);
     const [dontShowThisSection, setDontShowThisSection] = useState(false);
@@ -95,7 +98,7 @@ export default function DetailPageRelatedAds({detailPageData,globalSiteUrl}) {
         <>
             {!dontShowThisSection && (
                 <>
-                    <div className="w-full px-[20] mt-[60]">
+                    <div className="w-full md:px-[20] px-[10] mt-[60]">
                         <div>
                             <span className="font-medium text-lg text-black">
                                 More Options
@@ -103,7 +106,7 @@ export default function DetailPageRelatedAds({detailPageData,globalSiteUrl}) {
                         </div>
                     </div>
                     <div className="w-full mt-[20]">
-                        <div className="flex flex-row gap-x-[20] px-[20]">
+                        <div className="flex flex-row md:gap-x-[20] gap-x-[10] md:px-[20] px-[10]">
                             {isGettingDataProgress && (
                                 <>
                                     {Array.from({ length: numberOfDummyProgress }).map((_, index) => (
@@ -119,7 +122,7 @@ export default function DetailPageRelatedAds({detailPageData,globalSiteUrl}) {
                             <HomeAdListingIntration 
                                 adListingData={theAdListArrayDataSet} 
                                 globalSiteUrl={globalSiteUrl}
-                                viewType={2}
+                                viewType={isMobile ? 1 : 2}
                                 type={2}
                                 noSsrMode={true}
                             />

@@ -16,7 +16,7 @@ export default async function DetailPageMasterHolder({detailPageData,globalSiteU
     ////
     ////
     return (
-        <div className=''>
+        <div className='w-full overflow-hidden'>
             <DetailPageHeader 
                 detailPageData={detailPageData}
                 globalSiteUrl={globalSiteUrl}
@@ -26,8 +26,8 @@ export default async function DetailPageMasterHolder({detailPageData,globalSiteU
                 detailPageData={detailPageData}
                 globalSiteUrl={globalSiteUrl}
             />
-            <div className='flex flex-row mt-[30] px-[20] gap-x-[20]'>
-                <div className='w-[790]'>
+            <div className='md:flex md:flex-row md:mt-[30] mt-[20] md:px-[20] px-[10] gap-x-[20]'>
+                <div className='md:w-[790] w-full'>
                     <DetailPageTitle 
                         detailPageData={detailPageData} 
                     />
@@ -43,7 +43,7 @@ export default async function DetailPageMasterHolder({detailPageData,globalSiteU
                     />
                     <DetailPageImportant/>
                 </div>
-                <div className='w-[400]'>
+                <div className='md:w-[400] w-full'>
                     <DetailPagePriceSection 
                         detailPageData={detailPageData}
                     />

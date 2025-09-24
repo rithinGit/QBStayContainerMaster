@@ -398,7 +398,7 @@ export default function ListingSelectedFilterItems() {
                                     <div 
                                         onClick={() => theScrollingRef.current.scrollLeft -= 200}
                                         className="absolute left-0 top-[3] z-10 bg-white border-[1.5] border-gray-300 shadow-md rounded-full w-[30] h-[30] 
-                                        flex flex-row items-center justify-center cursor-pointer"
+                                        hidden md:flex flex-row items-center justify-center cursor-pointer"
                                     >
                                         <ChevronLeftIcon className="w-[18] h-[18] text-gray-600"/>
                                     </div>
@@ -469,7 +469,7 @@ export default function ListingSelectedFilterItems() {
                                     <div 
                                         onClick={() => theScrollingRef.current.scrollLeft += 200}
                                         className="absolute right-0 top-[3] z-10 bg-white border-[1.5] border-gray-300 shadow-md rounded-full w-[30] h-[30] 
-                                        flex flex-row items-center justify-center cursor-pointer"
+                                        hidden md:flex flex-row items-center justify-center cursor-pointer"
                                     >
                                         <ChevronRightIcon className="w-[18] h-[18] text-gray-600"/>
                                     </div>

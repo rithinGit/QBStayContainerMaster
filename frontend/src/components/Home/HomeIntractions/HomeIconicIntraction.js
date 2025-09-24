@@ -11,6 +11,7 @@ export default function HomeIconicIntraction({ locationList,type,noSsrMode }) {
     const router = useRouter();
     ////Check is mobile
     const isMobile = useIsMobile();
+    console.log("isMobile: ", isMobile);
     ////
     const [currentSelectedLocation, setCurrentSelectedLocation] = useAtom(locationFilterAtom);
     const [thsViewIsActive, setThsViewIsActive] = useState(noSsrMode);

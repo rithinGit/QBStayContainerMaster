@@ -46,9 +46,9 @@ export default function DetailPageImageGallery({theAdCompleteImages,globalSiteUr
                 <div className="relative flex items-center justify-center w-full h-full">
                     <div 
                         ref={imageGalleryRef}
-                        className="bg-white w-[800px] h-full flex flex-col"
+                        className="bg-white w-full md:w-[800px] h-full flex flex-col"
                     >
-                        <div className="w-full h-[85] flex flex-row px-[60]">
+                        <div className="w-full h-[85] flex flex-row md:px-[60] px-[10]">
                             <div className="w-[50] h-[50] mt-[30]">
                                 <div 
                                     onClick={() => imageGalleryEngaged(false)}
@@ -72,7 +72,7 @@ export default function DetailPageImageGallery({theAdCompleteImages,globalSiteUr
                                         if (index % 3 === 0) {
                                             // Full-width image
                                             acc.push(
-                                                <div key={`full-${index}`} className="w-full h-[300px] px-[60px] mt-[20px]">
+                                                <div key={`full-${index}`} className="w-full h-[300px] md:px-[60px] px-[10px] md:mt-[20px] mt-[10px]">
                                                     <div className="w-full h-full bg-gray-50 border border-gray-200 rounded-xl overflow-hidden">
                                                         <img
                                                             src={returnTheImageCompleteUrlHere(curr?.image_full_location)}
@@ -86,8 +86,8 @@ export default function DetailPageImageGallery({theAdCompleteImages,globalSiteUr
                                             // Start 2-column block
                                             const second = arr[index + 1];
                                             acc.push(
-                                                <div key={`pair-${index}`} className="w-full h-[300px] px-[60px] mt-[20px]">
-                                                    <div className="flex flex-row w-full h-full gap-x-[20px]">
+                                                <div key={`pair-${index}`} className="w-full h-[300px] md:px-[60px] px-[10px] md:mt-[20px] mt-[10px]">
+                                                    <div className="flex flex-row w-full h-full md:gap-x-[20px] gap-x-[10px]">
                                                         <div className="w-[50%] h-full">
                                                             <div className="w-full h-full bg-gray-50 border border-gray-200 rounded-xl overflow-hidden">
                                                                 <img

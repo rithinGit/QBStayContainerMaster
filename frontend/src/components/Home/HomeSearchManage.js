@@ -179,7 +179,7 @@ export default function HomeSearchManage({ viewType }) {
             ) : (
                 <div className="w-full h-[54] items-center justify-center flex flex-row relative">
                     <div 
-                        className={`w-full md:w-[500] h-full border border-gray-300 bg-gray-50 rounded-full flex flex-row
+                        className={`w-full md:w-[500] h-full border border-gray-300 bg-gray-50 md:rounded-full rounded-xl flex flex-row
                             ${!isOpen ? 'box_contain_shadow_header' : ''}`
                         }
                         ref={triggerRef}
@@ -225,7 +225,7 @@ export default function HomeSearchManage({ viewType }) {
                                 <div 
                                     onClick={() => theUserClickedSearchGoListing()}
                                     className="absolute top-0 right-0 w-[46] h-[46] bg-[#f93f6c] 
-                                    rounded-full items-center justify-center flex flex-row mt-[3] mr-[3] z-100"
+                                    md:rounded-full rounded-lg items-center justify-center flex flex-row mt-[3] mr-[3] z-100"
                                 >
                                     <MagnifyingGlassIcon className="w-[25] h-[25] text-white" />
                                 </div>

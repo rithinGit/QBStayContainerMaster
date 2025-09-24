@@ -74,7 +74,7 @@ export default function DetailPageMainFeature({detailPageData}) {
     ////
     return (
         <>
-            <div className='flex flex-row mt-[10] items-center'>
+            <div className='hidden md:flex flex-row mt-[10] items-center'>
                 <div className='h-[30]'>
                     <div className="h-[30] flex flex-row gap-x-[4] flex flex-row items-center justify-center">
                         {[...Array(starRatingForTheAd)].map((_, i) => (

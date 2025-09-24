@@ -5,6 +5,7 @@ import DetailPageMasterHolder from '@/components/Details/DetailPageMasterHolder'
 import CommonNotFoundError from '@/components/InfoAndError/CommonNotFoundError';
 import { extractAdIdFromUrl } from '@/helpers/extractAdIdFromUrl';
 import { cache } from 'react';
+import '@/styles/CommonStyleAdHere.css';
 
 // export const metadata = {
 //     title: 'Home',
@@ -116,7 +117,7 @@ export default async function DetailPage({ params , searchParams }) {
     return (
         <>
             <div className='flex flex-row justify-center'>
-                <div className='lg:w-[1240] md:w-[768]'>
+                <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
                     {/* Success Handling - Data is available */}
                     {data && data?.success && data?.data && (

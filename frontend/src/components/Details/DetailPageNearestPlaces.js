@@ -2,10 +2,13 @@
 import { useEffect, useState } from "react";
 import { getNearestIconicLocation } from "@/api/apiServices";
 import HomeIconicIntraction from "../Home/HomeIntractions/HomeIconicIntraction";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function DetailPageNearestPlaces({detailPageData}) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
-    const numberOfDummyProgress = 4;
+    const numberOfDummyProgress = isMobile ? 2 : 4;
     const [theIconicLocationProgress, setIsGettingDataProgress] = useState(false);
     const [theIconicLocationDataSet, setTheIconicLocationDataSet] = useState([]);
     const [dontShowThisSection, setDontShowThisSection] = useState(false);
@@ -88,7 +91,7 @@ export default function DetailPageNearestPlaces({detailPageData}) {
         <>
             {!dontShowThisSection && (
                 <>
-                    <div className="w-full px-[20] mt-[40]">
+                    <div className="w-full md:px-[20] px-[10] mt-[40]">
                         <div>
                             <span className="font-medium text-lg text-black">
                                 Nearest Attractions
@@ -96,7 +99,7 @@ export default function DetailPageNearestPlaces({detailPageData}) {
                         </div>
                     </div>
                     <div className="w-full mt-[20]">
-                        <div className="flex flex-row gap-x-[20] px-[20]">
+                        <div className="flex flex-row md:gap-x-[20] gap-x-[10] md:px-[20] px-[10]">
                             {theIconicLocationProgress && (
                                 <>
                                     {Array.from({ length: numberOfDummyProgress }).map((_, index) => (
@@ -111,7 +114,7 @@ export default function DetailPageNearestPlaces({detailPageData}) {
                         {!theIconicLocationProgress && theIconicLocationDataSet.length > 0 && (
                             <HomeIconicIntraction 
                                 locationList={theIconicLocationDataSet} 
-                                type={2}
+                                type={isMobile ? 1 : 2}
                                 noSsrMode={true}
                             />
                         )}

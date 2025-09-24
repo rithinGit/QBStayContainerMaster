@@ -1,7 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from "react";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function DetailPageAmeneties({detailPageData,globalSiteUrl}) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const amenityWrapperRef = useRef(null);
     ////
@@ -61,22 +64,24 @@ export default function DetailPageAmeneties({detailPageData,globalSiteUrl}) {
     return (
         <>
             {theDetailPageAmeneties && theDetailPageAmeneties.length > 0 && (
-                <div className='flex flex-col mt-[50]'>
-                    <span className='font-medium text-lg text-black'>
+                <div className='flex flex-col md:mt-[50] mt-[40]'>
+                    <span className='font-medium md:text-lg text-md text-black'>
                         Hotel Features
                     </span>
                     <div className='mt-[15] pr-[10]'>
                         <div 
                             ref={amenityWrapperRef}
-                            className={`flex flex-row flex-wrap gap-x-[12] gap-y-[12] overflow-hidden transition-all duration-300 ${!isExpanded ? 'max-h-[200px]' : ''}`}
+                            className={`flex flex-row flex-wrap gap-x-[12] gap-y-[12] overflow-hidden transition-all duration-300 
+                                ${!isExpanded ? !isMobile ? 'max-h-[200px]' : 'max-h-[160px]' : ''}
+                            `}
                         >
                             {theDetailPageAmeneties && theDetailPageAmeneties.length > 0 && theDetailPageAmeneties.map((amenity, index) => (
                                 <div
                                     key={index}
-                                    className="rounded-lg flex flex-col border border-[#eeeeee] px-[12px] py-[6px] bg-[#fdfdfd]"
+                                    className="rounded-lg flex flex-col border md:border-[#eeeeee] border-gray-300 px-[12px] py-[6px] bg-[#fdfdfd]"
                                 >
                                     <img
-                                        className="w-[50px] h-[50px]"
+                                        className="md:w-[50px] md:h-[50px] h-[30px] w-[30px]"
                                         src={amenity.amenity_image} // fallback
                                         style={{
                                             // filter: 'brightness(0) saturate(100%)'
