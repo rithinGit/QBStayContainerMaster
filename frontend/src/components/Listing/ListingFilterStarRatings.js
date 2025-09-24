@@ -32,7 +32,7 @@ export default function ListingFilterStarRatings({ theAttribute }) {
             <div className="border-b-1 border-gray-100 pb-[30]">
                 <div className="flex flex-row mt-[20] justify-between">
                     <div>
-                        <span className="text-[16px] font-medium text-gray-600">
+                        <span className="text-[16px] font-medium md:text-gray-600 text-black">
                             STAR RATING
                         </span>
                     </div>
@@ -44,7 +44,7 @@ export default function ListingFilterStarRatings({ theAttribute }) {
                         <div 
                             key={index}
                             onClick={() => userSelectedCommonCheckBox(attribute)}
-                            className={`flex-1 h-[40] rounded-md border-1 border-gray-200 flex flex-row justify-center cursor-pointer
+                            className={`flex-1 h-[40] rounded-md border-1 md:border-gray-200 border-gray-300 flex flex-row justify-center cursor-pointer
                                 ${
                                     checkTheSelectedAttributeItemInSelection(attribute)
                                     ? 'bg-[#f93f6c]'

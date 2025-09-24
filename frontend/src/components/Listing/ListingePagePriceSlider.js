@@ -172,7 +172,7 @@ export default function ListingePagePriceSlider({theAttribute}) {
             <div className="border-b-1 border-gray-100 pb-[30]">
                 <div className="flex flex-row mt-[20] justify-between">
                     <div>
-                        <span className="text-[16px] font-medium text-gray-600">
+                        <span className="text-[16px] font-medium md:text-gray-600 text-black">
                             PRICE RANGE
                         </span>
                     </div>

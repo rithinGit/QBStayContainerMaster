@@ -19,7 +19,7 @@ const EditTextFieldPrice = ({ value, onChange, type }) => {
     ////
     return (
         <div 
-            className="flex-1 h-[50px] border border-gray-200 rounded-md cursor-pointer"
+            className="flex-1 h-[50px] border md:border-gray-200 border-gray-300 rounded-md cursor-pointer"
             onClick={() => setIsEditing(true)}
             >
             <div

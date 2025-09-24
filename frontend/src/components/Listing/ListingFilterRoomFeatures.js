@@ -110,7 +110,7 @@ export default function ListingFilterRoomFeatures({ theAttribute,lastItem }) {
         <>
             <div className={`pb-[30px] ${!lastItem ? 'border-b border-gray-100' : ''}`}>
                 <div className="flex flex-row mt-[20px] justify-between">
-                    <span className="text-[16px] font-medium text-gray-600">TOP FEATURES</span>
+                    <span className="text-[16px] font-medium md:text-gray-600 text-black">TOP FEATURES</span>
                 </div>
                 {hasItems && (
                     <div 
@@ -129,7 +129,7 @@ export default function ListingFilterRoomFeatures({ theAttribute,lastItem }) {
                                 <div
                                     onClick={() => userSelectedTheAmenity(amenity)}
                                     key={index}
-                                    className={`group flex flex-row items-center rounded-md border border-gray-200 px-[8px] py-[5px] cursor-pointer
+                                    className={`group flex flex-row items-center rounded-md border md:border-gray-200 border-gray-300 px-[8px] py-[5px] cursor-pointer
                                         ${
                                             checkTheSelectedAttributeItemInSelection(amenity)
                                             ? 'bg-[#f93f6c]'

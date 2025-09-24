@@ -124,7 +124,7 @@ export default function ListingFilterItemSubCategory() {
         >
             <div className="flex flex-row mt-[20] justify-between">
                     <div>
-                        <span className="text-[16px] font-medium text-gray-600">
+                        <span className="text-[16px] font-medium md:text-gray-600 text-black">
                             TOP CATEGORY
                         </span>
                     </div>
@@ -159,7 +159,7 @@ export default function ListingFilterItemSubCategory() {
                                 <div
                                     onClick={() => userSelectedASubCategory(item)}
                                     key={index}
-                                    className={`group flex flex-col rounded-md border border-gray-200 px-[13px] py-[5px] cursor-pointer 
+                                    className={`group flex flex-col rounded-md border md:border-gray-200 border-gray-300 px-[13px] py-[5px] cursor-pointer 
                                         ${currentUserSelectedFilter?.sub_category === item?.sub_category_id
                                             ? 'bg-[#f93f6c]'
                                             //: 'hover:bg-[#f93f6c]'

@@ -128,7 +128,7 @@ export default function ListingTheMainSortWindow() {
         <div className="relative" ref={containerRef}>
             <div className="h-[37px] pl-[10px]">
                 <div
-                    className="h-[37px] flex flex-row justify-center rounded-md pl-[4] pr-[5] border border-gray-200 cursor-pointer pt-[6]"
+                    className="md:h-[37px] h-[34px] flex flex-row justify-center rounded-md pl-[4] pr-[5] border border-gray-200 cursor-pointer md:pt-[6] pt-[4]"
                     onClick={() => setShowDropdown((prev) => !prev)}
                 >
                     {/* {sortingList.find((item) => item.value === currentSelectedSort)?.icon} */}
@@ -140,7 +140,7 @@ export default function ListingTheMainSortWindow() {
                 </div>
             </div>
             {showDropdown && (
-                <div className="absolute top-[42px] right-0 w-[220] z-10 bg-white border border-gray-100 rounded-md shadow-xl z-100">
+                <div className="absolute md:top-[42px] top-[38px] right-0 w-[220] z-10 bg-white border border-gray-100 rounded-md shadow-xl z-100">
                     <div className="flex flex-col items-left justify-left py-[2] px-[2]">
                         {sortingList && sortingList.map((item, index) => (
                             <div

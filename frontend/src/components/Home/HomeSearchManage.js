@@ -11,8 +11,11 @@ import { locationFilterAtom } from '@/dataSets/currentUserSelectionLocationFilto
 import { theLocationSelectionText, theSelectedDatesText, theSelectedGuestsText } from '@/helpers/selectedSearchHeadHelper';
 import { currentDatesDataAtom } from '@/dataSets/cuurentDateSelectDataAtom';
 import { currentGuestsDataAtom } from '@/dataSets/currentGuestsDataAtom';
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 export default function HomeSearchManage({ viewType }) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const router = useRouter();
     const pathname = usePathname();
@@ -72,10 +75,16 @@ export default function HomeSearchManage({ viewType }) {
             setCurrentWindow(0);
         };
         document.addEventListener('mousedown', handleClickOutside);
-        window.addEventListener('resize', handleResize);
+        ////Resize hide only in web
+        if (!isMobile) {
+            window.addEventListener('resize', handleResize);
+        }
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
-            window.removeEventListener('resize', handleResize);
+            ////Not enabled on mobile
+            if (!isMobile) {
+                window.removeEventListener('resize', handleResize);
+            }
         };
         ////
     }, []);

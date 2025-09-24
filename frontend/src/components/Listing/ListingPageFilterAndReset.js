@@ -64,7 +64,7 @@ export default function ListingPageFilterAndReset() {
                                     }
                                 );
                             }}
-                            className="text-[13px] text-gray-600 font-normal cursor-pointer hover:text-[#e62252] transition-transform
+                            className="text-[13px] md:text-gray-600 text-gray-800 font-normal cursor-pointer hover:text-[#e62252] transition-transform
                             duration-300 ease-in-out hover:scale-105"
                         >
                             Reset All

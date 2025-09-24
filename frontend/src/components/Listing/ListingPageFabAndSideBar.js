@@ -34,7 +34,7 @@ export default function ListingPageFabAndSideBar({}) {
                             <div className="w-full h-full overflow-y-auto px-[15] py-[10] pb-[90]">
                                 <ListingMasterFilterHolder/>
                             </div>
-                            <div className="fixed w-full h-[80] bottom-[0] z-100 border border-t-gray-300 bg-white rounded-t-2xl flex flex-row items-center justify-end">
+                            <div className="fixed w-full h-[80] bottom-[0] z-100 border-t border-gray-300 bg-white rounded-t-2xl shadow-lg flex flex-row items-center justify-end">
                                 <div 
                                     onClick={() => userClickedOpenCloseTheFilter(false)}
                                     className="px-[15] h-[45] mr-[15] rounded-md flex items-center justify-center"

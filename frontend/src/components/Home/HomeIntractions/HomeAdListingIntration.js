@@ -48,7 +48,7 @@ export default function HomeAdListingIntration({ adListingData, globalSiteUrl, t
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={startIndex}
-                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[10px] md:gap-x-[15px]'}`}
+                            className={`flex flex-row px-[10px] md:px-[20px] ${type === 2 ? 'gap-x-[12]' : 'gap-x-[8px] md:gap-x-[15px]'}`}
                             {...(!isMobile && {
                                 initial: { x: 100, opacity: 0 },
                                 animate: { x: 0, opacity: 1 },

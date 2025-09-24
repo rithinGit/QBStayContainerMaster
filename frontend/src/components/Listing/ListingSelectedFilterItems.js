@@ -385,7 +385,7 @@ export default function ListingSelectedFilterItems() {
     ////
     return (
         <>
-            <div className="flex flex-row w-full md:mt-[14] md:pb-[6]">
+            <div className="flex flex-row w-full md:mt-[14] mt-[5] md:pb-[6] pb-[4]">
                 <div className="flex flex-row w-full">
                     <div className="flex w-full">
                         <div className="flex-1 overflow-hidden">
@@ -408,7 +408,7 @@ export default function ListingSelectedFilterItems() {
                                     className="flex-1 overflow-x-auto overflow-y-hidden scroll-smooth no-scrollbar h-[37px]"
                                 >
                                     <div
-                                        className={`inline-flex min-w-max gap-x-[8] pr-[10] mt-[4] ${
+                                        className={`inline-flex min-w-max gap-x-[8] pr-[10] md:mt-[4] mt-[2] ${
                                             hovered ? 'pr-[30]' : ''
                                         }`}
                                     >
@@ -416,8 +416,8 @@ export default function ListingSelectedFilterItems() {
                                             <div
                                                 onClick={() => removeTheSelectedFilterItem(item)}
                                                 key={item?.id || index}
-                                                className={`cursor-pointer flex flex-row justify-center h-[30px] px-[10] rounded-md pt-[0.5] ${
-                                                    item?.type_selected === 5 ? 'bg-[#f93f6c] border border-[#f93f6c]' : 'border border-gray-200 bg-gray-50'
+                                                className={`cursor-pointer flex flex-row justify-center md:h-[30px] h-[32px] px-[10] rounded-md pt-[0.5] ${
+                                                    item?.type_selected === 5 ? 'bg-[#f93f6c] border border-[#f93f6c]' : 'border md:border-gray-200 border-gray-300 bg-gray-50'
                                                 } group`}
                                             >
                                                 {[1, 2, 3, 4].includes(item?.type_selected) && (
