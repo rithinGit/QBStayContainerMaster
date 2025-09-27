@@ -5,9 +5,12 @@ import InstagramSvg from "@/svg/InstagramSvg";
 import { StarIcon } from "@heroicons/react/24/solid";
 import { PhoneArrowUpRightIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 import CommonToastManageInfo from "../InfoAndError/CommonToastManageInfo";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 
 export default function DetailPageHosted({detailPageData,globalSiteUrl}) {
+    ////Check is mobile
+    const isMobile = useIsMobile();
     ////
     const [theUserDataSetObject, setTheUserDataSetObject] = useState(null);
     const [showInfoToastState, setShowInfoToastState] = useState(false);
@@ -117,7 +120,7 @@ export default function DetailPageHosted({detailPageData,globalSiteUrl}) {
     ////
     return (
         <>
-            {theUserDataSetObject &&
+            {(theUserDataSetObject && !isMobile) &&
                 <div className='w-full pt-[15] border border-[1px] border-gray-200 rounded-xl mt-[30]'>
                     <div className='flex flex-row px-[20]'>
                         <div className='w-[80] h-[80] items-center justify-center flex flex-row border border-gray-100 rounded-full'>
@@ -215,6 +218,60 @@ export default function DetailPageHosted({detailPageData,globalSiteUrl}) {
                         </div>
                     </div>
                 </div>
+            }
+            {(theUserDataSetObject && isMobile) &&
+                <>
+                    <div className="mt-[40]">
+                        {/* <span className='font-medium md:text-lg text-md text-black'>
+                            Hosted By
+                        </span> */}
+                        <div className="flex flex-row items-center mt-[15]">
+                            <div className='w-[75] h-[75] items-center justify-center flex flex-row border border-gray-100 rounded-full'>
+                                <img
+                                    className="w-full h-full rounded-full object-cover"
+                                    src={globalSiteUrl + '/' + theUserDataSetObject?.ad_master_host_avatar}
+                                    alt="User Avatar"
+                                />
+                            </div>
+                            <div className="flex-1 min-w-0 pl-[10px]">
+                                <div className='mt-[0] overflow-x-hidden'>
+                                    <span className="font-medium text-base text-gray-700 w-full block truncate">
+                                        {theUserDataSetObject?.ad_master_host_name}
+                                    </span>
+                                    <div className='mt-[3] flex flex-row gap-x-[5px]'>
+                                        {Array.from({ length: 5 }).map((_, index) => (
+                                            <StarIcon
+                                                key={index}
+                                                className={`w-[20px] h-[20px] ml-[-2px] ${
+                                                    theUserDataSetObject?.ad_master_host_current_rating &&
+                                                    index < theUserDataSetObject?.ad_master_host_current_rating
+                                                    ? 'text-[#f93f6c]'
+                                                    : 'text-gray-200'
+                                                }`}
+                                            />
+                                        ))}
+                                        {/* <span className='font-normal text-[14px] text-black pt-[2] ml-[3]'>
+                                            {theUserDataSetObject?.ad_master_host_current_rating > 0
+                                                ? parseFloat(theUserDataSetObject.ad_master_host_current_rating).toFixed(1)
+                                                : 'No Rating'
+                                            }
+                                        </span>
+                                        {theUserDataSetObject?.ad_master_host_total_vote && theUserDataSetObject?.ad_master_host_total_vote > 0 &&
+                                            <span className='font-normal text-[12px] text-gray-400 pt-[3] '>
+                                                ( {theUserDataSetObject?.ad_master_host_total_vote} reviews )
+                                            </span>
+                                        } */}
+                                    </div>
+                                    <div className='mt-[3] flex flex-row gap-x-[5px]'>
+                                        <span className='font-normal text-[12px] text-gray-400 pt-[1]'>
+                                            Superhost
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </>
             }
             {showInfoToastState &&
                 <CommonToastManageInfo info={theInformationDataSet.info} message={theInformationDataSet.message} />

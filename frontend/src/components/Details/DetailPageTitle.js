@@ -1,5 +1,4 @@
 'use client';
-
 import { useEffect, useState } from "react";
 
 export default function DetailPageTitle({detailPageData}) {
@@ -21,7 +20,7 @@ export default function DetailPageTitle({detailPageData}) {
     return (
         <>
             <div className='flex flex-row'>
-                <span className='font-semibold text-2xl text-black'>
+                <span className='font-semibold md:text-2xl text-[20px] text-black'>
                     {theDetailPageTitle}
                 </span>
             </div>

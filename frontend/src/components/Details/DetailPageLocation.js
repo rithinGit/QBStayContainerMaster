@@ -57,15 +57,20 @@ export default function DetailPageLocation({detailPageData,globalSiteUrl}) {
     return (
         <>
             {theLocationDataSet &&
-                <div className='w-full border border-[1px] border-gray-200 rounded-xl mt-[30] px-[20]'>
-                    <div className='mt-[20]'>
-                        <div className="w-full h-[150] bg-gray-50 rounded-xl relative">
+                <div className='w-full md:border md:border-[1px] border-gray-200 rounded-xl md:mt-[30] mt-[17] md:px-[20] px-[0]'>
+                    <div className="md:hidden block">
+                        <span className='font-medium md:text-lg text-md text-black'>
+                            Property Place
+                        </span>
+                    </div>
+                    <div className='md:mt-[20] mt-[15]'>
+                        <div className="w-full md:h-[150] h-[180] bg-gray-50 rounded-xl relative">
                             <img
                                 className="w-full h-full rounded-xl object-cover"
                                 src={theLocationDataSet?.theMapImage}
                                 alt="Property Location"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-black/5 to-transparent h-[150] rounded-xl" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-black/5 to-transparent h-full rounded-xl" />
                             <div 
                                 onClick={() => userClickecTheEnlargeMapHere()}
                                 className="absolute top-[10] right-[10] w-[40] h-[40] bg-red-500 rounded-full flex flex-row items-center justify-center bg-white shadow-md cursor-pointer 

@@ -1,3 +1,4 @@
+'use client';
 import DetailPageAmeneties from "./DetailPageAmeneties";
 import DetailPageDescription from "./DetailPageDescription";
 import DetailPageHeader from "./DetailPageHeader";
@@ -10,10 +11,12 @@ import DetailPageNearestPlaces from "./DetailPageNearestPlaces";
 import DetailPagePriceSection from "./DetailPagePriceSection";
 import DetailPageRelatedAds from "./DetailPageRelatedAds";
 import DetailPageTitle from "./DetailPageTitle";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 
-export default async function DetailPageMasterHolder({detailPageData,globalSiteUrl}) {
-    ////
+export default function DetailPageMasterHolder({detailPageData,globalSiteUrl}) {
+    ///Check is mobile
+    const isMobile = useIsMobile();
     ////
     return (
         <div className='w-full overflow-hidden'>
@@ -37,33 +40,53 @@ export default async function DetailPageMasterHolder({detailPageData,globalSiteU
                     <DetailPageDescription 
                         detailPageData={detailPageData}
                     />
+                    {isMobile == true && (
+                        <>
+                            <DetailPageHosted 
+                                detailPageData={detailPageData}
+                                globalSiteUrl={globalSiteUrl}
+                            />
+                        </>
+                    )}
                     <DetailPageAmeneties
                         detailPageData={detailPageData}
                         globalSiteUrl={globalSiteUrl}
                     />
                     <DetailPageImportant/>
+                    {isMobile == true && (
+                        <>
+                            <DetailPageLocation 
+                                detailPageData={detailPageData}
+                                globalSiteUrl={globalSiteUrl}
+                            />
+                        </>
+                    )}
                 </div>
                 <div className='md:w-[400] w-full'>
-                    <DetailPagePriceSection 
-                        detailPageData={detailPageData}
-                    />
-                    <DetailPageHosted 
-                        detailPageData={detailPageData}
-                        globalSiteUrl={globalSiteUrl}
-                    />
-                    <DetailPageLocation 
-                        detailPageData={detailPageData}
-                        globalSiteUrl={globalSiteUrl}
-                    />
+                    {!isMobile == true && (
+                        <>
+                            <DetailPagePriceSection 
+                                detailPageData={detailPageData}
+                            />
+                            <DetailPageHosted 
+                                detailPageData={detailPageData}
+                                globalSiteUrl={globalSiteUrl}
+                            />
+                            <DetailPageLocation 
+                                detailPageData={detailPageData}
+                                globalSiteUrl={globalSiteUrl}
+                            />
+                        </>
+                    )}
                 </div>
             </div>
-            <DetailPageNearestPlaces 
+            {/* <DetailPageNearestPlaces 
                 detailPageData={detailPageData}
             />
             <DetailPageRelatedAds 
                 detailPageData={detailPageData}
                 globalSiteUrl={globalSiteUrl}
-            />
+            /> */}
         </div>  
     );
     ////

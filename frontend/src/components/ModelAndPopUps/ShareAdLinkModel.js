@@ -11,8 +11,8 @@ export default function ShareAdLinkModel({theShareModelDataSet,closeTheShareMode
         <>
             <div className="fixed top-0 left-0 w-full h-full z-[100]">
                 <div className="absolute top-0 left-0 w-full h-full bg-black opacity-70 pointer-events-none"></div>
-                <div className="relative flex items-center justify-center w-full h-full">
-                    <div className="w-[500] bg-white rounded-3xl shadow-lg z-[101] relative">
+                <div className="relative flex items-center justify-center w-full h-full px-[10] md:px-[0]">
+                    <div className="md:w-[500] w-full bg-white rounded-3xl shadow-lg z-[101] relative">
                         <div className="flex flex-row w-full items-center justify-center">
                             <div className="w-[150] h-[150] bg-white rounded-full mt-[-75] p-[5]">
                                 <img 
@@ -33,7 +33,7 @@ export default function ShareAdLinkModel({theShareModelDataSet,closeTheShareMode
                             </span>
                         </div>
                         <div className="flex flex-row items-center justify-center mt-[20] px-[20]">
-                            <div className="bg-gray-50 border border-gray-200 rounded-lg w-full flex flex-row items-center justify-center">
+                            <div className="md:bg-gray-50 bg-gray-100 border md:border-gray-200 border-gray-300 rounded-lg w-full flex flex-row items-center justify-center">
                                 <span className="font-normal text-gray-600 text-[16px] p-[10]">
                                     {theShareModelDataSet?.theShareLink}
                                 </span>
@@ -52,7 +52,8 @@ export default function ShareAdLinkModel({theShareModelDataSet,closeTheShareMode
                         </div>
                         <div 
                             onClick={() => {closeTheShareModel(0)}}
-                            className="absolute top-[20] right-[20] w-[45] h-[45] rounded-full border border-gray-200 bg-gray-50 flex flex-row items-center justify-center cursor-pointer"
+                            className="absolute top-[20] right-[20] w-[45] h-[45] rounded-full border border-gray-200 flex flex-row 
+                            items-center justify-center cursor-pointer md:bg-gray-50 bg-gray-200"
                         >
                             <XMarkIcon className="w-[25] h-[25] text-gray-600" />
                         </div>      

@@ -38,7 +38,8 @@ export default function DetailPageShareLink({detailPageData,globalSiteUrl}) {
         ////
         if (seoUrl && seoUrl.length > 0 && adId && adId.length > 0) {
             ////
-            theShareLink = globalSiteUrl+"/ad/"+seoUrl+"-qb-"+adId;
+            const theSiteUrl = "https://qbstay.com"
+            theShareLink = theSiteUrl+"/details/"+seoUrl+"-qb-"+adId;
             ////
         }
         ////
@@ -82,7 +83,7 @@ export default function DetailPageShareLink({detailPageData,globalSiteUrl}) {
         <>
             <div 
                 onClick={() => userClieckedShareThisAdHere()}
-                className='w-[40] h-[40] bg-gray-100 rounded-full flex flex-row items-center justify-center 
+                className='w-[40] h-[40] md:bg-gray-100 bg-gray-200 rounded-full flex flex-row items-center justify-center 
                 hover:bg-[#e62252] hover:border-[#e62252] group transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer'
             >
                 <ShareIcon className="w-[20] h-[20] text-gray-800 group-hover:text-white" />

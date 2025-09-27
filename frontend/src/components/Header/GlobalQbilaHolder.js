@@ -1,8 +1,5 @@
 'use client';
-import { ShareIcon } from "@heroicons/react/24/outline";
-import ShareAdLinkModel from "../ModelAndPopUps/ShareAdLinkModel";
-import { useEffect, useState } from "react";
-import CommonToastManagerSuccess from "../InfoAndError/CommonToastManagerSuccess";
+import { useState } from "react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import QbilaProceedModel from "../ModelAndPopUps/QbilaProceedModel";
 

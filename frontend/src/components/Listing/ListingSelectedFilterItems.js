@@ -416,7 +416,7 @@ export default function ListingSelectedFilterItems() {
                                             <div
                                                 onClick={() => removeTheSelectedFilterItem(item)}
                                                 key={item?.id || index}
-                                                className={`cursor-pointer flex flex-row justify-center md:h-[30px] h-[32px] px-[10] rounded-md pt-[0.5] ${
+                                                className={`cursor-pointer flex flex-row justify-center md:h-[30px] h-[32px] px-[10] rounded-md md:pt-[0.5] pt-[1] ${
                                                     item?.type_selected === 5 ? 'bg-[#f93f6c] border border-[#f93f6c]' : 'border md:border-gray-200 border-gray-300 bg-gray-50'
                                                 } group`}
                                             >

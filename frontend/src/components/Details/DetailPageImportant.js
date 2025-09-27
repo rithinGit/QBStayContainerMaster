@@ -11,7 +11,7 @@ export default function DetailPageImportant() {
                 <div className="mt-[20] pr-[10]">
                     <div className="flex flex-wrap">
                         {/* Item 1 */}
-                        <div className="w-1/2 pr-[10] mb-[20]">
+                        <div className="md:w-1/2 pr-[10] mb-[20]">
                             <div className="flex flex-row">
                                 <div className="w-[40] h-[50]">
                                     <ClockIcon className="w-[26] h-[26] text-gray-600" />
@@ -32,7 +32,7 @@ export default function DetailPageImportant() {
                         </div>
 
                         {/* Item 2 */}
-                        <div className="w-1/2 pr-[10] mb-[20]">
+                        <div className="md:w-1/2 pr-[10] mb-[20]">
                             <div className="flex flex-row">
                                 <div className="w-[40] h-[50]">
                                     <ChatBubbleLeftRightIcon className="w-[26] h-[26] text-gray-600" />
@@ -53,7 +53,7 @@ export default function DetailPageImportant() {
                         </div>
 
                         {/* Item 3 */}
-                        <div className="w-1/2 pr-[10] mb-[20] mt-[5]">
+                        <div className="md:w-1/2 pr-[10] mb-[20] mt-[5]">
                             <div className="flex flex-row">
                                 <div className="w-[40] h-[50]">
                                     <ClipboardDocumentCheckIcon className="w-[26] h-[26] text-gray-600" />
@@ -74,7 +74,7 @@ export default function DetailPageImportant() {
                         </div>
 
                         {/* Item 4 */}
-                        <div className="w-1/2 pr-[10] mb-[20] mt-[5]">
+                        <div className="md:w-1/2 pr-[10] mb-[20] mt-[5]">
                             <div className="flex flex-row">
                                 <div className="w-[40] h-[50]">
                                     <UserGroupIcon className="w-[26] h-[26] text-gray-600" />
