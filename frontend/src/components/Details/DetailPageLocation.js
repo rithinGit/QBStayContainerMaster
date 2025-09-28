@@ -57,7 +57,7 @@ export default function DetailPageLocation({detailPageData,globalSiteUrl}) {
     return (
         <>
             {theLocationDataSet &&
-                <div className='w-full md:border md:border-[1px] border-gray-200 rounded-xl md:mt-[30] mt-[17] md:px-[20] px-[0]'>
+                <div className='w-full md:border md:border-[1px] border-gray-200 rounded-xl md:mt-[30] mt-[40] md:px-[20] px-[0]'>
                     <div className="md:hidden block">
                         <span className='font-medium md:text-lg text-md text-black'>
                             Property Place

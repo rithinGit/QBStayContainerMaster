@@ -116,28 +116,30 @@ export default async function DetailPage({ params , searchParams }) {
     ////
     return (
         <>
-            <div className='flex flex-row justify-center'>
-                <div className='lg:w-[1240] md:w-[768] w-full'>
-                    <GlobalHeader viewType={2}/>
-                    {/* Success Handling - Data is available */}
-                    {data && data?.success && data?.data && (
-                        <DetailPageMasterHolder 
-                            detailPageData={data?.data}
-                            globalSiteUrl={globalSiteUrl}
-                        />
-                    )}
-                    {/* Handle error */}
-                    {(data && data?.success == true && data?.data == null) && (
-                        <CommonNotFoundError/>
-                    )}
-                    {/* Need error */}
-                    {error && (
-                        <CommonNotFoundError/>
-                    )}
-                    {/*  */}
+            <div className='md:pb-[0] pb-[85]'>
+                <div className='flex flex-row justify-center'>
+                    <div className='lg:w-[1240] md:w-[768] w-full'>
+                        <GlobalHeader viewType={2}/>
+                        {/* Success Handling - Data is available */}
+                        {data && data?.success && data?.data && (
+                            <DetailPageMasterHolder 
+                                detailPageData={data?.data}
+                                globalSiteUrl={globalSiteUrl}
+                            />
+                        )}
+                        {/* Handle error */}
+                        {(data && data?.success == true && data?.data == null) && (
+                            <CommonNotFoundError/>
+                        )}
+                        {/* Need error */}
+                        {error && (
+                            <CommonNotFoundError/>
+                        )}
+                        {/*  */}
+                    </div>
                 </div>
+                <GlobalFooter/>
             </div>
-            <GlobalFooter/>
         </>
     );
 }

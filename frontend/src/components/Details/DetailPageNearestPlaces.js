@@ -91,9 +91,9 @@ export default function DetailPageNearestPlaces({detailPageData}) {
         <>
             {!dontShowThisSection && (
                 <>
-                    <div className="w-full md:px-[20] px-[10] mt-[40]">
+                    <div className="w-full md:px-[20] px-[10] md:mt-[40] mt-[25]">
                         <div>
-                            <span className="font-medium text-lg text-black">
+                            <span className="font-medium md:text-lg text-md text-black">
                                 Nearest Attractions
                             </span>
                         </div>

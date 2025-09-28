@@ -37,6 +37,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
     return (
         <html lang="en">
+            <meta name="theme-color" content="#672e88"></meta>
             <body className={`${poppins.className}`}>
                 <FontAdjuster />
                 <main className="">{children}</main>

@@ -225,7 +225,7 @@ export default function DetailPageHosted({detailPageData,globalSiteUrl}) {
                         {/* <span className='font-medium md:text-lg text-md text-black'>
                             Hosted By
                         </span> */}
-                        <div className="flex flex-row items-center mt-[15]">
+                        <div className="flex flex-row items-center">
                             <div className='w-[75] h-[75] items-center justify-center flex flex-row border border-gray-100 rounded-full'>
                                 <img
                                     className="w-full h-full rounded-full object-cover"
@@ -234,11 +234,11 @@ export default function DetailPageHosted({detailPageData,globalSiteUrl}) {
                                 />
                             </div>
                             <div className="flex-1 min-w-0 pl-[10px]">
-                                <div className='mt-[0] overflow-x-hidden'>
+                                <div className='mt-[0] overflow-x-hidden pr-[10]'>
                                     <span className="font-medium text-base text-gray-700 w-full block truncate">
                                         {theUserDataSetObject?.ad_master_host_name}
                                     </span>
-                                    <div className='mt-[3] flex flex-row gap-x-[5px]'>
+                                    <div className='mt-[5] flex flex-row gap-x-[5px]'>
                                         {Array.from({ length: 5 }).map((_, index) => (
                                             <StarIcon
                                                 key={index}
@@ -262,12 +262,28 @@ export default function DetailPageHosted({detailPageData,globalSiteUrl}) {
                                             </span>
                                         } */}
                                     </div>
-                                    <div className='mt-[3] flex flex-row gap-x-[5px]'>
+                                    <div className='mt-[5] flex flex-row gap-x-[5px]'>
                                         <span className='font-normal text-[12px] text-gray-400 pt-[1]'>
                                             Superhost
                                         </span>
                                     </div>
                                 </div>
+                            </div>
+                            <div className="h-[100]">
+                                <div className="flex flex-row items-center justify-between gap-x-[15] h-[100]">
+                                    <div 
+                                        onClick={() => userClickedGoWithRedirectItems(1)}
+                                        className='w-[50] h-[50] bg-gray-200 rounded-full flex flex-row items-center justify-center'
+                                    >
+                                        <ChatBubbleLeftRightIcon className="w-[25] h-[25] text-gray-800" />
+                                    </div>
+                                    <div 
+                                        onClick={() => userClickedGoWithRedirectItems(2)}
+                                        className='w-[50] h-[50] bg-[#f93f6c] rounded-full flex flex-row items-center justify-center'
+                                    >
+                                        <PhoneArrowUpRightIcon className="w-[25] h-[25] text-white" />
+                                    </div>
+                                </div>       
                             </div>
                         </div>
                     </div>

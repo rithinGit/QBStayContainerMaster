@@ -117,6 +117,19 @@ export default function DetailPageImageList({detailPageData,globalSiteUrl}) {
                                         <span className="font-light text-gray-400 text-[12px] group-hover:text-white"> )</span>
                                 </span>
                             </div>
+                            <div 
+                                onClick={() => imageGalleryEngaged(true)}
+                                className="flex md:hidden absolute w-full h-full top-0 left-0 rounded-br-xl bg-black/40 hover:bg-black/20 "
+                            >
+                                <div className="flex flex-col justify-center items-center w-full h-full">
+                                    <span className="font-medium text-[20px] text-white">
+                                        {theAdCompleteImages.length}+
+                                    </span>
+                                    <span className="font-medium text-[15px] text-white">
+                                        Photos
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -204,7 +217,7 @@ export default function DetailPageImageList({detailPageData,globalSiteUrl}) {
                 <div className='flex flex-row mt-[30] md:px-[20] px-[10] gap-x-[4]'>
                     <div 
                         onClick={() => imageGalleryEngaged(true)}
-                        className='w-[50%] md:w-[600] md:h-[405] h-[205] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'
+                        className='w-[50%] md:w-[600] md:h-[405] h-[257] border border-gray-200 bg-gray-100 rounded-l-xl relative cursor-pointer'
                     >
                         <img
                             className="w-full h-full rounded-l-xl object-cover"
@@ -213,34 +226,47 @@ export default function DetailPageImageList({detailPageData,globalSiteUrl}) {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-full rounded-l-xl" />
                     </div>
-                    <div className='w-[300] h-[405] hidden md:flex flex-col gap-y-[5]'>
+                    <div className='w-[50%] md:w-[300] md:h-[405] h-[255] flex flex-col gap-y-[3]'>
                         <div
                             onClick={() => imageGalleryEngaged(true)} 
-                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'
+                            className='w-full md:w-[300] md:h-[201] h-[127] border border-gray-200 bg-gray-100 relative cursor-pointer rounded-tr-xl md:rounded-none'
                         >
                             <img
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover rounded-tr-xl md:rounded-none"
                                 src={returnTheImageCompleteUrlHere(1)}
                                 alt="Hotel Image"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-full" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-full rounded-tr-xl md:rounded-none" />
                         </div>
                         <div 
                             onClick={() => imageGalleryEngaged(true)}
-                            className='w-[300] h-[200] border border-gray-200 bg-gray-100 relative cursor-pointer'
+                            className='w-full md:w-[300] md:h-[201] h-[127] border border-gray-200 bg-gray-100 relative cursor-pointer rounded-br-xl md:rounded-none'
                         >
                             <img
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover rounded-br-xl md:rounded-none"
                                 src={returnTheImageCompleteUrlHere(2)}
                                 alt="Hotel Image"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-full" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-full rounded-br-xl md:rounded-none" />
+                            <div 
+                                onClick={() => imageGalleryEngaged(true)}
+                                className="flex md:hidden absolute w-full h-full top-0 left-0 rounded-br-xl bg-black/40 hover:bg-black/20 "
+                            >
+                                <div className="flex flex-col justify-center items-center w-full h-full">
+                                    <span className="font-medium text-[20px] text-white">
+                                        {theAdCompleteImages.length}+
+                                    </span>
+                                    <span className="font-medium text-[15px] text-white">
+                                        Photos
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div className='w-[50%] md:w-[300] md:h-[405] h-[205] flex flex-col gap-y-[5]'>
+                    <div className='hidden md:flex w-[300] h-[405] h-[205] flex-col gap-y-[5]'>
                         <div 
                             onClick={() => imageGalleryEngaged(true)}
-                            className='w-full md:w-[300] h-full border border-gray-200 bg-gray-100 rounded-r-xl relative cursor-pointer'
+                            className='w-full w-[300] h-full border border-gray-200 bg-gray-100 rounded-r-xl relative cursor-pointer'
                         >
                             <img
                                 className="w-full h-full rounded-r-xl object-cover"

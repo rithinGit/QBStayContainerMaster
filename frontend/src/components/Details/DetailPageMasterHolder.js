@@ -52,7 +52,9 @@ export default function DetailPageMasterHolder({detailPageData,globalSiteUrl}) {
                         detailPageData={detailPageData}
                         globalSiteUrl={globalSiteUrl}
                     />
-                    <DetailPageImportant/>
+                    {!isMobile == true && (
+                        <DetailPageImportant/>
+                    )}
                     {isMobile == true && (
                         <>
                             <DetailPageLocation 
@@ -63,11 +65,11 @@ export default function DetailPageMasterHolder({detailPageData,globalSiteUrl}) {
                     )}
                 </div>
                 <div className='md:w-[400] w-full'>
+                    <DetailPagePriceSection 
+                        detailPageData={detailPageData}
+                    />
                     {!isMobile == true && (
                         <>
-                            <DetailPagePriceSection 
-                                detailPageData={detailPageData}
-                            />
                             <DetailPageHosted 
                                 detailPageData={detailPageData}
                                 globalSiteUrl={globalSiteUrl}
@@ -80,13 +82,13 @@ export default function DetailPageMasterHolder({detailPageData,globalSiteUrl}) {
                     )}
                 </div>
             </div>
-            {/* <DetailPageNearestPlaces 
+            <DetailPageNearestPlaces 
                 detailPageData={detailPageData}
             />
             <DetailPageRelatedAds 
                 detailPageData={detailPageData}
                 globalSiteUrl={globalSiteUrl}
-            /> */}
+            />
         </div>  
     );
     ////

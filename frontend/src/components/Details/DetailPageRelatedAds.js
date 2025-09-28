@@ -98,9 +98,9 @@ export default function DetailPageRelatedAds({detailPageData,globalSiteUrl}) {
         <>
             {!dontShowThisSection && (
                 <>
-                    <div className="w-full md:px-[20] px-[10] mt-[60]">
+                    <div className="w-full md:px-[20] px-[10] md:mt-[60] mt-[40]">
                         <div>
-                            <span className="font-medium text-lg text-black">
+                            <span className="font-medium md:text-lg text-md text-black">
                                 More Options
                             </span>
                         </div>

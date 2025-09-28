@@ -54,7 +54,7 @@ export default function DetailPageDescription({ detailPageData }) {
             >
                 Description
             </span>
-            <div className='mt-[15px] pr-[20px] text-justify'>
+            <div className='mt-[15px] md:pr-[20px] text-justify'>
                 <span
                     className={`description-detail font-normal md:text-[16px] text-[15px] text-gray-600  ${
                         showFullDescription ? 'whitespace-pre-wrap' : ''

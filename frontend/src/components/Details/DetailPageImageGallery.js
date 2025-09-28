@@ -52,7 +52,7 @@ export default function DetailPageImageGallery({theAdCompleteImages,globalSiteUr
                             <div className="w-[50] h-[50] mt-[30]">
                                 <div 
                                     onClick={() => imageGalleryEngaged(false)}
-                                    className="flex flex-row items-center justify-center rounded-full bg-gray-50 border border-gray-200 w-full h-full
+                                    className="flex flex-row items-center justify-center rounded-full md:bg-gray-50 bg-gray-100 border md:border-gray-200 border-gray-300 w-full h-full
                                     hover:bg-[#e62252] hover:border-[#e62252] group transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer"
                                 >
                                     <ArrowLongLeftIcon className="w-[25px] h-[25px] text-black group-hover:text-white" />
