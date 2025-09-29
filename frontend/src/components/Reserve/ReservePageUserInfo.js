@@ -218,15 +218,15 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
                     Your info
                 </span>
             </div>
-            <div className="flex flex-row mt-[20] gap-x-[30]">
-                <div className="w-[50%]">
+            <div className="md:flex flex-row mt-[20] gap-x-[30]">
+                <div className="md:w-[50%]">
                     <div className="flex flex-col">
                         <div className="w-full">
                             <span className='lable-style font-medium'>
                                 FIRST NAME
                             </span>
                         </div>
-                        <div className="w-full">
+                        <div className="w-full md:mt-[0] mt-[-6]">
                             <input 
                                 value={userFirname}
                                 onChange={(e) => userUpdatedAnyField(1,e.target.value)}
@@ -241,18 +241,18 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
                                     </span>
                                 </div>
                             ) : (
-                                <div className="mt-[5px] h-[20px]"></div>
+                                <div className="md:mt-[5px] md:h-[20px]"></div>
                             )}
                         </div>
                     </div>
                 </div>
-                <div className="w-[50%]">
+                <div className="md:w-[50%] mt-[10] md:mt-[0]">
                     <div className="w-full">
                         <span className='lable-style font-medium'>
                             LAST NAME
                         </span>
                     </div>
-                    <div className="w-full">
+                    <div className="w-full md:mt-[0] mt-[-6]">
                         <input 
                             value={userLastname}
                             onChange={(e) => userUpdatedAnyField(2,e.target.value)}
@@ -267,20 +267,20 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
                                 </span>
                             </div>
                         ) : (
-                            <div className="mt-[5px] h-[20px]"></div>
+                            <div className="md:mt-[5px] md:h-[20px]"></div>
                         )}
                     </div>
                 </div>
             </div>
-            <div className="flex flex-row gap-x-[30]">
-                <div className="w-[50%]">
+            <div className="md:flex flex-row gap-x-[30]">
+                <div className="md:w-[50%] mt-[10] md:mt-[0]">
                     <div className="flex flex-col">
                         <div className="w-full">
                             <span className='lable-style font-medium'>
                                 EMAIL ADDRRESS
                             </span>
                         </div>
-                        <div className="w-full">
+                        <div className="w-full md:mt-[0] mt-[-6]">
                             <input 
                                 value={userEmail}
                                 onChange={(e) => userUpdatedAnyField(3,e.target.value)}
@@ -295,18 +295,18 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
                                     </span>
                                 </div>
                             ) : (
-                                <div className="mt-[5px] h-[2px]"></div>
+                                <div className="md:mt-[5px] md:h-[2px]"></div>
                             )}
                         </div>
                     </div>
                 </div>
-                <div className="w-[50%]">
+                <div className="md:w-[50%] mt-[10] md:mt-[0]">
                     <div className="w-full">
                         <span className='lable-style font-medium'>
                             PHONE NUMBER
                         </span>
                     </div>
-                    <div className="w-full relative">
+                    <div className="w-full relative md:mt-[0] mt-[-6]">
                         <div className="absolute left-[3] top-[18] w-[50] h-[44] bg-gray-50 rounded-l-md flex flex-row items-center justify-center">
                             <img 
                                 src="/images/india_icon.png"

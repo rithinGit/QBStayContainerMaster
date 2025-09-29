@@ -97,11 +97,11 @@ export default function ReservePageSelectionInfo({detailPageData,globalSiteUrl})
     ////
     return (
         <>
-            <div className="w-[640] pb-[10]">
+            <div className="w-full md:w-[640] pb-[10]">
                 <div className="flex flex-row">
                     {Array.isArray(theImageShowingList) && theImageShowingList.length > 1 && (
                         <>
-                            <div className="w-[264] h-[140] bg-gray-100 rounded-l-xl relative">
+                            <div className="w-[40%] md:w-[264] h-[140] bg-gray-100 rounded-l-xl relative">
                                 <img
                                     className="w-full h-full rounded-l-xl object-cover"
                                     src={returnTheImageCompleteUrlHere(0)}
@@ -109,8 +109,8 @@ export default function ReservePageSelectionInfo({detailPageData,globalSiteUrl})
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent h-[140] rounded-l-xl" />
                             </div>
-                            <div className="flex flex-col w-[160] h-[140] ml-[8]">
-                                <div className="w-[160] h-[140] bg-gray-100 relative">
+                            <div className="flex flex-col w-[38%] md:w-[160] h-[140] md:ml-[8] ml-[1%] pr-[1%] md:pr-[0]">
+                                <div className="w-[100%] md:w-[160] h-[140] bg-gray-100 relative">
                                     <img
                                         className="w-full h-full object-cover"
                                         src={returnTheImageCompleteUrlHere(1)}
@@ -123,7 +123,7 @@ export default function ReservePageSelectionInfo({detailPageData,globalSiteUrl})
                     )}
                     {Array.isArray(theImageShowingList) && theImageShowingList.length == 1 && (
                         <>
-                            <div className="w-[434] h-[140] bg-gray-100 rounded-l-xl relative">
+                            <div className="w-[70%] md:mr-[0] mr-[1%] md:w-[434] h-[140] bg-gray-100 rounded-l-xl relative">
                                 <img
                                     className="w-full h-full rounded-l-xl object-cover"
                                     src={returnTheImageCompleteUrlHere(0)}
@@ -134,7 +134,7 @@ export default function ReservePageSelectionInfo({detailPageData,globalSiteUrl})
                         </>
                     )}
                     {theLocationDataSet && theLocationDataSet?.theMapImage && (
-                        <div className="w-[198] h-[140] bg-gray-100 border border-gray-200 ml-[8] rounded-r-xl relative">
+                        <div className="w-[30%] md:w-[198] h-[140] bg-gray-100 border border-gray-200 md:ml-[8] rounded-r-xl relative">
                             <img 
                                 className="w-full h-full rounded-r-xl object-cover"
                                 src={theLocationDataSet?.theMapImage}

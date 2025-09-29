@@ -229,12 +229,12 @@ export default function ReservePageReserveHolder({detailPageDataApi,globalSiteUr
     ////
     return (
         <>
-            <div className="mt-[31] w-[700]">
+            <div className="mt-[31] md:w-[700] w-full">
                 <ReservePageSelectionInfo
                     detailPageData={detailPageData}
                     globalSiteUrl={globalSiteUrl}
                 />
-                <div className="w-[640] mt-[2]">
+                <div className="w-full md:w-[640] mt-[2]">
                     <div className="w-full border-t border-gray-100"></div>
                     <ReservePageYourTripInfo 
                         theProceedWithIt={theProceedWithIt}
