@@ -97,7 +97,7 @@ export default function ReservePageSelectionInfo({detailPageData,globalSiteUrl})
     ////
     return (
         <>
-            <div className="w-full md:w-[640] pb-[10]">
+            <div className="w-full md:w-[640] md:pb-[15] pb-[20] md:px-[0] px-[10px]">
                 <div className="flex flex-row">
                     {Array.isArray(theImageShowingList) && theImageShowingList.length > 1 && (
                         <>
@@ -160,6 +160,7 @@ export default function ReservePageSelectionInfo({detailPageData,globalSiteUrl})
                     </div>
                 </div>
             </div>
+            <div className="md:hidden block w-full h-[6] bg-gray-100"></div>
         </>
     );
 }

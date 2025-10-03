@@ -235,7 +235,7 @@ export default function ReservePageReserveHolder({detailPageDataApi,globalSiteUr
                     globalSiteUrl={globalSiteUrl}
                 />
                 <div className="w-full md:w-[640] mt-[2]">
-                    <div className="w-full border-t border-gray-100"></div>
+                    <div className="w-full md:border-t border-gray-100"></div>
                     <ReservePageYourTripInfo 
                         theProceedWithIt={theProceedWithIt}
                         setTheValidDatesData={setTheValidDatesData}
@@ -253,14 +253,12 @@ export default function ReservePageReserveHolder({detailPageDataApi,globalSiteUr
                     />
                 </div>            
             </div>
-            <div className="mt-[31] w-[500] sticky top-[31px] self-start overflow-y-auto box-shadow-pricing-window">
-                <ReservePageOrderPricing 
-                    detailPageData={detailPageData}
-                    confirmBookingEngaged={confirmBookingEngaged}
-                    theConfirmBookingProgress={theConfirmBookingProgress}
-                    theUpdatingPriceProgress={theUpdatingPriceProgress}
-                />
-            </div>
+            <ReservePageOrderPricing 
+                detailPageData={detailPageData}
+                confirmBookingEngaged={confirmBookingEngaged}
+                theConfirmBookingProgress={theConfirmBookingProgress}
+                theUpdatingPriceProgress={theUpdatingPriceProgress}
+            />
             {theBookingCompletedData &&
                 <TheConfirmReservePopUp 
                     theBookingCompletedData={theBookingCompletedData}

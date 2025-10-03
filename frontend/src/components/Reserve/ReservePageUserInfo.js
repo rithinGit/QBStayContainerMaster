@@ -213,31 +213,58 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
     ////
     return (
         <>
-            <div className="w-full mt-[40]" id="UserInfoHold">
-                <span className='font-medium text-[20px] text-gray-700'>
-                    Your info
-                </span>
-            </div>
-            <div className="md:flex flex-row mt-[20] gap-x-[30]">
-                <div className="md:w-[50%]">
-                    <div className="flex flex-col">
+            <div className="md:px-[0] px-[10] md:pb-[0] pb-[40]">
+                <div className="w-full md:mt-[40] mt-[30]" id="UserInfoHold">
+                    <span className='font-medium text-[20px] text-gray-700'>
+                        Your info
+                    </span>
+                </div>
+                <div className="md:flex flex-row mt-[20] gap-x-[30]">
+                    <div className="md:w-[50%]">
+                        <div className="flex flex-col">
+                            <div className="w-full">
+                                <span className='lable-style font-medium'>
+                                    FIRST NAME
+                                </span>
+                            </div>
+                            <div className="w-full md:mt-[0] mt-[-6]">
+                                <input 
+                                    value={userFirname}
+                                    onChange={(e) => userUpdatedAnyField(1,e.target.value)}
+                                    type="text" 
+                                    placeholder="Enter your first name" 
+                                    className="input-box-style font-normal"
+                                />
+                                {userFirnameError ? (
+                                    <div className="mt-[5px] h-[40px]">
+                                        <span className="text-[12px] font-normal text-red-400">
+                                            {userFirnameError}
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <div className="md:mt-[5px] md:h-[20px]"></div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="md:w-[50%] mt-[10] md:mt-[0]">
                         <div className="w-full">
                             <span className='lable-style font-medium'>
-                                FIRST NAME
+                                LAST NAME
                             </span>
                         </div>
                         <div className="w-full md:mt-[0] mt-[-6]">
                             <input 
-                                value={userFirname}
-                                onChange={(e) => userUpdatedAnyField(1,e.target.value)}
+                                value={userLastname}
+                                onChange={(e) => userUpdatedAnyField(2,e.target.value)}
                                 type="text" 
-                                placeholder="Enter your first name" 
+                                placeholder="Enter your last name" 
                                 className="input-box-style font-normal"
                             />
-                            {userFirnameError ? (
+                            {userLastnameError ? (
                                 <div className="mt-[5px] h-[40px]">
                                     <span className="text-[12px] font-normal text-red-400">
-                                        {userFirnameError}
+                                        {userLastnameError}
                                     </span>
                                 </div>
                             ) : (
@@ -246,110 +273,86 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
                         </div>
                     </div>
                 </div>
-                <div className="md:w-[50%] mt-[10] md:mt-[0]">
-                    <div className="w-full">
-                        <span className='lable-style font-medium'>
-                            LAST NAME
-                        </span>
-                    </div>
-                    <div className="w-full md:mt-[0] mt-[-6]">
-                        <input 
-                            value={userLastname}
-                            onChange={(e) => userUpdatedAnyField(2,e.target.value)}
-                            type="text" 
-                            placeholder="Enter your last name" 
-                            className="input-box-style font-normal"
-                        />
-                        {userLastnameError ? (
-                            <div className="mt-[5px] h-[40px]">
-                                <span className="text-[12px] font-normal text-red-400">
-                                    {userLastnameError}
+                <div className="md:flex flex-row gap-x-[30]">
+                    <div className="md:w-[50%] mt-[10] md:mt-[0]">
+                        <div className="flex flex-col">
+                            <div className="w-full">
+                                <span className='lable-style font-medium'>
+                                    EMAIL ADDRRESS
                                 </span>
                             </div>
-                        ) : (
-                            <div className="md:mt-[5px] md:h-[20px]"></div>
-                        )}
+                            <div className="w-full md:mt-[0] mt-[-6]">
+                                <input 
+                                    value={userEmail}
+                                    onChange={(e) => userUpdatedAnyField(3,e.target.value)}
+                                    type="text"
+                                    placeholder="Enter your email address" 
+                                    className="input-box-style font-normal"
+                                />
+                                {userEmailError ? (
+                                    <div className="mt-[5px] h-[20px]">
+                                        <span className="text-[12px] font-normal text-red-400">
+                                            {userEmailError}
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <div className="md:mt-[5px] md:h-[2px]"></div>
+                                )}
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div className="md:flex flex-row gap-x-[30]">
-                <div className="md:w-[50%] mt-[10] md:mt-[0]">
-                    <div className="flex flex-col">
+                    <div className="md:w-[50%] mt-[10] md:mt-[0]">
                         <div className="w-full">
                             <span className='lable-style font-medium'>
-                                EMAIL ADDRRESS
+                                PHONE NUMBER
                             </span>
                         </div>
-                        <div className="w-full md:mt-[0] mt-[-6]">
+                        <div className="w-full relative md:mt-[0] mt-[-6]">
+                            <div className="absolute left-[3] top-[18] w-[50] h-[44] bg-gray-50 rounded-l-md flex flex-row items-center justify-center">
+                                <img 
+                                    src="/images/india_icon.png"
+                                    alt="India icon"
+                                    className="w-[30] h-[30]"
+                                />
+                            </div>
                             <input 
-                                value={userEmail}
-                                onChange={(e) => userUpdatedAnyField(3,e.target.value)}
-                                type="text"
-                                placeholder="Enter your email address" 
-                                className="input-box-style font-normal"
+                                value={userPhone}
+                                onChange={(e) => userUpdatedAnyField(4,e.target.value)}
+                                type="text" 
+                                placeholder="Enter your phone number" 
+                                className="input-box-style font-normal phone_input"
                             />
-                            {userEmailError ? (
+                            {userPhoneError ? (
                                 <div className="mt-[5px] h-[20px]">
                                     <span className="text-[12px] font-normal text-red-400">
-                                        {userEmailError}
+                                        {userPhoneError}
                                     </span>
                                 </div>
                             ) : (
-                                <div className="md:mt-[5px] md:h-[2px]"></div>
+                                <></>
                             )}
                         </div>
                     </div>
                 </div>
-                <div className="md:w-[50%] mt-[10] md:mt-[0]">
-                    <div className="w-full">
-                        <span className='lable-style font-medium'>
-                            PHONE NUMBER
-                        </span>
-                    </div>
-                    <div className="w-full relative md:mt-[0] mt-[-6]">
-                        <div className="absolute left-[3] top-[18] w-[50] h-[44] bg-gray-50 rounded-l-md flex flex-row items-center justify-center">
-                            <img 
-                                src="/images/india_icon.png"
-                                alt="India icon"
-                                className="w-[30] h-[30]"
-                            />
+                <div className="flex flex-row w-full mt-[0] gap-x-[30]">
+                    {!isValidContactInfo ? (
+                        <div className="bg-[#fff4e5] rounded-md mt-6 py-[10] px-[15] items-center justify-center flex flex-row">
+                            <ShieldExclamationIcon className="w-[20] h-[20] text-gray-600" />
+                            <span className="ml-[8] text-[14px] font-normal text-gray-600">
+                                A primary contact is required to complete the booking.
+                            </span>
                         </div>
-                        <input 
-                            value={userPhone}
-                            onChange={(e) => userUpdatedAnyField(4,e.target.value)}
-                            type="text" 
-                            placeholder="Enter your phone number" 
-                            className="input-box-style font-normal phone_input"
-                        />
-                        {userPhoneError ? (
-                            <div className="mt-[5px] h-[20px]">
-                                <span className="text-[12px] font-normal text-red-400">
-                                    {userPhoneError}
-                                </span>
-                            </div>
-                        ) : (
-                            <></>
-                        )}
-                    </div>
+                    ) : (
+                        <div className="bg-[#e5ffeb] rounded-md mt-6 py-[10] px-[15] items-center justify-center flex flex-row">
+                            <ShieldCheckIcon className="w-[20] h-[20] text-gray-600" />
+                            <span className="ml-[8] text-[14px] font-normal text-gray-600">
+                                Only useful updates. No spam, guaranteed.
+                            </span>
+                        </div>
+                    )}
                 </div>
             </div>
-            <div className="flex flex-row w-full mt-[0] gap-x-[30]">
-                {!isValidContactInfo ? (
-                    <div className="bg-[#fff4e5] rounded-md mt-6 py-[10] px-[15] items-center justify-center flex flex-row">
-                        <ShieldExclamationIcon className="w-[20] h-[20] text-gray-600" />
-                        <span className="ml-[8] text-[14px] font-normal text-gray-600">
-                            A primary contact is required to complete the booking.
-                        </span>
-                    </div>
-                ) : (
-                    <div className="bg-[#e5ffeb] rounded-md mt-6 py-[10] px-[15] items-center justify-center flex flex-row">
-                        <ShieldCheckIcon className="w-[20] h-[20] text-gray-600" />
-                        <span className="ml-[8] text-[14px] font-normal text-gray-600">
-                            Only useful updates. No spam, guaranteed.
-                        </span>
-                    </div>
-                )}
-            </div>
+            <div className="md:hidden block w-full h-[6] bg-gray-100"></div>
         </>
     );
 }

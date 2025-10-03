@@ -66,33 +66,33 @@ export default function TheConfirmReservePopUp({theBookingCompletedData,globalSi
         <>
             <div className="fixed top-0 left-0 w-full h-full z-[100]">
                 <div className="absolute top-0 left-0 w-full h-full bg-black opacity-90 pointer-events-none"></div>
-                <div className="relative flex items-center justify-center w-full h-full relative">
-                    <div className="w-[550] bg-white rounded-4xl shadow-lg z-[101] relative">
-                        <div className="w-full h-[230] rounded-t-4xl bg-gray-100 relative">
+                <div className="relative flex items-center justify-center w-full h-full relative md:px-[0] px-[10]">
+                    <div className="md:w-[550] w-full bg-white md:rounded-4xl rounded-xl shadow-lg z-[101] relative">
+                        <div className="w-full h-[230] md:rounded-t-4xl rounded-t-xl bg-gray-100 relative">
                             <img 
                                 src={returnTheImageCompleteUrlHere(0)}
                                 alt="Ad cover image"
-                                className="w-full h-full object-cover rounded-t-4xl"
+                                className="w-full h-full object-cover md:rounded-t-4xl rounded-t-xl"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/30 to-transparent h-[230] rounded-l-xl" />
                             <div className="absolute w-full h-[80] mt-[-80]">
-                                <div className="flex flex-col px-[30]">
+                                <div className="flex flex-col md:px-[30] px-[10]">
                                     <span className="font-semibold text-2xl text-white truncate overflow-hidden whitespace-nowrap">
                                         {theBookingCompletedData?.hotelTitle}
                                     </span>
-                                    <span className="font-medium text-[16px] text-gray-200 mt-[5] truncate overflow-hidden whitespace-nowrap">
+                                    <span className="font-medium md:text-[16px] text-[14px] text-gray-200 mt-[5] truncate overflow-hidden whitespace-nowrap">
                                         {theBookingCompletedData?.hotelFullAddress}
                                     </span>
                                 </div>
                             </div>
                             <div 
                                 onClick={() => userClickedBackToBooking()}
-                                className="absolute top-[20] right-[20] w-[45] h-[45] rounded-full border border-gray-200 bg-gray-50 flex flex-row items-center 
+                                className="absolute top-[20] md:right-[20] right-[10] w-[45] h-[45] rounded-full border border-gray-200 bg-gray-50 flex flex-row items-center 
                                 justify-center cursor-pointer"
                             >
                                 <XMarkIcon className="w-[25] h-[25] text-gray-600" />
                             </div>
-                            <div className="absolute top-[30] left-[30] bg-[#f23f6b] px-[12] py-[5] rounded-md">
+                            <div className="absolute top-[30] md:left-[30] left-[10] bg-[#f23f6b] px-[12] py-[5] rounded-md">
                                 <div className="flex flex-row items-center justify-center">
                                     <span className="font-semibold text-[12px] text-white">
                                         {theBookingCompletedData?.bookingCurrentInfoText}
@@ -155,19 +155,19 @@ export default function TheConfirmReservePopUp({theBookingCompletedData,globalSi
                                 </div>
                             </div>
                         </div> */}
-                        <div className="w-full px-[30] mt-[22]">
+                        <div className="w-full md:px-[30] px-[10] mt-[22]">
                             <div className="flex flex-row">
                                 <div className="flex-1">
                                     <div className="flex flex-col">
                                         <span className="font-normal text-[13px] text-gray-400">
                                             CHECK IN
                                         </span>
-                                        <span className="font-medium text-[16px] text-gray-800 mt-[5]">
+                                        <span className="font-medium md:text-[16px] text-[14px] text-gray-800 mt-[5]">
                                             {theBookingCompletedData?.bookingCheckIn}
                                         </span>
                                     </div>
                                 </div>
-                                <div className="w-[200]">
+                                <div className="md:w-[200] md:px-[0] px-[5]">
                                     <div className="flex flex-row items-center justify-center h-full gap-x-[5] pt-[8]">
                                         <div className="flex-1 h-[1px] bg-gray-200"></div>
                                         <span className="text-[13px] text-gray-800 px-[10]">
@@ -184,19 +184,19 @@ export default function TheConfirmReservePopUp({theBookingCompletedData,globalSi
                                         <span className="font-normal text-[13px] text-gray-400">
                                             CHECK OUT
                                         </span>
-                                        <span className="font-medium text-[16px] text-gray-800 mt-[5]">
+                                        <span className="font-medium md:text-[16px] text-[14px] text-gray-800 mt-[5]">
                                             {theBookingCompletedData?.bookingCheckOut}
                                         </span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="w-full mt-[23] rounded-b-4xl">
+                        <div className="w-full mt-[23] md:rounded-b-4xl rounded-b-xl">
                             <div className="flex flex-row justify-between">
                                 <div className="flex-1">
                                     <div 
                                         onClick={() => userClickedContactUs()}
-                                        className="flex flex-col px-[30] mt-[6] cursor-pointer"
+                                        className="flex flex-col md:px-[30] px-[10] mt-[6] cursor-pointer"
                                     >
                                         <span className="font-light text-[14px] text-gray-400">
                                             We will contact you shortly.
@@ -213,7 +213,7 @@ export default function TheConfirmReservePopUp({theBookingCompletedData,globalSi
                                 </div>
                                 <div 
                                     onClick={() => userClickedChatWithUs(theBookingCompletedData?.bookingIdUnique)}
-                                    className="h-[65] bg-[#e62252] rounded-tl-4xl rounded-br-4xl px-[30] 
+                                    className="md:h-[65] h-[60] bg-[#e62252] md:rounded-tl-4xl rounded-tl-xl md:rounded-br-4xl rounded-br-xl md:px-[30] px-[20] 
                                     transition-transform duration-300 ease-in-out hover:shadow-lg cursor-pointer"
                                 >
                                     <div className="flex flex-col items-center justify-center h-full">

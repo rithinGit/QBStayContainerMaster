@@ -286,7 +286,7 @@ export default function DetailPagePriceSection({detailPageData}) {
                             </div>
                             <div className="flex flex-row items-center mt-[0]">
                                 {priceAndOfferData?.isOnOfferPrice == 1 &&
-                                    <span className='font-medium text-xl line-through text-[#B1B5C3] pr-[5]'>
+                                    <span className='font-medium text-lg line-through text-[#B1B5C3] pr-[5]'>
                                         ₹{formatPriceIndianStandard(priceAndOfferData?.lastPriceVal)}
                                     </span>
                                 }

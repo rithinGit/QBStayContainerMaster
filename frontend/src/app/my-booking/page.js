@@ -13,11 +13,11 @@ export default function ListingPage() {
     return (
         <>
             <div className='flex flex-row justify-center'>
-                <div className='lg:w-[1240] md:w-[768]'>
+                <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
                     <ProtectedRoute>
                         <div className="w-full flex flex-row gap-[35]">
-                            <div className="mt-[63px] w-[1240]">
+                            <div className="md:mt-[63px] mt-[25px] md:w-[1240] w-full">
                                 <BookingListMaster/>
                             </div>
                         </div>

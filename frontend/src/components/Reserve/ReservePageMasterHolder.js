@@ -11,7 +11,7 @@ export default async function ReservePageMasterHolder({detailPageData,globalSite
                 globalSiteUrl={globalSiteUrl}
                 fromWhere={2}
             />
-            <div className="w-full block md:flex flex-row md:px-[20] px-[10] gap-[35]">
+            <div className="w-full block md:flex flex-row md:px-[20] px-[0] gap-[35]">
                 <ReservePageReserveHolder 
                     detailPageDataApi={detailPageData}
                     globalSiteUrl={globalSiteUrl}

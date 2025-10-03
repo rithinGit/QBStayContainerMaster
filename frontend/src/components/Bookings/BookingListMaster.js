@@ -6,8 +6,13 @@ import BookingsPageProgress from "../Progress/BookingsPageProgress";
 import { useRouter } from 'next/navigation';
 import BookingListCardItem from "./BookingListCardItem";
 import BookingListSortWindow from "./BookingListFilterSortWindow";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
+
+
 
 export default function BookingListMaster() {
+    ///Check is mobile
+    const isMobile = useIsMobile();
     ////
     const router = useRouter();
     ////
@@ -161,7 +166,7 @@ export default function BookingListMaster() {
     ////
     return (
         <>
-            <div className='flex flex-row h-[30] mt-[5] px-[20] items-center justify-between'>
+            <div className='flex flex-row h-[30] mt-[5] md:px-[20] px-[10] items-center justify-between'>
                 <div 
                     onClick={() => userClickedBackToHome()}
                     className='flex flex-row items-center'
@@ -185,25 +190,27 @@ export default function BookingListMaster() {
                 </div>
                 <div className='flex flex-row'></div>
             </div>
-            <div className="w-full px-[20] mt-[30]">
+            <div className="w-full md:px-[20] px-[10] md:mt-[30] mt-[20]">
                 <div className="flex flex-row justify-between items-center">
                     <div className="flex-1 mt-[5]">
                         <div className="flex flex-col">
-                            <span className="text-[32px] font-semibold text-gray-800">
+                            <span className="md:text-[32px] text-[26px] font-semibold text-gray-800">
                                 Bookings
                             </span>
-                            <span className="text-[16px] font-normal text-gray-400 mt-[5]">
+                            <span className="md:text-[16px] text-[14px] font-normal text-gray-400 mt-[5]">
                                 Your bookings in one place
                             </span>
                         </div>
                     </div>
-                    <div className="flex flex-row items-center justify-end">
-                        <BookingListSortWindow 
-                            userChangerFilterSort={userChangerFilterSortHere}
-                        />
-                    </div>
+                    {!isMobile && 
+                        <div className="flex flex-row items-center justify-end">
+                            <BookingListSortWindow 
+                                userChangerFilterSort={userChangerFilterSortHere}
+                            />
+                        </div>
+                    }
                 </div>
-                <div className="min-h-[500] mt-[40]">
+                <div className="min-h-[500] md:mt-[40] mt-[35]">
                     
                     {/* Main data */}
                     {
@@ -212,7 +219,7 @@ export default function BookingListMaster() {
                         Array.isArray(theCompleteBookingList) &&
                         theCompleteBookingList.length > 0 ? (
                             <div className="min-h-[500]">
-                                <div className="grid grid-cols-3 gap-x-[25] gap-y-[25] mt-[7]">
+                                <div className="grid md:grid-cols-3 gap-x-[25] gap-y-[25] mt-[7]">
                                     {theCompleteBookingList.map((theBooking, index) => (
                                         <BookingListCardItem 
                                             key={index}
