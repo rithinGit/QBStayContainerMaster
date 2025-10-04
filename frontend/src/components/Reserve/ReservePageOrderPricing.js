@@ -268,7 +268,7 @@ export default function ReservePageOrderPricing({detailPageData,confirmBookingEn
                                 className='w-full h-[50] bg-[#e62252] rounded-2xl flex flex-row items-center justify-center
                                 transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg cursor-pointer'
                             >
-                                <span className='font-medium text-[16px] text-white'>
+                                <span className='font-medium text-[16px] text-white select-none'>
                                     Confirm your reservation
                                 </span>
                             </div>

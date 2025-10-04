@@ -14,43 +14,43 @@ export default async function ContatPage() {
     return (
         <>
             <div className='flex flex-row justify-center'>
-                <div className='lg:w-[1240] md:w-[768]'>
+                <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
-                    <div className='w-full min-h-[500] px-[20] pb-[40]'>
-                        <div className="flex flex-col mt-[100]">
-                            <span className="text-[32px] font-medium">
+                    <div className='w-full min-h-[500] md:px-[20] px-[10] pb-[40]'>
+                        <div className="flex flex-col md:mt-[100] mt-[40]">
+                            <span className="md:text-[32px] text-[22px] font-medium">
                                 <span className='text-gray-800'>Discover our</span>
                                 <span className='text-gray-400'> QB Stay</span>
                             </span>
-                            <span className="text-[14px] font-normal text-gray-500 mt-[8]">
+                            <span className="text-[14px] font-normal text-gray-500 mt-[8] text-justify">
                                 Unleash the full potential of your property with our user-friendly platform, 
                                 <br></br>where you can list, sell, and rent your properties with ease.
                             </span>
                         </div>
-                        <div className='flex flex-row mt-[60]'>
-                            <div className='w-[750] h-[350]'>
+                        <div className='flex flex-row md:mt-[60] mt-[30] gap-x-[3%] md:gap-x-[0]'>
+                            <div className='md:w-[750] w-[60%] md:h-[350] h-[200]'>
                                 <img
-                                    src="https://media.licdn.com/dms/image/v2/D4E22AQFlD73bIVZyuQ/feedshare-shrink_2048_1536/B4EZP39pGDHEAs-/0/1735031956258?e=1757548800&v=beta&t=S3rvTHH5ts7qts3kW_qQ3eGEBJqbulIQs0vWUCET52w"
+                                    src="/images/about_page_two.webp"
                                     alt="Ad cover image"
-                                    className="w-[750] h-[350] object-cover rounded-3xl"
+                                    className="md:w-[750] w-full h-full object-cover md:rounded-3xl rounded-xl"
                                 />
                             </div>
-                            <div className='ml-[30] w-[420] h-[350]'>
+                            <div className='md:ml-[30] md:w-[420] w-[40%] md:h-[350] h-[200]'>
                                 <img
-                                    src="https://media.licdn.com/dms/image/v2/D4E22AQHc1CM2GQPXbg/feedshare-shrink_2048_1536/B4EZP39pGSHgAs-/0/1735031956363?e=1757548800&v=beta&t=N0FlAYP4b3NgGY3UoplT1C17ZnuzR4JzQcIPTGdG9us"
+                                    src="/images/about_page_one.webp"
                                     alt="Ad cover image"
-                                    className="w-[420] h-[350] object-cover rounded-3xl"
+                                    className="md:w-[420] w-full h-full object-cover md:rounded-3xl rounded-xl"
                                 />
                             </div>
                         </div>
-                        <div className='flex flex-row mt-[100] justify-between'>
+                        <div className='flex flex-row md:mt-[100] mt-[50] justify-between'>
                             <div className='flex-1'>
                                 <div className="flex flex-col">
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'>The Faces of</span>
                                         <span className='text-gray-400'> Innovation</span>
                                     </span>
-                                    <span className="text-[14px] font-normal text-gray-500 mt-[8]">
+                                    <span className="text-[14px] font-normal text-gray-500 mt-[8] text-justify">
                                         Levarage the full potential of your property with our user-friendly platform,
                                         <br></br>where you can list, sell, and rent your properties with ease.
                                     </span>
@@ -64,12 +64,14 @@ export default async function ContatPage() {
                                 </div>
                             </div> */}
                         </div>
-                        <div className="grid grid-cols-3 gap-[30] mt-[60]">
-                            <div className="">
+                        <div className="md:grid md:grid-cols-3 md:gap-[30] flex flex-row gap-[15] 
+                            overflow-x-auto md:overflow-x-visible md:mt-[60] mt-[30] scrollbar-hide"
+                        >
+                            <div className="w-[80%] md:w-auto flex-shrink-0">
                                 <img 
                                     src='/images/u1.jpg'
                                     alt='user'
-                                    className='w-full h-[380] object-cover rounded-xl'
+                                    className='w-full md:h-[380] h-[250] object-cover rounded-xl'
                                 />
                                 <div className='flex flex-row justify-between'>
                                     <div className='flex-1'>
@@ -87,11 +89,11 @@ export default async function ContatPage() {
                                     </div>
                                 </div>
                             </div>
-                            <div className="">
+                            <div className="w-[80%] md:w-auto flex-shrink-0">
                                 <img 
                                     src='/images/u2.jpg'
                                     alt='user'
-                                    className='w-full h-[380] object-cover rounded-xl'
+                                    className='w-full md:h-[380] h-[250] object-cover rounded-xl'
                                 />
                                 <div className='flex flex-row justify-between'>
                                     <div className='flex-1'>
@@ -109,11 +111,11 @@ export default async function ContatPage() {
                                     </div>
                                 </div>
                             </div>
-                            <div className="">
+                            <div className="w-[80%] md:w-auto flex-shrink-0">
                                 <img 
                                     src='/images/u3.png'
                                     alt='user'
-                                    className='w-full h-[380] object-cover rounded-xl'
+                                    className='w-full md:h-[380] h-[250] object-cover rounded-xl'
                                 />
                                 <div className='flex flex-row justify-between'>
                                     <div className='flex-1'>
@@ -132,20 +134,20 @@ export default async function ContatPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className='flex flex-row mt-[100] justify-between'>
+                        <div className='flex flex-row md:mt-[100] mt-[50] justify-between'>
                             <div className='flex-1'>
                                 <div className="flex flex-col">
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'>Loved by</span>
                                         <span className='text-gray-400'> teams</span>
                                         <span className='text-gray-800'> around</span>
                                     </span>
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'> the world</span>
                                     </span>
                                 </div>
                             </div>
-                            <div className='pt-[31]'>
+                            <div className='hidden md:block pt-[31]'>
                                 <div className='px-[30] h-[40] bg-[#e62252] rounded-xl flex flex-row items-center justify-center'>
                                     <span className='font-normal text-[14px] text-white'>
                                         More Reviews
@@ -153,8 +155,10 @@ export default async function ContatPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="grid grid-cols-3 gap-[30] mt-[60]">
-                            <div className="bg-[#f9f9f9] pb-[30] rounded-xl">
+                        <div className="md:grid md:grid-cols-3 md:gap-[30] flex flex-row gap-[15] 
+                            overflow-x-auto md:overflow-x-visible md:mt-[60] mt-[30] scrollbar-hide"
+                        >
+                            <div className="bg-[#f9f9f9] pb-[30] rounded-xl w-[80%] md:w-auto flex-shrink-0">
                                 <div className='w-full mt-[10]'>
                                     <div className="h-[30] flex flex-row gap-x-[4] flex flex-row items-center px-[20] pt-[20]">
                                         <div className="w-[10px] h-[10px] bg-[#f93f6c] rounded-full"></div>
@@ -196,7 +200,7 @@ export default async function ContatPage() {
                                     </div>
                                 </div>
                             </div>
-                            <div className="bg-[#f9f9f9] pb-[30] rounded-xl">
+                            <div className="bg-[#f9f9f9] pb-[30] rounded-xl w-[80%] md:w-auto flex-shrink-0">
                                 <div className='w-full mt-[10]'>
                                     <div className="h-[30] flex flex-row gap-x-[4] flex flex-row items-center px-[20] pt-[20]">
                                         <div className="w-[10px] h-[10px] bg-[#f93f6c] rounded-full"></div>
@@ -236,7 +240,7 @@ export default async function ContatPage() {
                                     </div>
                                 </div>
                             </div>
-                            <div className="bg-[#f9f9f9] pb-[30] rounded-xl">
+                            <div className="bg-[#f9f9f9] pb-[30] rounded-xl w-[80%] md:w-auto flex-shrink-0">
                                 <div className='w-full mt-[10]'>
                                     <div className="h-[30] flex flex-row gap-x-[4] flex flex-row items-center px-[20] pt-[20]">
                                         <div className="w-[10px] h-[10px] bg-[#f93f6c] rounded-full"></div>
@@ -278,22 +282,22 @@ export default async function ContatPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className='flex flex-row mt-[100] justify-between'>
+                        <div className='flex flex-row md:mt-[100] mt-[50] justify-between'>
                             <div className='flex-1'>
                                 <div className="flex flex-col">
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'>Fueled by</span>
                                         <span className='text-gray-400'> Armaan</span>
                                         <span className='text-gray-800'> core</span>
                                     </span>
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'> framework</span>
                                     </span>
                                 </div>
                             </div>
                         </div>
-                        <div className='flex flex-row mt-[60] justify-between'>
-                            <div className='w-[400] overflow-hidden'>
+                        <div className='md:flex flex-row md:mt-[60] mt-[30] justify-between'>
+                            <div className='md:w-[400] overflow-hidden'>
                                 {/* <div className="flex flex-col mt-[140]">
                                     <span className="text-[32px] font-medium">
                                         <span className='text-gray-800'>Fueled by</span>
@@ -304,7 +308,7 @@ export default async function ContatPage() {
                                         <span className='text-gray-800'> framework</span>
                                     </span>
                                 </div> */}
-                                <div className="flex flex-col mt-[45]">
+                                <div className="flex flex-col md:mt-[45] mt-[5]">
                                     <span className="text-[22px] font-medium">
                                         " <span className='text-gray-600 text-[20px]'>The transformation</span>
                                     </span>
@@ -321,11 +325,11 @@ export default async function ContatPage() {
                                     </span>
                                 </div>
                             </div>
-                            <div className='w-[800] h-[450] relative overflow-x-hidden'>
-                                <div className='w-[800] h-[400]'>
+                            <div className='md:w-[800] w-full h-[450] relative overflow-x-hidden mt-[0] md:mt-[0]'>
+                                <div className='md:w-[800] w-full h-[400]'>
                                     <AboutUsAnimationTech/>
                                 </div>
-                                <div className='absolute top-[20] left-[130] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[130]'>
+                                <div className='absolute md:top-[20] md:left-[130] top-[70] left-[0] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[130]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_laravel.png'
@@ -334,7 +338,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[85] left-[545] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[125]'>
+                                <div className='absolute md:top-[85] md:left-[545] top-[150] right-[0] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[125]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_node.png'
@@ -343,7 +347,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[85] left-[675] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[125]'>
+                                <div className='absolute md:top-[85] md:left-[675] top-[100] right-[0] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[125]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_express.png'
@@ -352,7 +356,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[240] left-[655] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[145]'>
+                                <div className='absolute md:top-[240] md:left-[655] top-[220] right-[0] bg-white border border-[#a7f2ee] rounded-md h-[40] w-[145]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_docker.png'
@@ -361,7 +365,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[200] left-[104] bg-white border border-[#a7f2ee] rounded-full h-[60] w-[60]'>
+                                <div className='absolute md:top-[200] md:left-[104] top-[280] right-[0] bg-white border border-[#a7f2ee] rounded-full h-[60] w-[60]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_ios.png'
@@ -370,7 +374,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[300] left-[130] bg-white border border-[#a7f2ee] rounded-full h-[60] w-[60]'>
+                                <div className='absolute md:top-[300] md:left-[130] top-[280] right-[80] bg-white border border-[#a7f2ee] rounded-full h-[60] w-[60]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_android.png'
@@ -379,7 +383,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[360] left-[370] bg-white border border-[#a7f2ee] rounded-md h-[45] w-[150]'>
+                                <div className='absolute md:top-[360] md:left-[370] top-[300] left-[60] bg-white border border-[#a7f2ee] rounded-md h-[45] w-[150]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_react_native.png'
@@ -388,7 +392,7 @@ export default async function ContatPage() {
                                         />
                                     </div>
                                 </div>
-                                <div className='absolute top-[360] left-[525] bg-white border border-[#a7f2ee] rounded-md h-[45] w-[100]'>
+                                <div className='absolute md:top-[360] md:left-[525] top-[200] left-[0] bg-white border border-[#a7f2ee] rounded-md h-[45] w-[100]'>
                                     <div className='flex flex-row justify-center items-center h-full w-full'>
                                         <img 
                                             src='/images/tech_next.png'
@@ -399,20 +403,20 @@ export default async function ContatPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className='flex flex-row mt-[100] justify-between'>
+                        <div className='flex flex-row md:mt-[100] mt-[-20] justify-between'>
                             <div className='flex-1'>
                                 <div className="flex flex-col">
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'>Global</span>
                                         <span className='text-gray-400'> Partners</span>
                                         <span className='text-gray-800'> and</span>
                                     </span>
-                                    <span className="text-[32px] font-medium">
+                                    <span className="md:text-[32px] text-[22px] font-medium">
                                         <span className='text-gray-800'> Providers</span>
                                     </span>
                                 </div>
                             </div>
-                            <div className='pt-[31]'>
+                            <div className='hidden md:block pt-[31]'>
                                 <div className='px-[30] h-[40] bg-[#e62252] rounded-xl flex flex-row items-center justify-center'>
                                     <span className='font-normal text-[14px] text-white'>
                                         More Partners
@@ -420,7 +424,7 @@ export default async function ContatPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className='grid grid-cols-5 gap-[30] mt-[60]'>
+                        <div className='grid md:grid-cols-5 grid-cols-3 md:gap-[30] gap-[10] md:mt-[60] mt-[40]'>
                             <div className='h-[120] bg-[#f9f9f9] rounded-xl flex flex-row justify-center items-center'>
                                 <img 
                                     src='/images/partners/p1.png'
@@ -456,8 +460,6 @@ export default async function ContatPage() {
                                     className='h-[80]'
                                 />
                             </div>
-                        </div>
-                        <div className='grid grid-cols-5 gap-[30] mt-[30]'>
                             <div className='h-[120] bg-[#f9f9f9] rounded-xl flex flex-row justify-center items-center'>
                                 <img 
                                     src='/images/partners/p6.png'
@@ -493,8 +495,6 @@ export default async function ContatPage() {
                                     className='h-[80]'
                                 />
                             </div>
-                        </div>
-                        <div className='grid grid-cols-5 gap-[30] mt-[30]'>
                             <div className='h-[120] bg-[#f9f9f9] rounded-xl flex flex-row justify-center items-center'>
                                 <img 
                                     src='/images/partners/p11.png'
