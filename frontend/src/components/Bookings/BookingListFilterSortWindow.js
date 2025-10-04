@@ -8,9 +8,12 @@ import {
     ChevronDownIcon, 
     ClockIcon
 } from "@heroicons/react/24/outline";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 
 export default function BookingListFilterSortWindow({userChangerFilterSort}) {
+    ///Check is mobile
+    const isMobile = useIsMobile();
     ////
     const [currentSelectedSort, setCurrentSelectedSort] = useState(1);
     const [currentSelectedFilter, setCurrentSelectedFilter] = useState(1);
@@ -102,22 +105,40 @@ export default function BookingListFilterSortWindow({userChangerFilterSort}) {
     ////
     return (
         <>
-            <div className="flex flex-row items-center mt-[8] gap-x-[10] mr-[10]">
-                {theFilterItem && theFilterItem.map((item, index) => (
-                    <div
-                        key={index}
-                        onClick={() => userChangedfilterSelection(item.value)}
-                        className={`px-[15px] py-[5px] rounded-2xl cursor-pointer  
-                            ${currentSelectedFilter === item.value ? 'bg-[#f93f6c]' : 'bg-white'}
-                        `}
+            <div className="flex flex-row items-center mt-[8] gap-x-[10] md:mr-[10]">
+                {!isMobile && 
+                    <>
+                        {theFilterItem && theFilterItem.map((item, index) => (
+                            <div
+                                key={index}
+                                onClick={() => userChangedfilterSelection(item.value)}
+                                className={`px-[15px] py-[5px] rounded-2xl cursor-pointer  
+                                    ${currentSelectedFilter === item.value ? 'bg-[#f93f6c]' : 'bg-white'}
+                                `}
+                            >
+                                <span className={`text-[13px] font-normal 
+                                    ${currentSelectedFilter === item.value ? 'text-white' : 'text-gray-600'}`}
+                                >
+                                    {item.label}
+                                </span>
+                            </div>
+                        ))}
+                    </>
+                }
+                {isMobile && 
+                    <select
+                        value={currentSelectedFilter}
+                        onChange={(e) => userChangedfilterSelection(e.target.value)}
+                        className="w-full px-[10px] rounded-md border border-gray-300 text-[13px] h-[37] mt-[-1]"
                     >
-                        <span className={`text-[13px] font-normal 
-                            ${currentSelectedFilter === item.value ? 'text-white' : 'text-gray-600'}`}
-                        >
-                            {item.label}
-                        </span>
-                    </div>
-                ))}
+                        {theFilterItem &&
+                        theFilterItem.map((item, index) => (
+                            <option key={index} value={item.value}>
+                                {item.label}
+                            </option>
+                        ))}
+                    </select>
+                }
             </div>
             <div className="relative" ref={containerRef}>
                 <div className="h-[37px] pl-[10px] mt-[7]">

@@ -210,6 +210,13 @@ export default function BookingListMaster() {
                         </div>
                     }
                 </div>
+                {isMobile && 
+                    <div className="flex flex-row items-center justify-end mt-[20]">
+                        <BookingListSortWindow 
+                            userChangerFilterSort={userChangerFilterSortHere}
+                        />
+                    </div>
+                }
                 <div className="min-h-[500] md:mt-[40] mt-[35]">
                     
                     {/* Main data */}
@@ -219,7 +226,7 @@ export default function BookingListMaster() {
                         Array.isArray(theCompleteBookingList) &&
                         theCompleteBookingList.length > 0 ? (
                             <div className="min-h-[500]">
-                                <div className="grid md:grid-cols-3 gap-x-[25] gap-y-[25] mt-[7]">
+                                <div className="grid md:grid-cols-3 gap-x-[25] md:gap-y-[25] gap-y-[20] mt-[7]">
                                     {theCompleteBookingList.map((theBooking, index) => (
                                         <BookingListCardItem 
                                             key={index}
@@ -276,13 +283,13 @@ export default function BookingListMaster() {
                         enableNetworkLoad > 0 &&
                         Array.isArray(theCompleteBookingList) &&
                         theCompleteBookingList.length == 0 ? (
-                            <div className="w-full h-[700] flex flex row justify-center mt-[40]">
-                                <div className="w-[200] h-[200] mt-[70]">
-                                    <img src="/images/404_image.png" alt="404" className="w-full" />
+                            <div className="w-full h-[700] md:flex flex-row justify-center mt-[40]">
+                                <div className="w-full md:w-[200] md:h-[200] mt-[70] flex items-center justify-center">
+                                    <img src="/images/404_image.png" alt="404" className="md:w-full w-[150]" />
                                 </div>
-                                <div className="h-[350] mt-[40] pl-[40]">
-                                    <div className="mt-[50]">
-                                        <span className="text-[25px] font-medium text-gray-800">
+                                <div className="h-[350] md:mt-[40] md:pl-[40] md:text-left text-center">
+                                    <div className="md:mt-[50] mt-[30]">
+                                        <span className="md:text-[25px] text-[20px] font-medium text-gray-800">
                                             No bookings found!
                                         </span>
                                     </div>
@@ -292,14 +299,17 @@ export default function BookingListMaster() {
                                             Please check back later.
                                         </span>
                                     </div>
-                                    <div 
-                                        onClick={() => createUserFirstBooking()}
-                                        className="mt-[20] flex flex-row items-center justify-center  bg-gray-300 py-[8] rounded-md cursor-pointer 
-                                        hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group"
-                                    >
-                                        <span className="text-sm font-normal text-black group-hover:text-white">
-                                            Create Your First Booking
-                                        </span>
+                                    <div className="md:block flex flex-row items-center justify-center">
+                                        <div 
+                                            onClick={() => createUserFirstBooking()}
+                                            className="mt-[20] flex flex-row items-center justify-center bg-gray-300 py-[8] rounded-md cursor-pointer 
+                                            hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group 
+                                            px-[20] md:px-[0]"
+                                        >
+                                            <span className="text-sm font-normal text-black group-hover:text-white">
+                                                Create Your First Booking
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -311,12 +321,12 @@ export default function BookingListMaster() {
                     {
                         thBookingListProgressMain == false && 
                         theBookingListErrorOnLoad == true ? (
-                            <div className="w-full h-[700] flex flex row justify-center mt-[40]">
-                                <div className="w-[200] h-[200] mt-[70]">
-                                    <img src="/images/404_image.png" alt="404" className="w-full" />
+                            <div className="w-full h-[700] md:flex flex-row justify-center">
+                                <div className="w-full md:w-[200] md:h-[200] mt-[70] flex items-center justify-center">
+                                    <img src="/images/404_image.png" alt="404" className="md:w-full w-[150]" />
                                 </div>
-                                <div className="h-[350] mt-[20] pl-[40]">
-                                    <div className="mt-[50]">
+                                <div className="h-[350] md:mt-[20] md:pl-[40] md:text-left text-center">
+                                   <div className="md:mt-[50] mt-[30]">
                                         <span className="text-[25px] font-medium text-gray-800">
                                             there is <br/>light in here too.
                                         </span>
@@ -326,14 +336,17 @@ export default function BookingListMaster() {
                                             But something went wrong. <br/>Please try again later.
                                         </span>
                                     </div>
-                                    <div 
-                                        onClick={() => whenErrorRetryClickedHere()}
-                                        className="mt-[20] flex flex-row items-center justify-center bg-gray-300 py-[8] rounded-md cursor-pointer 
-                                        hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group"
-                                    >
-                                        <span className="text-sm font-normal text-black group-hover:text-white">
-                                            Try again
-                                        </span>
+                                    <div className="md:block flex flex-row items-center justify-center">
+                                        <div 
+                                            onClick={() => whenErrorRetryClickedHere()}
+                                            className="mt-[20] flex flex-row items-center justify-center bg-gray-300 py-[8] rounded-md cursor-pointer 
+                                            hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group 
+                                            px-[20] md:px-[0]"
+                                        >
+                                            <span className="text-sm font-normal text-black group-hover:text-white">
+                                                Try again
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

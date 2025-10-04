@@ -248,13 +248,13 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
                 enableNetworkLoad > 0 &&
                 Array.isArray(theAdListDataSetArray) &&
                 theAdListDataSetArray.length == 0 ? (
-                    <div className="w-full h-[700] flex flex row justify-center mt-[40]">
-                        <div className="w-[200] h-[200] mt-[70]">
-                            <img src="/images/404_image.png" alt="404" className="w-full" />
+                    <div className="w-full h-[700] md:flex flex-row justify-center mt-[40]">
+                        <div className="w-full md:w-[200] md:h-[200] mt-[70] flex items-center justify-center">
+                            <img src="/images/404_image.png" alt="404" className="md:w-full w-[150]" />
                         </div>
-                        <div className="h-[350] mt-[40] pl-[40]">
-                            <div className="mt-[50]">
-                                <span className="text-[25px] font-medium text-gray-800">
+                        <div className="h-[350] md:mt-[40] md:pl-[40] md:text-left text-center">
+                            <div className="md:mt-[50] mt-[30]">
+                                <span className="md:text-[25px] text-[20px] font-medium text-gray-800">
                                     No exact matches!
                                 </span>
                             </div>
@@ -263,14 +263,17 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
                                     Try adjusting your search by reducing or<br/>removing some filters.
                                 </span>
                             </div>
-                            <div 
-                                onClick={() => removeAllFilterSetByUserHere()}
-                                className="mt-[20] flex flex-row items-center justify-center w-[150] bg-gray-300 py-[8] rounded-md cursor-pointer 
-                                hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group"
-                            >
-                                <span className="text-sm font-normal text-black group-hover:text-white">
-                                    Remove all filters
-                                </span>
+                            <div className="md:block flex flex-row items-center justify-center">
+                                <div 
+                                    onClick={() => removeAllFilterSetByUserHere()}
+                                    className="mt-[20] flex flex-row items-center justify-center bg-gray-300 py-[8] rounded-md cursor-pointer 
+                                    hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group 
+                                    px-[20] md:px-[0]"
+                                >
+                                    <span className="text-sm font-normal text-black group-hover:text-white">
+                                        Remove all filters
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -282,12 +285,12 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
             {
                 theAdListDataSetProgress == 0 && 
                 theAdListDataSetError === 1 ? (
-                    <div className="w-full h-[700] flex flex row justify-center mt-[40]">
-                        <div className="w-[200] h-[200] mt-[70]">
-                            <img src="/images/404_image.png" alt="404" className="w-full" />
+                    <div className="w-full h-[700] md:flex flex-row justify-center">
+                        <div className="w-full md:w-[200] md:h-[200] mt-[70] flex items-center justify-center">
+                            <img src="/images/404_image.png" alt="404" className="md:w-full w-[150]" />
                         </div>
-                        <div className="h-[350] mt-[20] pl-[40]">
-                            <div className="mt-[50]">
+                        <div className="h-[350] md:mt-[20] md:pl-[40] md:text-left text-center">
+                            <div className="md:mt-[50] mt-[30]">
                                 <span className="text-[25px] font-medium text-gray-800">
                                     there is <br/>light in here too.
                                 </span>
@@ -297,14 +300,17 @@ export default function ListingPageAdItemWorker({ globalSiteUrl }) {
                                     But something went wrong. <br/>Please try again later.
                                 </span>
                             </div>
-                            <div 
-                                onClick={() => whenErrorRetryClickedHere()}
-                                className="mt-[20] flex flex-row items-center justify-center w-[150] bg-gray-300 py-[8] rounded-md cursor-pointer 
-                                hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group"
-                            >
-                                <span className="text-sm font-normal text-black group-hover:text-white">
-                                    Try again
-                                </span>
+                            <div className="md:block flex flex-row items-center justify-center">
+                                <div 
+                                    onClick={() => whenErrorRetryClickedHere()}
+                                    className="mt-[20] flex flex-row items-center justify-center bg-gray-300 py-[8] rounded-md cursor-pointer 
+                                    hover:bg-[#e62252] hover:transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg group 
+                                    px-[20] md:px-[0]"
+                                >
+                                    <span className="text-sm font-normal text-black group-hover:text-white">
+                                        Try again
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
