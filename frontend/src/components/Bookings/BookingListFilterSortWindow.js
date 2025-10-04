@@ -128,7 +128,7 @@ export default function BookingListFilterSortWindow({userChangerFilterSort}) {
                 {isMobile && 
                     <select
                         value={currentSelectedFilter}
-                        onChange={(e) => userChangedfilterSelection(e.target.value)}
+                        onChange={(e) => userChangedfilterSelection(parseInt(e.target.value))}
                         className="w-full px-[10px] rounded-md border border-gray-300 text-[13px] h-[37] mt-[-1]"
                     >
                         {theFilterItem &&

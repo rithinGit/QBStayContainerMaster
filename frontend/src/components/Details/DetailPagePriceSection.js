@@ -276,7 +276,7 @@ export default function DetailPagePriceSection({detailPageData}) {
                 </div>
             )}
             {isMobile == true && (
-                <div className="w-full fixed bottom-0 left-0 bg-white rounded-t-2xl border-t border-gray-300 pt-[4] pb-[15] z-100 shadow-xl">
+                <div className="w-full fixed bottom-0 left-0 bg-white rounded-t-2xl border-t border-gray-300 pt-[4] pb-[15] z-99 shadow-xl">
                     <div className="flex flex-row px-[10]">
                         <div className="flex-1 mt-[5]">
                             <div className="flex flex-row">
