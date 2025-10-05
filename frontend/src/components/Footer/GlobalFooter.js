@@ -5,13 +5,13 @@ export default function GlobalFooter() {
         <>
             <div className="flex flex-row justify-center w-full mt-[60] md:mt-[100]">
                 <div className='lg:w-[1200] md:w-[768] w-full px-[10]'>
-                    <div className="flex flex-row justify-between border-t-1 md:border-gray-100 border-gray-200 pt-[40] md:pt-[40]">
-                        <div className="md:block hidden">
+                    <div className="flex md:flex-row flex-wrap justify-between border-t-1 md:border-gray-100 border-gray-200 pt-[30] md:pt-[40]">
+                        <div className="md:pb-[0] pb-[40]">
                             <div className="w-[150] mt-[6]">
                                 <img src="/images/main_logo.svg" alt="QbStay Footer Logo"/>
                             </div>
-                            <div className="mt-[20] max-w-[450]">
-                                <span className="text-sm font-normal text-gray-500">
+                            <div className="mt-[20] md:max-w-[450]">
+                                <span className="text-sm font-normal text-gray-500 text-justify">
                                     QB is an Indian online marketplace and classified advertising platform. 
                                     Our aim is to empower every person in the country to independently connect with buyers and sellers online.
                                 </span>

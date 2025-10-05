@@ -61,6 +61,7 @@ export default function DetailPageMasterHolder({detailPageData,globalSiteUrl}) {
                                 detailPageData={detailPageData}
                                 globalSiteUrl={globalSiteUrl}
                             />
+                            <DetailPageImportant/>
                         </>
                     )}
                 </div>

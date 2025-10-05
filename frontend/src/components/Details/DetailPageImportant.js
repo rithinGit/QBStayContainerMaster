@@ -3,7 +3,7 @@ import { ChatBubbleLeftRightIcon, ClipboardDocumentCheckIcon, ClockIcon, UserGro
 export default function DetailPageImportant() {
     return (
         <>
-            <div className='flex flex-col md:mt-[50] mt-[40]'>
+            <div className='flex flex-col md:mt-[50] mt-[30]'>
                 <span className='font-medium md:text-lg text-md+
                  text-black'>
                     We Promise
