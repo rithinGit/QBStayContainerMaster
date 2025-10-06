@@ -181,17 +181,30 @@ export default function ReservePageUserInfo({proceedWithIt, setValidUserInfoData
         ////
     }, [proceedWithIt]);
     ////
+    // useEffect(() => {
+    //     ////With local store atom
+    //     if (!hasHydratedRef.current) {
+    //         // Skip first run — this is likely triggered by initial hydration
+    //         hasHydratedRef.current = true;
+    //         return;
+    //     }
+    //     ////
+    //     workWithLoginUserDataIfFoundValid();
+    //     ////
+    // }, [userSessionDataSet])
     useEffect(() => {
-        ////With local store atom
-        if (!hasHydratedRef.current) {
-            // Skip first run — this is likely triggered by initial hydration
-            hasHydratedRef.current = true;
-            return;
-        }
+        // Skip SSR render and wait until browser has loaded localStorage
+        if (typeof window === 'undefined') return;
+        // Wait for Jotai's atomWithStorage to sync value from localStorage
+        const timer = setTimeout(() => {
+            if (Object.keys(userSessionDataSet || {}).length > 0) {
+            workWithLoginUserDataIfFoundValid();
+            }
+        }, 50); // short delay for hydration
         ////
-        workWithLoginUserDataIfFoundValid();
+        return () => clearTimeout(timer);
         ////
-    }, [userSessionDataSet])
+    }, [userSessionDataSet]);
     ////
     useEffect(() => {
         ////

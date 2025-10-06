@@ -197,9 +197,9 @@ export default function BookingListMaster() {
                             <span className="md:text-[32px] text-[26px] font-semibold text-gray-800">
                                 Bookings
                             </span>
-                            <span className="md:text-[16px] text-[14px] font-normal text-gray-400 mt-[5]">
+                            {/* <span className="md:text-[16px] text-[14px] font-normal text-gray-400 mt-[5]">
                                 Your bookings in one place
-                            </span>
+                            </span> */}
                         </div>
                     </div>
                     {!isMobile && 

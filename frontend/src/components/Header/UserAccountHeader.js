@@ -10,8 +10,10 @@ import GlobalQbilaHolder from "./GlobalQbilaHolder";
 
 export default function UserAccountHeader() {
     ////
-    const hasHydratedRef = useRef(false);
+    //const hasHydratedRef = useRef(false);
     const accountDropDownRef = useRef(null);
+    ////
+    const [isMounted, setIsMounted] = useState(false);
     ////
     const [userSessionDataSet, setUserSessionDataSet] = useAtom(userSessionData);
     ////
@@ -54,30 +56,49 @@ export default function UserAccountHeader() {
         ////
     }
     ////
+    // useEffect(() => {
+    //     ////With local store atom
+    //     if (!hasHydratedRef.current) {
+    //         // Skip first run — this is likely triggered by initial hydration
+    //         hasHydratedRef.current = true;
+    //         return;
+    //     }
+    //     ////
+    //     if(
+    //         userSessionDataSet?.refreshToken && 
+    //         userSessionDataSet?.refreshToken.length > 0
+    //     ){
+    //         ////
+    //         setIsInLoginActiveSession(true);
+    //         ////Also do when logging in
+    //         if(isLoginOrRegisterOn){
+    //             setLoginOrRegisterOn(false);
+    //         }
+    //         ////
+    //     }else{
+    //         setIsInLoginActiveSession(false);
+    //     }
+    //     ////
+    // }, [userSessionDataSet])
+    // ✅ Make sure the component waits for client-side hydration
     useEffect(() => {
-        ////With local store atom
-        if (!hasHydratedRef.current) {
-            // Skip first run — this is likely triggered by initial hydration
-            hasHydratedRef.current = true;
-            return;
-        }
+        setIsMounted(true);
+    }, []);
+    ////
+    useEffect(() => {
         ////
-        if(
-            userSessionDataSet?.refreshToken && 
-            userSessionDataSet?.refreshToken.length > 0
-        ){
-            ////
+        if (!isMounted) return; // Don’t run until client hydration is complete
+        ////
+        if (userSessionDataSet?.refreshToken?.length > 0) {
             setIsInLoginActiveSession(true);
-            ////Also do when logging in
-            if(isLoginOrRegisterOn){
-                setLoginOrRegisterOn(false);
-            }
-            ////
-        }else{
+        if (isLoginOrRegisterOn) setLoginOrRegisterOn(false);
+        } else {
             setIsInLoginActiveSession(false);
         }
         ////
-    }, [userSessionDataSet])
+    }, [isMounted, userSessionDataSet]);
+
+    if (!isMounted) return null; // Optional: prevent flicker on SSR
     ////
     return (
         <>
