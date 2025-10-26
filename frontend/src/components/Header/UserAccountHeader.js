@@ -6,10 +6,12 @@ import { userSessionData } from "@/dataSets/userSessionDataAtom";
 import { useAtom } from "jotai";
 import LoginUserDropDown from "../UserAccount/LoginUserDropDown";
 import GlobalQbilaHolder from "./GlobalQbilaHolder";
+import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 
 export default function UserAccountHeader() {
-    ////
+    ////Check is mobile
+    const isMobile = useIsMobile();
     //const hasHydratedRef = useRef(false);
     const accountDropDownRef = useRef(null);
     ////
@@ -180,6 +182,7 @@ export default function UserAccountHeader() {
                     accountDropDownRef={accountDropDownRef}
                     isUserAccountDropDownOpen={isUserAccountDropDownOpen}
                     setIsUserAccountDropDownOpen={setIsUserAccountDropDownOpen}
+                    isMobile={isMobile}
                 />
             }
         </>

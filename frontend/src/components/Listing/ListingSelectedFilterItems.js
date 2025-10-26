@@ -1,5 +1,4 @@
 'use client';
-
 import { useEffect, useRef, useState } from "react";
 import { useAtom } from "jotai";
 import { currentUserSelectionFilterAtom } from "@/dataSets/currentUserSelectionFilterAtom";

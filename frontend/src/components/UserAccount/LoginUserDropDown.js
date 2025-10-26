@@ -5,12 +5,9 @@ import { useRouter,usePathname } from 'next/navigation';
 import { CreditCardIcon, LifebuoyIcon, ShoppingBagIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import LogoutManager from './LogoutManager';
 import CommonToastManageInfo from '../InfoAndError/CommonToastManageInfo';
-import { useIsMobile } from "@/helpers/checkMobileOrNot";
 
 
-export default function LoginUserDropDown({accountDropDownRef,isUserAccountDropDownOpen,setIsUserAccountDropDownOpen}) {
-    ////Check is mobile
-    const isMobile = useIsMobile();
+export default function LoginUserDropDown({accountDropDownRef,isUserAccountDropDownOpen,setIsUserAccountDropDownOpen,isMobile}) {
     ////
     const router = useRouter();
     const pathname = usePathname();
@@ -62,7 +59,7 @@ export default function LoginUserDropDown({accountDropDownRef,isUserAccountDropD
                 ////
                 if(top && top > 0) {
                     ////
-                    if(useIsMobile){
+                    if(isMobile){
                         setDropdownTopPosition(top + 46);
                     }else{
                         setDropdownTopPosition(top + 58);
@@ -72,7 +69,7 @@ export default function LoginUserDropDown({accountDropDownRef,isUserAccountDropD
                 ////
                 if(left && left > 0) {
                     ////
-                    if(useIsMobile){
+                    if(isMobile){
                         setDropdownLeftPosition(left - 210);
                     }else{
                         setDropdownLeftPosition(left - 188);
