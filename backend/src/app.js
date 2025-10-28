@@ -24,6 +24,7 @@ const iconicLocationRoute = require('./routes/iconicLocationRoute');
 const authenticateRoute = require('./routes/authRoute');
 const bookingMasterRoute = require('./routes/bookingMasterRoute');
 const userBookingsRoute = require('./routes/userBookingsRoute');
+const paramsAttachRoute = require('./routes/paramsAttachRoute');
 
 ////Main listing route
 app.use('/api/listing_result_with_filter_activated', mainListingRoute);
@@ -45,6 +46,8 @@ app.use('/api/authentication_here', authenticateRoute);
 app.use('/api/the_reserve_worker', bookingMasterRoute);
 ////Get user bookings
 app.use('/api/user_bookings_with_filter', userBookingsRoute);
+////Listing page params
+app.use('/api/listing_page_params_data', paramsAttachRoute);
 ////
 
 
