@@ -1,6 +1,7 @@
 const logger = require('../extraPackage/logger');
 const formatToJsonFromTheStringBody   = require('../utils/requestBodyJsonFormat');
-const theParamsModelLocation = require('../models/paramsData/paramsDataModel');
+const { theParamsModelLocation, theParamsModelCategory } = require('../models/paramsData/paramsDataModel');
+
 
 ////Location search data service
 const theParamsAttachAndForwardHere = async (requestData) => {
@@ -8,35 +9,32 @@ const theParamsAttachAndForwardHere = async (requestData) => {
     const requestObject = formatToJsonFromTheStringBody(requestData);
     if(requestObject == null){}
     ////
-    let theLocationDataSet = {};
+    let theLocationDataSet = null;
+    let theCategoryDataSet = null;
     ////From here get location data////////////
-    if(requestObject?.location_string && requestObject?.location_string != ""){
+    if(requestObject?.location && requestObject?.location != ""){
         ////
-        let theSearchWord = requestObject?.location_string;
+        let theSearchWord = requestObject?.location;
         ////
-        let theLocationResults = await theParamsModelLocation(theSearchWord);
-        console.log(theLocationResults);
+        theLocationDataSet = await theParamsModelLocation(theSearchWord);
         ////
     }
+    ////
+    if(requestObject?.category && requestObject?.category != ""){
+        ////
+        let theSearchWord = requestObject?.category;
+        ////
+        theCategoryDataSet = await theParamsModelCategory(theSearchWord);
+        ////
+    }
+    ////
+    return {
+        location_data: theLocationDataSet,
+        category_data: theCategoryDataSet
+    };
     ////
 };
 
 module.exports = {
     theParamsAttachAndForwardHere
 };
-
-// {
-//   "locationState": {
-//     "stateId": 1,
-//     "stateName": "Kerala"
-//   },
-//   "locationDistrict": [
-//     {
-//       "districtId": 4,
-//       "districtName": "Kannur"
-//     }
-//   ],
-//   "locationPlace": "Thottada",
-//   "locationCords": "11.842445,75.42136219999999",
-//   "userTypedText": "kannu"
-// }

@@ -2,6 +2,38 @@ const checkMySqlInjectionCode = require('../../utils/checkForMySqlInjection');
 const logger = require('../../extraPackage/logger');
 const db = require('../../config/database');
 
+
+
+const theParamsModelCategory = async (searchWord) => {
+    ////Check for SQL injection
+    if (checkMySqlInjectionCode(searchWord)) {
+        logger.error("SQL Injection detected in theParamsModelLocation"+" - "+searchWord);
+        return null;
+    }
+    ////
+    try {
+        ////
+        const query = "SELECT * FROM sub_category_items WHERE sub_cat_items_name = ? LIMIT 1";
+        const [results] = await db.query(query, [searchWord.trim()]);
+        if (!results || results.length === 0) {
+            ////No results found
+            return null;
+        }else{
+            return {
+                sub_category : results[0].sub_cat_items_id,
+                sub_category_name : results[0].sub_cat_items_name,
+                selectedAttributes : []
+            };
+        }
+        ////
+    } catch (error) {
+        logger.error("Error in theParamsModelLocation: " + error);
+        return null;
+    }
+    ////
+};
+    
+
 const theParamsModelLocation = async (searchWord) => {
     ////Check for SQL injection
     if (checkMySqlInjectionCode(searchWord)) {
@@ -71,4 +103,7 @@ const theParamsModelLocation = async (searchWord) => {
     ////
 };
 
-module.exports = theParamsModelLocation;
+module.exports = {
+    theParamsModelLocation,
+    theParamsModelCategory
+};

@@ -1,8 +1,11 @@
+import { getTheParmsForTheListingPage } from "@/api/apiServices";
 import GlobalFooter from "@/components/Footer/GlobalFooter";
 import GlobalHeader from "@/components/Header/GlobalHeader";
+import ListingItemArrangeUrlParams from "@/components/Listing/ListingItemArrangeUrlParams";
 import ListingMainAdListings from "@/components/Listing/ListingMainAdListings";
 import ListingMasterFilterHolder from "@/components/Listing/ListingMasterFilterHolder";
 import { extractLocationCategory } from "@/helpers/extractListingParamterUrl";
+import { workWithServerParamsHereListing } from "@/helpers/workWithListingServerParms";
 
 // export const metadata = {
 //     title: 'Listings',
@@ -17,8 +20,7 @@ export const revalidate = 0;
 
 ////Cached fetch function
 const getSelectedParameter = async (theParams) => {
-    console.log("Fetching data for params:", theParams);
-    //return await getDetailPageDataForAd({ adUniqueId: adId });
+    return await getTheParmsForTheListingPage(theParams);
 };
 ////
 
@@ -29,15 +31,25 @@ export default async function ListingPage({ params }) {
     ////Seo url
     const { slug } = await params || {};
     let getTheParms = extractLocationCategory(slug);
+    ////For url basesd params
+    let theFormatedParams = null;
     ////
     if(getTheParms !== null){
-        ////
+        ////When found
         const response = await getSelectedParameter(getTheParms);
+        let paramsData = workWithServerParamsHereListing(response);
+        if(
+            paramsData !== null && 
+            (paramsData?.categoryData !== null || paramsData?.locationData !== null)
+        ){
+            theFormatedParams = paramsData;
+        }
         ////
     }
     ////
     return (
         <>
+            <ListingItemArrangeUrlParams theFormatedParams={theFormatedParams}/>
             <div className='flex flex-row justify-center'>
                 <div className='lg:w-[1240] md:w-[768] w-full'>
                     <GlobalHeader viewType={2}/>
@@ -46,7 +58,7 @@ export default async function ListingPage({ params }) {
                             <ListingMasterFilterHolder/>
                         </div>
                         <div className="mt-[15] md:mt-[63px] w-full md:w-[880]">
-                            <ListingMainAdListings/>
+                            <ListingMainAdListings />
                         </div>
                         {/*  */}
                     </div>

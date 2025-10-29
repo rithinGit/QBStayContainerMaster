@@ -119,3 +119,18 @@ export const getUserCompleteBookingWithFilter = async (params) => {
         return { data: [], error: true };
     }
 };
+
+
+export const getTheParmsForTheListingPage = async (params) => {
+    ////
+    const isServer = typeof window === 'undefined';
+    const theApiInUse = isServer ? serverApi : api;
+    ////
+    try {
+        const res = await theApiInUse.post('/listing_page_params_data', params); // Send params in the body of the POST request
+        return { data: res?.data, error: null };
+    } catch (error) {
+        console.error('Error fetching homepage data:', error);
+        return { data: [], error: true };
+    }
+};
