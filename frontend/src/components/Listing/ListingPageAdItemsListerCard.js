@@ -101,8 +101,8 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                 className={`relative max-w-full overflow-hidden border border-gray-200 md:border-gray-200 cursor-pointer group 
                     ${
                         fromWhere === 1 
-                            ? numberOfAds < 3 
-                            ? 'md:w-[384] flex-1' 
+                            ? numberOfAds < 3
+                            ? 'md:w-[384]' //flex-1
                             : 'flex-1' 
                             : 'flex-1'
                     }
