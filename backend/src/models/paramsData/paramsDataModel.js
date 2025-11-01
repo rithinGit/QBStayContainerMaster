@@ -13,6 +13,8 @@ const theParamsModelCategory = async (searchWord) => {
     ////
     try {
         ////
+        searchWord = decodeURIComponent(searchWord);
+        ////
         const query = "SELECT * FROM sub_category_items WHERE sub_cat_items_name = ? LIMIT 1";
         const [results] = await db.query(query, [searchWord.trim()]);
         if (!results || results.length === 0) {
@@ -42,7 +44,9 @@ const theParamsModelLocation = async (searchWord) => {
     }
     ////
     try {
-        ////Work with keyword
+        ////
+        searchWord = decodeURIComponent(searchWord);
+        ////
         const query = "SELECT * FROM location_main_states WHERE location_main_states_name = ? LIMIT 1";
         const [results] = await db.query(query, [searchWord.trim()]);
         if (!results || results.length === 0) {
