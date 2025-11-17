@@ -6,7 +6,7 @@ import { storePreviousPage } from "@/helpers/thePreviousPageManager";
 import { createAndReturnAdUrlFromData } from "@/helpers/createAdUrlFromData";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useIsMobile } from "@/helpers/checkMobileOrNot";
-import Image from "next/image";
+//import Image from "next/image";
 
 export default function ListingPageAdItemsListerCard({index, theAdMasterItem, globalSiteUrl, fromWhere, numberOfAds, viewType}) {
     ////Check is mobile
@@ -134,21 +134,21 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                             else if (info.offset.x > 100) changeTheImageFromTheSelection(1);
                         }}
                     >
-                        {/* <img 
+                        <img 
                             className={`w-full object-cover h-full
                                 ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-lg md:rounded-t-2xl'}`
                             }
                             src={globalSiteUrl+"/"+currenImageOnViewUrl}
                             alt="Ad repeat image"
-                        /> */}
-                        <Image
+                        />
+                        {/* <Image
                             fill
                             className={`w-full object-cover h-full
                                 ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-lg md:rounded-t-2xl'}`
                             }
                             src={decodeURIComponent(globalSiteUrl+"/"+currenImageOnViewUrl)}
                             alt="Ad repeat image"
-                        />
+                        /> */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent rounded-t-lg md:rounded-t-2xl h-full" />
                         <div className="absolute inset-0 rounded-2xl flex flex-row items-end justify-start"></div> 
                         {theAdMasterItem?.breakfast_na == 0 && (

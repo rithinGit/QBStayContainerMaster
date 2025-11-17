@@ -18,17 +18,17 @@ const nextConfig = {
             },
         ];
     },
-    images: {
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'quickbzar.com',
-                port: '',
-                pathname: '/**',   // or '/home_slider/**' if you want strict control
-            },
-        ],
-        formats: ['image/avif', 'image/webp'],
-    },
+    // images: {
+    //     remotePatterns: [
+    //         {
+    //             protocol: 'https',
+    //             hostname: 'quickbzar.com',
+    //             port: '',
+    //             pathname: '/**',   // or '/home_slider/**' if you want strict control
+    //         },
+    //     ],
+    //     formats: ['image/avif', 'image/webp'],
+    // },
 };
 
 export default nextConfig;
