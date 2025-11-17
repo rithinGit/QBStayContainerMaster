@@ -5,6 +5,7 @@ import { useAtom } from "jotai";
 import { useRouter } from 'next/navigation';
 import { locationFilterAtom } from "@/dataSets/currentUserSelectionLocationFiltorAtom";
 import { useIsMobile } from "@/helpers/checkMobileOrNot";
+import Image from "next/image";
 
 export default function HomeLocationsIntraction({ locationList }) {
     ////States and constants
@@ -112,7 +113,13 @@ export default function HomeLocationsIntraction({ locationList }) {
                                         ${isMobile ? 'flex-none w-[48%]' : ''}`
                                     }
                                 >
-                                    <img
+                                    {/* <img
+                                        className="w-full h-full rounded-lg md:rounded-2xl object-cover"
+                                        src={location?.location_full_image}
+                                        alt={"Trending location image " + location?.location_name}
+                                    /> */}
+                                    <Image
+                                        fill
                                         className="w-full h-full rounded-lg md:rounded-2xl object-cover"
                                         src={location?.location_full_image}
                                         alt={"Trending location image " + location?.location_name}

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function HomeSliderIntraction({ sliderContent }) {
     ////
@@ -105,13 +106,20 @@ export default function HomeSliderIntraction({ sliderContent }) {
                                 }
                             }}
                         >
-                            <img
-                                
+                            {/* <img
                                 className="w-full h-full rounded-lg md:rounded-2xl object-cover pointer-events-none border border-gray-200"
                                 src={sliderContent?.[currentSlide]?.imageLocation}
                                 alt={`Slider ${currentSlide + 1}`}
                                 loading={currentSlide === 0 ? 'eager' : 'lazy'}
                                 draggable="false"
+                            /> */}
+                            <Image
+                                src={sliderContent?.[currentSlide]?.imageLocation}
+                                alt={`Slider ${currentSlide + 1}`}
+                                fill
+                                priority={currentSlide === 0} // eager for first image, lazy for others
+                                draggable={false}
+                                className="w-full h-full rounded-lg md:rounded-2xl object-cover pointer-events-none border border-gray-200"
                             />
                         </motion.div>
                     </AnimatePresence>

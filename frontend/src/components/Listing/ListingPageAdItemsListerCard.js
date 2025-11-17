@@ -6,6 +6,7 @@ import { storePreviousPage } from "@/helpers/thePreviousPageManager";
 import { createAndReturnAdUrlFromData } from "@/helpers/createAdUrlFromData";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useIsMobile } from "@/helpers/checkMobileOrNot";
+import Image from "next/image";
 
 export default function ListingPageAdItemsListerCard({index, theAdMasterItem, globalSiteUrl, fromWhere, numberOfAds, viewType}) {
     ////Check is mobile
@@ -133,7 +134,15 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                             else if (info.offset.x > 100) changeTheImageFromTheSelection(1);
                         }}
                     >
-                        <img 
+                        {/* <img 
+                            className={`w-full object-cover h-full
+                                ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-lg md:rounded-t-2xl'}`
+                            }
+                            src={globalSiteUrl+"/"+currenImageOnViewUrl}
+                            alt="Ad repeat image"
+                        /> */}
+                        <Image
+                            fill
                             className={`w-full object-cover h-full
                                 ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-lg md:rounded-t-2xl'}`
                             }

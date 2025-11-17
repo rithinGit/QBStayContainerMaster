@@ -93,7 +93,7 @@ export default function ReservePageOrderPricing({detailPageData,confirmBookingEn
     const getGrandTotalSummary = (theReservePriceDataSet) => {
         ////
         const nights = theReservePriceDataSet?.theNumberOfNights || 0;
-        const rooms = theReservePriceDataSet?.noIfRoomsSelected || 0;
+        const rooms = theReservePriceDataSet?.noOfRoomsSelected || 0;
         const price = theReservePriceDataSet?.singleDayPrice || 0;
         ////
         const totalPrice = nights * rooms * price;
