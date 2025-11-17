@@ -19,9 +19,15 @@ const nextConfig = {
         ];
     },
     images: {
-        // ✅ Add your image domains here
         domains: ['quickbzar.com'],
-        formats: ['image/avif', 'image/webp'], // serve modern formats automatically
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'quickbzar.com',
+                pathname: '/**',
+            },
+        ],
+        formats: ['image/avif', 'image/webp'],
     },
 };
 
