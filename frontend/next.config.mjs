@@ -19,12 +19,12 @@ const nextConfig = {
         ];
     },
     images: {
-        domains: ['quickbzar.com'],
         remotePatterns: [
             {
                 protocol: 'https',
                 hostname: 'quickbzar.com',
-                pathname: '/**',
+                port: '',
+                pathname: '/**',   // or '/home_slider/**' if you want strict control
             },
         ],
         formats: ['image/avif', 'image/webp'],
