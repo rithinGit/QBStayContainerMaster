@@ -114,7 +114,7 @@ export default function HomeSliderIntraction({ sliderContent }) {
                                 draggable="false"
                             /> */}
                             <Image
-                                src={sliderContent?.[currentSlide]?.imageLocation}
+                                src={decodeURIComponent(sliderContent?.[currentSlide]?.imageLocation)}
                                 alt={`Slider ${currentSlide + 1}`}
                                 fill
                                 priority={currentSlide === 0} // eager for first image, lazy for others

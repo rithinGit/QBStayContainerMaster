@@ -146,7 +146,7 @@ export default function ListingPageAdItemsListerCard({index, theAdMasterItem, gl
                             className={`w-full object-cover h-full
                                 ${viewType == 2 ? 'rounded-t-lg' : 'rounded-t-lg md:rounded-t-2xl'}`
                             }
-                            src={globalSiteUrl+"/"+currenImageOnViewUrl}
+                            src={decodeURIComponent(globalSiteUrl+"/"+currenImageOnViewUrl)}
                             alt="Ad repeat image"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent rounded-t-lg md:rounded-t-2xl h-full" />

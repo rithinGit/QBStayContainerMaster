@@ -121,7 +121,7 @@ export default function HomeLocationsIntraction({ locationList }) {
                                     <Image
                                         fill
                                         className="w-full h-full rounded-lg md:rounded-2xl object-cover"
-                                        src={location?.location_full_image}
+                                        src={decodeURIComponent(location?.location_full_image)}
                                         alt={"Trending location image " + location?.location_name}
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent rounded-lg md:rounded-2xl" />
