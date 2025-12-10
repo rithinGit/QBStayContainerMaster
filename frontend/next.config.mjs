@@ -29,6 +29,15 @@ const nextConfig = {
     //     ],
     //     formats: ['image/avif', 'image/webp'],
     // },
+    // images: {
+    //     remotePatterns: [
+    //         {
+    //         protocol: "https",
+    //         hostname: "quickbzar.com",
+    //         pathname: "/images/**",
+    //         },
+    //     ],
+    // },
 };
 
 export default nextConfig;

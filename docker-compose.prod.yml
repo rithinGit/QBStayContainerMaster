@@ -11,9 +11,24 @@ services:
       - NODE_ENV=production
     expose:
       - "4000"
-    depends_on:
-      - backend
     command: npm run start
+
+    # SECURITY
+    user: "node"
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - internal
+
+    # RESOURCE LIMITS
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+        reservations:
+          memory: 256M
 
   backend:
     build:
@@ -29,14 +44,50 @@ services:
       - "3000"
     command: node src/app.js
 
+    # SECURITY
+    user: "node"
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - internal
+      - default
+
+    # LIMITS
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
   nginx:
     image: nginx:alpine
     container_name: nginx_prod
+    restart: always
     ports:
       - "8080:80"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - frontend
-      - backend
-    restart: always
+
+    # SECURITY
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    networks:
+      - internal
+      - public
+
+    # LIMITS
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+# NETWORKS
+networks:
+  internal:
+    internal: true
+  public:
+    driver: bridge

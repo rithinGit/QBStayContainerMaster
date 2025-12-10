@@ -4,7 +4,10 @@ const cors = require('cors');  // Import the cors package
 
 // Enable CORS for specific origins (for development, allow localhost:4000)
 app.use(cors({
-    origin: ['http://localhost:4000', 'http://192.168.31.114:4000','http://localhost'],  // Allow only frontend on localhost:4000 (for security)
+    origin: [
+        'http://localhost:8080',   // NGINX frontend
+        'http://localhost:4000'
+    ],  // Allow only frontend on localhost:4000 (for security)
     methods: ['GET', 'POST', 'OPTIONS'],  // Allowed methods
     allowedHeaders: ['Content-Type', 'Authorization'], // ✅ Added Authorization header
 }));
@@ -49,6 +52,5 @@ app.use('/api/user_bookings_with_filter', userBookingsRoute);
 ////Listing page params
 app.use('/api/listing_page_params_data', paramsAttachRoute);
 ////
-
 
 app.listen(port, () => {});
