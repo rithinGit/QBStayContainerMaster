@@ -10,7 +10,7 @@ services:
     environment:
       - NODE_ENV=production
     expose:
-      - "4000"   # only internal, not published to host
+      - "4000"   # internal only
     command: npm run start
 
     # SECURITY
@@ -45,7 +45,7 @@ services:
     environment:
       - NODE_ENV=production
     expose:
-      - "3000"   # only internal, not published to host
+      - "3000"   # internal only
     command: node src/app.js
 
     # SECURITY
@@ -74,13 +74,13 @@ services:
     container_name: nginx_prod
     restart: unless-stopped
     ports:
-      - "8080:80"   # only outer NGINX will forward to this
+      - "8080:80"   # only outer NGINX exposed
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
 
     # SECURITY
     read_only: true
-    tmpfs:
+    tmpfs:               # writable directories for nginx runtime
       - /var/cache/nginx
       - /var/run
     networks:
