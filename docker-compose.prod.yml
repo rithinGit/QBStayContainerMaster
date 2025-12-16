@@ -103,6 +103,7 @@ services:
 # NETWORKS
 networks:
   internal:
-    external: true   # use existing qbstay_internal
+    external:
+      name: qbstay_internal   # explicitly tell Compose which existing network to use
   public:
     driver: bridge   # only nginx container attaches
