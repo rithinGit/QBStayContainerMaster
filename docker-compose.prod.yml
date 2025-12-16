@@ -79,7 +79,6 @@ services:
       - "8080:80"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
-    read_only: true
     tmpfs:
       - /var/cache/nginx/client_temp:rw
       - /var/run:rw
@@ -100,7 +99,6 @@ services:
         reservations:
           memory: 128M
 
-# NETWORKS
 networks:
   internal:
     name: qbstay_internal
