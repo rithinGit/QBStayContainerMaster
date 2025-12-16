@@ -103,6 +103,6 @@ services:
 # NETWORKS
 networks:
   internal:
-    internal: true   # Zero-trust internal network
+    external: true   # use existing qbstay_internal
   public:
     driver: bridge   # only nginx container attaches
