@@ -74,14 +74,14 @@ services:
     container_name: nginx_prod
     restart: unless-stopped
     ports:
-      - "8080:80"   # only outer NGINX exposed
+      - "8080:80"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
 
-    # SECURITY
     read_only: true
-    tmpfs:               # writable directories for nginx runtime
+    tmpfs:
       - /var/cache/nginx
+      - /var/cache/nginx/client_temp   # add this line
       - /var/run
     networks:
       - internal
@@ -103,8 +103,8 @@ services:
 # NETWORKS
 networks:
   internal:
-    external:
-      name: qbstay_internal   # pre-existing zero-trust internal network
+    name: qbstay_internal
+    external: true
   public:
-    external:
-      name: qbstay_public     # pre-existing public network for nginx
+    name: qbstay_public
+    external: true
