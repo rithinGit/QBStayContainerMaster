@@ -4,13 +4,13 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: frontend_prod
-    restart: always
+    restart: unless-stopped
     env_file:
       - ./frontend/.env.production
     environment:
       - NODE_ENV=production
     expose:
-      - "4000"
+      - "4000"   # only internal, not published to host
     command: npm run start
 
     # SECURITY
@@ -20,6 +20,10 @@ services:
       - /tmp
     networks:
       - internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 
     # RESOURCE LIMITS
     deploy:
@@ -35,13 +39,13 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: backend_prod
-    restart: always
+    restart: unless-stopped
     env_file:
       - ./backend/.env.production
     environment:
       - NODE_ENV=production
     expose:
-      - "3000"
+      - "3000"   # only internal, not published to host
     command: node src/app.js
 
     # SECURITY
@@ -51,21 +55,26 @@ services:
       - /tmp
     networks:
       - internal
-      - default
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 
-    # LIMITS
+    # RESOURCE LIMITS
     deploy:
       resources:
         limits:
           cpus: "1.0"
           memory: 1G
+        reservations:
+          memory: 512M
 
   nginx:
     image: nginx:alpine
     container_name: nginx_prod
-    restart: always
+    restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8080:80"   # only outer NGINX will forward to this
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
 
@@ -77,17 +86,23 @@ services:
     networks:
       - internal
       - public
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 
-    # LIMITS
+    # RESOURCE LIMITS
     deploy:
       resources:
         limits:
           cpus: "0.50"
           memory: 256M
+        reservations:
+          memory: 128M
 
 # NETWORKS
 networks:
   internal:
-    internal: true
+    internal: true   # Zero-trust internal network
   public:
-    driver: bridge
+    driver: bridge   # only nginx container attaches
