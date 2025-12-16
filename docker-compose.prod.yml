@@ -77,12 +77,10 @@ services:
       - "8080:80"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
-
     read_only: true
     tmpfs:
-      - /var/cache/nginx
-      - /var/cache/nginx/client_temp   # add this line
-      - /var/run
+      - /var/cache/nginx/client_temp:rw
+      - /var/run:rw
     networks:
       - internal
       - public
