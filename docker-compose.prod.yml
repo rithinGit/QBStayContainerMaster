@@ -104,6 +104,7 @@ services:
 networks:
   internal:
     external:
-      name: qbstay_internal   # explicitly tell Compose which existing network to use
+      name: qbstay_internal   # pre-existing zero-trust internal network
   public:
-    driver: bridge   # only nginx container attaches
+    external:
+      name: qbstay_public     # pre-existing public network for nginx
