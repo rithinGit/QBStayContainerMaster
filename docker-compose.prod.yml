@@ -1,18 +1,16 @@
-version: "3.9"
-
 services:
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: frontend_prod
-    restart: unless-stopped
+    restart: always
     env_file:
       - ./frontend/.env.production
     environment:
       - NODE_ENV=production
     expose:
-      - "4000"   # internal only
+      - "4000"
     command: npm run start
 
     # SECURITY
@@ -22,10 +20,6 @@ services:
       - /tmp
     networks:
       - internal
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
 
     # RESOURCE LIMITS
     deploy:
@@ -41,13 +35,13 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: backend_prod
-    restart: unless-stopped
+    restart: always
     env_file:
       - ./backend/.env.production
     environment:
       - NODE_ENV=production
     expose:
-      - "3000"   # internal only
+      - "3000"
     command: node src/app.js
 
     # SECURITY
@@ -57,52 +51,43 @@ services:
       - /tmp
     networks:
       - internal
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      - default
 
-    # RESOURCE LIMITS
+    # LIMITS
     deploy:
       resources:
         limits:
           cpus: "1.0"
           memory: 1G
-        reservations:
-          memory: 512M
 
   nginx:
     image: nginx:alpine
     container_name: nginx_prod
-    restart: unless-stopped
+    restart: always
     ports:
       - "8080:80"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+
+    # SECURITY
+    read_only: true
     tmpfs:
-      - /var/cache/nginx/client_temp:rw
-      - /var/run:rw
+      - /var/cache/nginx
+      - /var/run
     networks:
       - internal
       - public
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
 
-    # RESOURCE LIMITS
+    # LIMITS
     deploy:
       resources:
         limits:
           cpus: "0.50"
           memory: 256M
-        reservations:
-          memory: 128M
 
+# NETWORKS
 networks:
   internal:
-    name: qbstay_internal
-    external: true
+    internal: true
   public:
-    name: qbstay_public
-    external: true
+    driver: bridge
